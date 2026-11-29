@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "geargo-gui-email",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5e5167b6-2fd8-4579-a95e-b687bb08aa12",
+      "name": "Webhook",
+      "webhookId": "2ab0ae8d-25a7-4993-a6c1-8c8eb4090172"
+    },
+    {
+      "parameters": {
+        "fromEmail": "no-reply@geargo.vn ",
+        "toEmail": "={{ $json.body.to }}",
+        "subject": "={{ $json.body.subject }} ",
+        "html": "={{ $json.body.htmlBody }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8adb127c-a174-4f8a-a084-26fcc7507fc4",
+      "name": "Send an Email",
+      "webhookId": "54574c97-d2a8-4e50-8fea-d7c2fa0ab96f",
+      "credentials": {
+        "smtp": {
+          "id": "LdQvq1HEerVQIQv2",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"success\": true }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3010edb4-d1b9-4f7a-b338-dc0dd4164f29",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d87a27989633949ff74a2abbfb4115f154a3d211e61cbc4ac576fee5f38077ed"
+  }
+}
