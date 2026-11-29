@@ -9,6 +9,10 @@ interface AIAdvisorFormProps {
   setPeople: (v: string) => void;
   nights: string;
   setNights: (v: string) => void;
+  pickupDate: string;
+  setPickupDate: (v: string) => void;
+  returnDate: string;
+  onReturnDateChange: (v: string) => void;
   budget: string;
   setBudget: (v: string) => void;
   numPeople: number;
@@ -38,6 +42,10 @@ export function AIAdvisorForm({
   setPeople,
   nights,
   setNights,
+  pickupDate,
+  setPickupDate,
+  returnDate,
+  onReturnDateChange,
   budget,
   setBudget,
   numPeople,
@@ -124,17 +132,25 @@ export function AIAdvisorForm({
         </div>
 
         <div className="form-group">
-          <label className="form-label cp-ai-field-label">Thời gian thuê (Tính theo block 24h)</label>
-          <div className="flex items-center gap-2">
+          <label className="form-label cp-ai-field-label">Từ ngày – Đến ngày ({nights} ngày / block 24h)</label>
+          <div className="flex items-center gap-2 flex-wrap">
             <input
-              type="number"
-              min="1"
-              max="14"
-              value={nights}
-              onChange={(e) => setNights(e.target.value)}
+              type="date"
+              value={pickupDate}
+              min={new Date().toISOString().slice(0, 10)}
+              onChange={(e) => setPickupDate(e.target.value)}
               className="form-input cp-ai-input"
+              aria-label="Từ ngày nhận đồ"
             />
-            <span className="cp-ai-unit-suffix">ngày (24h/ngày)</span>
+            <span className="cp-ai-unit-suffix">→</span>
+            <input
+              type="date"
+              value={returnDate}
+              min={pickupDate}
+              onChange={(e) => onReturnDateChange(e.target.value)}
+              className="form-input cp-ai-input"
+              aria-label="Đến ngày trả đồ"
+            />
           </div>
         </div>
 

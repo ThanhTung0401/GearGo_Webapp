@@ -17,11 +17,11 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={{ $env.GEMINI_API_KEY }}",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key={{ $env.GEMINI_API_KEY }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [{\n      \"text\": \"Trả lời ngắn gọn (<= 3 câu) bằng tiếng Việt về quy định thuê đồ dã ngoại GearGo (tính block 24h làm tròn lên, giữ chỗ 15 phút, tiền cọc hoàn lại 100% khi trả đồ nguyên vẹn). Câu hỏi: \" + ($json.body.question || '')\n    }]\n  }]\n}",
-        "options": { "timeout": 10000 }
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Trả lời ngắn gọn (<= 3 câu) bằng tiếng Việt về quy định thuê đồ dã ngoại GearGo (tính block 24h làm tròn lên, giữ chỗ 15 phút, tiền cọc hoàn lại 100% khi trả đồ nguyên vẹn). Câu hỏi: ' + ($json.body?.question || '') }] }] }) }}",
+        "options": { "timeout": 25000 }
       },
       "id": "http-gemini-faq",
       "name": "Call Gemini FAQ",

@@ -61,6 +61,10 @@ export function AIAdvisorView() {
           setPeople={vm.setPeople}
           nights={vm.nights}
           setNights={vm.setNights}
+          pickupDate={vm.pickupDate}
+          setPickupDate={vm.setPickupDate}
+          returnDate={vm.returnDate}
+          onReturnDateChange={vm.handleReturnDateChange}
           budget={vm.budget}
           setBudget={vm.setBudget}
           numPeople={vm.numPeople}

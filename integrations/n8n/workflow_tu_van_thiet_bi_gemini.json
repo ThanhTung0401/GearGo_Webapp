@@ -17,11 +17,11 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.body.model || 'gemini-2.5-flash' }}:generateContent?key={{ $env.GEMINI_API_KEY }}",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.body.model || 'gemini-flash-lite-latest' }}:generateContent?key={{ $env.GEMINI_API_KEY }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"contents\": [{\n    \"parts\": [{\n      \"text\": \"Bạn là chuyên gia tư vấn thiết bị dã ngoại GearGo. Chỉ chọn từ danh sách candidates sau và trả về đúng JSON {\\\"selections\\\":[{\\\"maSanPham\\\":number,\\\"soLuong\\\":number,\\\"lyDo\\\":string}]}. Nhu cầu: \" + JSON.stringify($json.body.request) + \" Candidates: \" + JSON.stringify($json.body.candidates)\n    }]\n  }],\n  \"generationConfig\": { \"responseMimeType\": \"application/json\" }\n}",
-        "options": { "timeout": 12000 }
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Bạn là chuyên gia tư vấn thiết bị dã ngoại GearGo. Chỉ chọn từ danh sách candidates sau và trả về đúng JSON {\"selections\":[{\"maSanPham\":number,\"soLuong\":number,\"lyDo\":string}]}. Nhu cầu: ' + JSON.stringify($json.body?.request || {}) + ' Candidates: ' + JSON.stringify($json.body?.candidates || []) }] }], generationConfig: { responseMimeType: 'application/json' } }) }}",
+        "options": { "timeout": 25000 }
       },
       "id": "http-gemini",
       "name": "Call Gemini 2.5 Flash",

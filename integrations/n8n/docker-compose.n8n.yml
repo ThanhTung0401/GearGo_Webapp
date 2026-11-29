@@ -10,6 +10,7 @@ services:
       - N8N_PORT=5678
       - N8N_PROTOCOL=http
       - GENERIC_TIMEZONE=Asia/Ho_Chi_Minh
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
     volumes:
       - n8n_data:/home/node/.n8n

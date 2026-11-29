@@ -48,6 +48,24 @@ export function useAIAdvisor() {
   const numNights = Math.max(1, parseInt(nights) || 1);
   const targetBudget = Math.max(100000, parseInt(budget) || 1000000);
 
+  // Tính ngày trả dự kiến (YYYY-MM-DD) từ ngày nhận và số ngày thuê
+  const returnDate = (() => {
+    const d = new Date(`${app.pickupDate}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return app.pickupDate;
+    d.setDate(d.getDate() + numNights);
+    return d.toISOString().slice(0, 10);
+  })();
+
+  const handleReturnDateChange = (newReturnDate: string) => {
+    if (!newReturnDate) return;
+    const startMs = new Date(`${app.pickupDate}T00:00:00`).getTime();
+    const endMs = new Date(`${newReturnDate}T00:00:00`).getTime();
+    if (Number.isFinite(startMs) && Number.isFinite(endMs)) {
+      const diffDays = Math.max(1, Math.min(14, Math.round((endMs - startMs) / 86400000)));
+      setNights(String(diffDays));
+    }
+  };
+
   const generateAISuggestion = (): SuggestedItem[] =>
     buildLocalAISuggestion(app.products, numPeople, destination, tripTerrain);
 
@@ -250,6 +268,10 @@ export function useAIAdvisor() {
     setPeople,
     nights,
     setNights,
+    pickupDate: app.pickupDate,
+    setPickupDate: app.setPickupDate,
+    returnDate,
+    handleReturnDateChange,
     budget,
     setBudget,
     numPeople,
