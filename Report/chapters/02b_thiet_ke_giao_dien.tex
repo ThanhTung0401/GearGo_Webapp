@@ -12,7 +12,7 @@ Giao diện người dùng của GearGo được xây dựng bằng \textbf{Reac
 \subsubsection{1. Sơ đồ luồng màn hình nhánh Khách vãng lai (Guest) và Khách hàng (Customer)}
 Trên cổng công khai (\texttt{/}), khách vãng lai có thể tự do khám phá trang chủ, danh mục sản phẩm, kiểm tra khả dụng theo lịch và sử dụng tư vấn bộ đồ AI. Khi chuyển sang bước đặt giữ chỗ, hệ thống yêu cầu xác thực qua \texttt{/login} để đi vào luồng giỏ thuê, xác nhận báo giá, thanh toán giữ chỗ 15 phút và quản lý vòng đời đơn thuê cá nhân. Hình \ref{fig:sitemap_khach} minh họa sơ đồ luồng điều hướng nhánh Khách.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -22,22 +22,22 @@ Trên cổng công khai (\texttt{/}), khách vãng lai có thể tự do khám p
 ]
     % Hàng 1: Duyệt sản phẩm công khai (Guest / Customer)
     \node[box] (home)    at (0, 0)     {Trang chủ\\(\texttt{/})};
-    \node[box] (catalog) at (5.0, 0)   {Danh sách \& Lọc SP\\(\texttt{/san-pham})};
-    \node[box] (detail)  at (10.0, 0)  {Chi tiết SP \& Khả dụng\\(\texttt{/san-pham/:id})};
+    \node[box] (catalog) at (5.0, 0)   {Danh sách \& Lọc SP\\(\texttt{/products})};
+    \node[box] (detail)  at (10.0, 0)  {Chi tiết SP \& Khả dụng\\(\texttt{/products/:id})};
 
     % Hàng 2: Tư vấn AI, Giỏ thuê (trung tâm) & Cổng Đăng nhập
-    \node[box]     (ai)    at (0, -2.1)    {Tư vấn bộ đồ AI\\(\texttt{/tu-van-ai})};
-    \node[authbox] (cart)  at (5.0, -2.1)  {Giỏ thuê \& Báo giá\\(\texttt{/gio-thue})};
-    \node[box]     (login) at (10.0, -2.1) {Đăng nhập / Đăng ký\\(\texttt{/login}, \texttt{/dang-ky})};
+    \node[box]     (ai)    at (0, -2.1)    {Tư vấn bộ đồ AI\\(\texttt{/ai-advisor})};
+    \node[authbox] (cart)  at (5.0, -2.1)  {Giỏ thuê \& Báo giá\\(\texttt{/cart})};
+    \node[box]     (login) at (10.0, -2.1) {Đăng nhập / Đăng ký\\(\texttt{/login}, \texttt{/register})};
 
     % Hàng 3: Thanh toán, Xác nhận đặt giữ chỗ & Hồ sơ cá nhân
-    \node[authbox] (payment)  at (0, -4.2)    {Thanh toán VietQR / VNPay\\(\texttt{/thanh-toan/:id})};
-    \node[authbox] (checkout) at (5.0, -4.2)  {Xác nhận đặt giữ chỗ\\(\texttt{/don-thue/xac-nhan})};
-    \node[authbox] (profile)  at (10.0, -4.2) {Hồ sơ \& Thông báo\\(\texttt{/ho-so}, \texttt{/thong-bao})};
+    \node[authbox] (payment)  at (0, -4.2)    {Thanh toán VNPay / Tiền mặt\\(\texttt{/order-confirmed})};
+    \node[authbox] (checkout) at (5.0, -4.2)  {Xác nhận đặt giữ chỗ\\(\texttt{/checkout})};
+    \node[authbox] (profile)  at (10.0, -4.2) {Hồ sơ \& Thông báo\\(\texttt{/profile})};
 
     % Hàng 4: Theo dõi đơn thuê & Đánh giá sau thuê
-    \node[authbox] (orders) at (0, -6.3)   {Theo dõi \& Hủy đơn\\(\texttt{/don-thue/:id})};
-    \node[authbox] (review) at (5.0, -6.3) {Đánh giá SP sau thuê\\(\texttt{/danh-gia})};
+    \node[authbox] (orders) at (0, -6.3)   {Theo dõi \& Hủy đơn\\(\texttt{/orders})};
+    \node[authbox] (review) at (5.0, -6.3) {Đánh giá SP sau thuê\\(\texttt{/orders} $\to$ Đánh giá)};
 
     % Các mũi tên điều hướng sạch sẽ, tuyệt đối không giao cắt hay đâm xuyên hộp
     \draw[arrow] (home) -- (catalog);
@@ -58,9 +58,9 @@ Trên cổng công khai (\texttt{/}), khách vãng lai có thể tự do khám p
 \end{figure}
 
 \subsubsection{2. Sơ đồ luồng màn hình nhánh Nhân viên (Staff) và Quản trị viên (Admin)}
-Cổng nội bộ sử dụng đường dẫn riêng \texttt{/staff/login}. Sau khi xác thực thành công, hệ thống nạp danh sách mã quyền động vào \texttt{PermissionsContext} và điều hướng người dùng vào không gian làm việc \texttt{/staff} (\texttt{WorkspaceLayout}), nơi thanh điều hướng bên trái tự động hiển thị các phân hệ theo đúng quyền hạn được cấp. Hình \ref{fig:sitemap_admin} trình bày cấu trúc Sitemap của nhánh Nội bộ.
+Cổng nội bộ sử dụng đường dẫn riêng \texttt{/staff/login}. Sau khi xác thực thành công, hệ thống nạp danh sách mã quyền động vào \texttt{PermissionsContext} và điều hướng người dùng vào không gian làm việc \texttt{/staff} (\texttt{WorkspaceView}), nơi thanh điều hướng bên trái tự động hiển thị các phân hệ theo đúng quyền hạn được cấp. Hình \ref{fig:sitemap_admin} trình bày cấu trúc Sitemap của nhánh Nội bộ.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -181,168 +181,169 @@ Dưới đây trình bày 12 màn hình giao diện thực tế tiêu biểu nh�
 
 % --- MH 1 ---
 \subsubsection{1. Màn hình Danh sách sản phẩm và Kiểm tra khả dụng theo lịch (SC-GU-02 \& SC-GU-04)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC2_1.png}
     \caption{Giao diện trang Danh sách sản phẩm, bộ lọc đa tiêu chí và kiểm tra khả dụng theo khung giờ thuê}
     \label{fig:sc_danh_sach_sp}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/san-pham} (gọi API \texttt{GET /api/san-pham}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/products} (gọi API \texttt{GET /api/san-pham}).
     \item \textbf{Trường dữ liệu đầu vào (Inputs):} Ô tìm kiếm từ khóa (\texttt{TuKhoa}), cây danh mục (\texttt{MaDanhMuc}), thương hiệu, sức chứa, khoảng giá thuê/ngày (\texttt{GiaMin}, \texttt{GiaMax}) và bộ chọn thời gian nhận -- trả dự kiến (\texttt{GioNhan}, \texttt{GioTra}).
-    \item \textbf{Nút thao tác \& Kiểm tra hợp lệ (Actions \& Validation):} Nút \textit{Lọc kết quả}, \textit{Xem chi tiết}, \textit{Thêm vào giỏ}. Hệ thống chặn chọn \texttt{GioTra <= GioNhan} hoặc thời điểm nhận trong quá khứ; tự động ẩn toàn bộ sản phẩm ở trạng thái \texttt{TamNgung} hoặc \texttt{NgungKinhDoanh}.
+    \item \textbf{Nút thao tác \& Kiểm tra hợp lệ (Actions \& Validation):} Nút \textit{Lọc kết quả}, \textit{Xem chi tiết}, \textit{Thuê ngay}. Hệ thống chặn chọn \texttt{GioTra <= GioNhan} hoặc thời điểm nhận trong quá khứ; tự động ẩn toàn bộ sản phẩm ở trạng thái \texttt{TamNgung} hoặc \texttt{NgungKinhDoanh}.
 \end{itemize}
 
 % --- MH 2 ---
 \subsubsection{2. Màn hình Chi tiết sản phẩm, Phụ kiện và Đánh giá thực tế (SC-GU-03)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC2_2.png}
     \caption{Giao diện Chi tiết sản phẩm hiển thị thông số kỹ thuật, mức cọc, phụ kiện đi kèm và đánh giá khách thuê}
     \label{fig:sc_chi_tiet_sp}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/san-pham/:id} (gọi API \texttt{GET /api/san-pham/\{id\}}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/products/:id} (gọi API \texttt{GET /api/san-pham/\{id\}}).
     \item \textbf{Trường dữ liệu \& Hiển thị:} Bộ sưu tập ảnh sản phẩm, đơn giá thuê/ngày, mức tiền cọc/thiết bị, giá trị bồi thường, bảng thông số kỹ thuật, danh sách phụ kiện tiêu chuẩn, số lượng thiết bị còn khả dụng trên khung giờ đang chọn và danh sách đánh giá kèm phản hồi của cửa hàng.
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Bộ chọn số lượng muốn thuê và nút \textit{Thêm vào giỏ thuê}. Hệ thống kiểm tra số lượng nhập vào phải là số nguyên dương và không vượt quá số lượng khả dụng thực tế.
 \end{itemize}
 
 % --- MH 3 ---
 \subsubsection{3. Màn hình Tư vấn bộ dụng cụ bằng AI (SC-GU-05)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC2_4_a.png}
     \caption{Giao diện Tư vấn bộ dụng cụ cắm trại bằng AI đối chiếu trực tiếp với tồn kho khả dụng của cửa hàng}
     \label{fig:sc_tu_van_ai}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/tu-van-ai} (gọi API \texttt{POST /api/tu-van-ai/goi-y}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/ai-advisor} (gọi API \texttt{POST /api/tu-van/bo-do}).
     \item \textbf{Trường dữ liệu đầu vào:} Điểm đến/địa hình cắm trại, số lượng người tham gia, thời gian nhận -- trả dự kiến, ngân sách dự kiến và ghi chú nhu cầu đặc biệt.
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Nhận gợi ý bộ đồ}, nút điều chỉnh số lượng từng món trong combo gợi ý và nút \textit{Đưa bộ gợi ý vào giỏ thuê}. Hệ thống chỉ gợi ý các sản phẩm đang kinh doanh và tách rõ tổng tiền thuê dự kiến với tổng tiền cọc bảo đảm.
 \end{itemize}
 
 % --- MH 4 ---
 \subsubsection{4. Màn hình Giỏ thuê, Tính báo giá chu kỳ 24 giờ và Áp mã khuyến mãi (SC-CS-05)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC3_1.png}
     \caption{Giao diện Giỏ thuê hiển thị báo giá theo chu kỳ 24 giờ, áp dụng mã khuyến mãi và tách tiền thuê -- tiền cọc}
     \label{fig:sc_gio_thue}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/gio-thue} (gọi các API \texttt{/api/gio-thue/*}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/cart} (gọi các API \texttt{/api/gio-thue/*}).
     \item \textbf{Trường dữ liệu đầu vào:} Khung giờ nhận -- trả áp dụng chung cho toàn giỏ, số lượng từng dòng sản phẩm và ô nhập mã giảm giá (\texttt{MaKhuyenMai}).
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút tăng/giảm số lượng, xóa dòng sản phẩm, nút \textit{Áp dụng mã} và nút \textit{Tiến hành đặt thuê}. Hệ thống tự động tính số ngày theo block 24 giờ làm tròn lên, kiểm tra điều kiện đơn tối thiểu của mã giảm giá và cảnh báo ngay nếu có dòng sản phẩm vượt quá khả dụng.
 \end{itemize}
 
 % --- MH 5 ---
-\subsubsection{5. Màn hình Xác nhận đặt đơn giữ chỗ 15 phút và Thanh toán VietQR / VNPay (SC-CS-06 \& SC-CS-07)}
-\begin{figure}[htbp]
+\subsubsection{5. Màn hình Xác nhận đặt đơn giữ chỗ 15 phút và Thanh toán VNPay / Tiền mặt (SC-CS-06 \& SC-CS-07)}
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC3_2.png}
-    \caption{Giao diện Xác nhận tạo đơn giữ chỗ 15 phút và màn hình thanh toán trực tuyến VietQR / VNPay Sandbox}
+    \caption{Giao diện Xác nhận tạo đơn giữ chỗ 15 phút và màn hình thanh toán trực tuyến VNPay Sandbox / Tiền mặt}
     \label{fig:sc_dat_don_thanh_toan}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/don-thue/xac-nhan} và \texttt{/thanh-toan/:id} (gọi \texttt{POST /api/v1/don-thue} và \texttt{POST /api/v1/thanh-toan/xac-nhan}).
-    \item \textbf{Trường dữ liệu đầu vào:} Họ tên người nhận (\texttt{TenNguoiNhan}), số điện thoại người nhận (\texttt{SdtNguoiNhan}), ghi chú đơn thuê và lựa chọn phương thức thanh toán (VietQR / VNPay Sandbox).
-    \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Xác nhận đặt đơn} (kèm \texttt{IdempotencyKey} chống bấm đúp) và nút \textit{Thanh toán ngay}. Đồng hồ đếm ngược 15 phút dựa trên mốc \texttt{HanThanhToan} chuẩn UTC; nếu hết 15 phút chưa thanh toán, giao diện tự động thông báo đơn đã hết hạn giữ chỗ.
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/checkout} và \texttt{/order-confirmed} (gọi \texttt{POST /api/don-thue} và \texttt{POST /api/thanh-toan/xac-nhan}).
+    \item \textbf{Trường dữ liệu đầu vào:} Họ tên người nhận (\texttt{TenNguoiNhan}), số điện thoại người nhận (\texttt{SdtNguoiNhan}), ghi chú đơn thuê và lựa chọn phương thức thanh toán (VNPay Sandbox / Tiền mặt tại quầy).
+    \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Xác nhận đặt đơn} (kèm \texttt{IdempotencyKey} chống bấm đúp) và nút \textit{Thanh toán qua VNPay Sandbox}. Đồng hồ đếm ngược 15 phút dựa trên mốc \texttt{HanThanhToan} chuẩn UTC; nếu hết 15 phút chưa thanh toán, giao diện tự động thông báo đơn đã hết hạn giữ chỗ.
 \end{itemize}
 
 % --- MH 6 ---
 \subsubsection{6. Màn hình Chi tiết đơn thuê của khách và Yêu cầu hủy đơn trước giao (SC-CS-09 \& SC-CS-10)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC3_4_a.png}
     \caption{Giao diện Khách hàng theo dõi tiến độ đơn thuê, biên bản giao nhận và hộp thoại tính phí hủy đơn theo chính sách}
     \label{fig:sc_theo_doi_huy_don}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/don-thue/:id} (gọi \texttt{GET /api/v1/don-thue/\{id\}} và \texttt{PUT /api/v1/don-thue/\{id\}/huy}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/orders} (gọi \texttt{GET /api/don-thue/\{id\}} và \texttt{PUT /api/don-thue/\{id\}/huy}).
     \item \textbf{Trường dữ liệu đầu vào:} Trong hộp thoại hủy đơn, khách hàng nhập bắt buộc trường \texttt{LyDoHuy} và xem bảng tạm tính phí giữ lại / số tiền được hoàn trả.
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Hủy đơn thuê} chỉ hiển thị khi đơn chưa bàn giao thiết bị; nút \textit{Gửi đánh giá} chỉ hiển thị khi đơn đã đạt trạng thái \texttt{HoanTat}.
 \end{itemize}
 
 % --- MH 7 ---
 \subsubsection{7. Màn hình Chuẩn bị đơn, Phân công thiết bị FIFO và Chốt phiếu bàn giao (SC-ST-03 \& SC-ST-04)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC4_2.png}
     \caption{Giao diện Nhân viên phân công mã thiết bị vật lý (Serial) cho từng dòng đơn và lập biên bản bàn giao}
     \label{fig:sc_phan_cong_ban_giao}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/don-thue/:id} (gọi các API \texttt{/api/v1/chuan-bi-don/*} và \texttt{/api/v1/ban-giao/*}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/handover} (gọi các API \texttt{/api/chuan-bi-don/*} và \texttt{/api/ban-giao/*}).
     \item \textbf{Trường dữ liệu đầu vào:} Chọn danh sách mã thiết bị cá biệt (\texttt{MaThietBi}) từ danh sách thiết bị khả dụng sắp xếp theo lô nhập FIFO; nhập ghi chú tình trạng trước thuê, checklist phụ kiện thực giao và tải lên ảnh minh chứng trước thuê.
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Gán thiết bị}, \textit{Thay thế thiết bị}, \textit{Xác nhận sẵn sàng nhận} và \textit{Chốt phiếu bàn giao}. Hệ thống chặn gán danh sách thiết bị trùng mã hoặc chốt bàn giao khi chưa đủ số lượng thiết bị cam kết trên đơn.
 \end{itemize}
 
 % --- MH 8 ---
 \subsubsection{8. Màn hình Nhận trả thiết bị nhiều đợt và Phê duyệt kết luận mất đồ (SC-ST-05)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC4_4_a.png}
     \caption{Giao diện Nhận trả thiết bị theo đợt (1--N), ghi nhận trả một phần, tách dòng nháp và kết luận kiểm tra sau thuê}
     \label{fig:sc_nhan_tra_nhieu_dot}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Tab \textit{Nhận trả thiết bị} trong không gian vận hành đơn thuê (gọi các API \texttt{/api/v1/nhan-tra/*}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/return} (gọi các API \texttt{/api/nhan-tra/*}).
     \item \textbf{Trường dữ liệu đầu vào:} Chọn các mã thiết bị khách thực trả trong đợt từ danh sách thiết bị còn nợ, thời điểm trả thực tế, tình trạng sau thuê, phụ kiện thiếu, ảnh sau thuê và kết luận kiểm tra (\texttt{Dat}, \texttt{CanVeSinh}, \texttt{HongNhe}, \texttt{HongNang}, \texttt{MatThietBi}).
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Tạo phiếu nhận trả nháp}, \textit{Lưu kiểm tra}, \textit{Tách dòng sang đợt mới}, \textit{Duyệt kết luận mất} (chỉ hiển thị cho Admin) và \textit{Chốt phiếu nhận trả}. Hệ thống chặn tách toàn bộ dòng làm rỗng phiếu gốc và chặn thời điểm trả ở tương lai.
 \end{itemize}
 
 % --- MH 9 ---
 \subsubsection{9. Màn hình Lập phụ phí, Duyệt tranh chấp và Bảng đối soát tiền cọc (SC-ST-07, SC-ST-08 \& SC-AD-09)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC5_4_a.png}
     \caption{Giao diện Quản lý phụ phí phát sinh, xử lý tranh chấp và khóa Bảng đối soát tiền cọc để chốt hoàn tất đơn}
     \label{fig:sc_phu_phi_doi_soat}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Phân hệ Tài chính đơn thuê (gọi các API \texttt{/api/v1/phu-phi/*}, \texttt{/api/v1/doi-soat/*}, \texttt{/api/v1/hoan-tien/*}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/return} -- tab Đối soát \& Phụ phí (gọi các API \texttt{/api/phu-phi/*}, \texttt{/api/doi-soat/*}, \texttt{/api/hoan-tien/*}).
     \item \textbf{Trường dữ liệu đầu vào:} Loại phụ phí, mã thiết bị liên quan, số tiền đề xuất, lý do, ảnh bằng chứng; ghi chú phản hồi tranh chấp của khách và quyết định duyệt/từ chối của Quản trị viên; thông tin giao dịch thu bổ sung hoặc mã tham chiếu hoàn tiền.
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Lập phụ phí}, \textit{Ghi nhận tranh chấp}, \textit{Phê duyệt / Từ chối phụ phí}, \textit{Ghi nhận thu thêm}, \textit{Thực hiện hoàn cọc} và \textit{Khóa đối soát \& Hoàn tất đơn}.
 \end{itemize}
 
 % --- MH 10 ---
 \subsubsection{10. Màn hình Quản lý Phiếu bảo trì và Hồ sơ Vòng đời thiết bị (SC-ST-09 \& SC-AD-05)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC6_12.png}
     \caption{Giao diện Quản lý phiếu bảo trì, nghiệm thu sửa chữa và đề nghị giáng cấp / ngừng sử dụng thiết bị}
     \label{fig:sc_bao_tri_vong_doi}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/bao-tri} và \texttt{/staff/thiet-bi/:id} (gọi các API \texttt{/api/v1/bao-tri/*} và \texttt{/api/v1/thiet-bi/\{id\}/vong-doi/*}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/warehouse} và \texttt{/staff/equipment-lifecycle} (gọi các API \texttt{/api/bao-tri/*} và \texttt{/api/vong-doi-thiet-bi/*}).
     \item \textbf{Trường dữ liệu đầu vào:} Lý do bảo trì, nhân viên kỹ thuật được phân công, chi phí sửa chữa thực tế ($\ge 0$), kết quả kiểm tra nghiệm thu; hoặc loại thay đổi vòng đời (\texttt{GiangCap} kèm \texttt{MaSanPhamDich} / \texttt{NgungSuDung}), lý do và bằng chứng.
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Lập phiếu bảo trì}, \textit{Phân công xử lý}, \textit{Gửi nghiệm thu}, \textit{Xác nhận hoàn thành} (Admin), \textit{Phân tích ảnh hưởng cam kết} và \textit{Duyệt đề nghị vòng đời} (Admin).
 \end{itemize}
 
 % --- MH 11 ---
 \subsubsection{11. Màn hình Xác nhận nhập kho sinh thiết bị và Kiểm kê kho thực tế (SC-AD-07 \& SC-ST-10)}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC7_6.png}
     \caption{Giao diện Kiểm nhận lô hàng nhập kho tự động sinh mã thiết bị cá biệt và đối chiếu kiểm kê kho thực tế}
     \label{fig:sc_nhap_kho_kiem_ke}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/nhap-kho} và \texttt{/staff/kiem-ke} (gọi các API \texttt{/api/phieu-nhap/*} và \texttt{/api/kho/*}).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/inventory} và \texttt{/staff/stock-adjust} (gọi các API \texttt{/api/phieu-nhap/*} và \texttt{/api/kho/*}).
     \item \textbf{Trường dữ liệu đầu vào:} Nhà cung cấp, số chứng từ gốc, danh sách dòng sản phẩm nhập, số lượng đặt, số lượng thực nhận đạt chuẩn, số lượng lỗi và phương án xử lý hàng lỗi (nhận đưa vào bảo trì hoặc từ chối nhận).
     \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Lưu phiếu nhập nháp}, \textit{Xác nhận nhập kho} (Admin -- tự động sinh các mã thiết bị cá biệt một lần duy nhất) và \textit{Lập biên bản kiểm kê}.
 \end{itemize}
 
 % --- MH 12 ---
-\subsubsection{12. Màn hình Ma trận Phân quyền động RBAC và Báo cáo vận hành -- tài chính (SC-AD-02 \& SC-AD-14)}
-\begin{figure}[htbp]
+\subsubsection{12. Màn hình Ma trận Phân quyền động RBAC (SC-AD-02)}
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.92\textwidth]{images/uc/UC10_1.png}
-    \caption{Giao diện Quản trị phân quyền động \texttt{[RequirePermission]} và Dashboard Báo cáo vận hành -- doanh thu}
+    \caption{Giao diện Quản trị Ma trận phân quyền động \texttt{[RequirePermission]} theo vai trò và theo từng nhân viên}
     \label{fig:sc_phan_quyen_bao_cao}
 \end{figure}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/phan-quyen} và \texttt{/staff/bao-cao} (gọi các API \texttt{/api/admin/permissions/*}, \texttt{/api/v1/admin/bao-cao-van-hanh} và \texttt{/api/v1/bao-cao/tai-chinh/*}).
-    \item \textbf{Trường dữ liệu đầu vào:} Bộ lọc kỳ báo cáo (\texttt{TuNgay}, \texttt{DenNgay}), danh mục sản phẩm, mã đơn thuê; các công tắc bật/tắt quyền chức năng theo từng nhân viên hoặc vai trò.
-    \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Lưu phân quyền} (tăng \texttt{PermissionVersion} và vô hiệu hóa cache tức thời), nút \textit{Lọc báo cáo} và nút \textit{Xuất tệp CSV} (giới hạn khoảng thời gian báo cáo tối đa 366 ngày).
+    \item \textbf{Đường dẫn \& Thành phần:} Route \texttt{/staff/permissions} (gọi các API \texttt{/api/phan-quyen/*}).
+    \item \textbf{Trường dữ liệu đầu vào:} Chế độ cấu hình theo vai trò (\textit{Tất cả nhân viên}) hoặc riêng từng nhân viên; các hộp kiểm bật/tắt chi tiết từng mã quyền chức năng theo nhóm phân hệ (\texttt{DonThue.*}, \texttt{SanPham.*}, \texttt{DanhMuc.*}, \texttt{KhuyenMai.*}, \texttt{BaoCao.*}, \texttt{PhuPhi.*}...).
+    \item \textbf{Nút thao tác \& Kiểm tra hợp lệ:} Nút \textit{Chọn cả nhóm} và nút \textit{Lưu phân quyền}. Mỗi khi lưu, hệ thống tự động tăng số hiệu phiên bản quyền (\texttt{PermissionVersion}) và vô hiệu hóa cache tức thời để quyền mới áp dụng ngay ở request kế tiếp mà không cần đăng xuất.
 \end{itemize}
+\FloatBarrier

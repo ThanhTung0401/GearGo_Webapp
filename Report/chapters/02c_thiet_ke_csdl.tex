@@ -20,11 +20,27 @@ Cơ sở dữ liệu của GearGo bao gồm \textbf{41 bảng thực thể nghi�
     \item \textbf{Giao nhận, Tài chính, Đánh giá \& Nhật ký (16 bảng):} \texttt{PHAN\_CONG\_THIET\_BI}, \texttt{PHIEU\_BAN\_GIAO}, \texttt{CHI\_TIET\_BAN\_GIAO}, \texttt{PHIEU\_NHAN\_TRA}, \texttt{CHI\_TIET\_NHAN\_TRA}, \texttt{THANH\_TOAN}, \texttt{CHI\_TIET\_THANH\_TOAN}, \texttt{PHU\_PHI}, \texttt{DOI\_SOAT\_TIEN\_COC}, \texttt{GIAO\_DICH\_DOI\_SOAT}, \texttt{HOAN\_TIEN}, \texttt{DANH\_GIA}, \texttt{THONG\_BAO}, \texttt{LICH\_SU\_TINH\_TRANG\_THIET\_BI}, \texttt{NHAT\_KY\_THAO\_TAC}, \texttt{NHAT\_KY\_LIEN\_HE\_QUA\_HAN}.
 \end{enumerate}
 
-\begin{figure}[p]
+Để bảo đảm kích thước chữ rõ nét khi in ấn trên khổ giấy A4 dọc, mô hình ERD đầy đủ 41 bảng được trình bày tuần tự qua 3 sơ đồ chi tiết theo nhóm cụm nghiệp vụ (Hình \ref{fig:erd_p1}, Hình \ref{fig:erd_p2} và Hình \ref{fig:erd_p3}).
+
+\begin{figure}[H]
     \centering
-    \includegraphics[angle=90,width=0.96\textwidth,height=0.86\textheight,keepaspectratio]{images/erd_tong_the.png}
-    \caption{Mô hình thực thể kết hợp (ERD) tổng thể 41 bảng của hệ thống GearGo}
-    \label{fig:erd_tong_the}
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{images/erd_cum_1_2_3.png}
+    \caption{Mô hình ERD chi tiết -- Phần 1: Cụm Tài khoản, Danh mục, Sản phẩm \& Kho thiết bị (15 bảng)}
+    \label{fig:erd_p1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{images/erd_cum_4_5.png}
+    \caption{Mô hình ERD chi tiết -- Phần 2: Cụm Giỏ thuê, Đơn thuê, Chính sách, Khuyến mãi \& Giao nhận (16 bảng)}
+    \label{fig:erd_p2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth,height=0.82\textheight,keepaspectratio]{images/erd_cum_6_taichinh.png}
+    \caption{Mô hình ERD chi tiết -- Phần 3: Cụm Thanh toán, Phụ phí, Đối soát, Đánh giá \& Nhật ký (11 bảng)}
+    \label{fig:erd_p3}
 \end{figure}
 
 \subsection{Lược đồ cơ sở dữ liệu RDM}
@@ -32,9 +48,9 @@ Cơ sở dữ liệu của GearGo bao gồm \textbf{41 bảng thực thể nghi�
 
 Lược đồ cơ sở dữ liệu quan hệ (Relational Data Model -- RDM) của hệ thống được chuẩn hóa tới dạng chuẩn 3 (3NF), kết hợp các cột chụp nhanh (\textit{Snapshot JSON/Decimal}) có chủ đích trên các bảng giao dịch để đảm bảo tính bất biến của chứng từ lịch sử. Trong quy ước biểu diễn dưới đây, \underline{\texttt{ten\_cot}} biểu thị Khóa chính (Primary Key -- PK) và \textit{\texttt{ten\_cot}} biểu thị Khóa ngoại (Foreign Key -- FK):
 
-\begin{figure}[p]
+\begin{figure}[H]
     \centering
-    \includegraphics[angle=90,width=0.96\textwidth,height=0.86\textheight,keepaspectratio]{images/luoc_do_rdm.png}
+    \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{images/luoc_do_rdm.png}
     \caption{Lược đồ cơ sở dữ liệu quan hệ (RDM) biểu diễn liên kết khóa chính -- khóa ngoại cốt lõi của GearGo}
     \label{fig:luoc_do_rdm}
 \end{figure}
@@ -113,9 +129,11 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \end{itemize}
 \begin{table}[htbp]
 \centering
+\caption{Đặc tả cấu trúc bảng \texttt{TAI\_KHOAN}}
+\label{tab:dd_tai_khoan}
 \footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\textwidth}{|P{3.6cm}|P{2.1cm}|c|P{2.5cm}|X|}
+\begin{tabularx}{\textwidth}{|P{3.6cm}|P{2.3cm}|c|P{2.5cm}|X|}
 \hline
 \rowcolor{black!10} \textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{PK/FK} & \textbf{Ràng buộc} & \textbf{Mô tả ý nghĩa} \\ \hline
 \texttt{ma\_tai\_khoan} & \texttt{bigint} & PK & \texttt{IDENTITY(1,1)} & Khóa chính định danh tài khoản \\ \hline
@@ -127,8 +145,6 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \texttt{ly\_do\_khoa} & \texttt{nvarchar(500)} & -- & \texttt{NULL} & Lý do khóa tài khoản (nếu bị khóa) \\ \hline
 \texttt{permission\_version} & \texttt{int} & -- & \texttt{NOT NULL, DEFAULT 1} & Số hiệu phiên bản quyền để vô hiệu hóa cache \\ \hline
 \end{tabularx}
-\caption{Đặc tả cấu trúc bảng \texttt{TAI\_KHOAN}}
-\label{tab:dd_tai_khoan}
 \end{table}
 
 % --- Bảng 2: SAN_PHAM ---
@@ -140,9 +156,11 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \end{itemize}
 \begin{table}[htbp]
 \centering
+\caption{Đặc tả cấu trúc bảng \texttt{SAN\_PHAM}}
+\label{tab:dd_san_pham}
 \footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\textwidth}{|P{3.6cm}|P{2.1cm}|c|P{2.5cm}|X|}
+\begin{tabularx}{\textwidth}{|P{3.6cm}|P{2.3cm}|c|P{2.5cm}|X|}
 \hline
 \rowcolor{black!10} \textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{PK/FK} & \textbf{Ràng buộc} & \textbf{Mô tả ý nghĩa} \\ \hline
 \texttt{ma\_san\_pham} & \texttt{bigint} & PK & \texttt{IDENTITY(1,1)} & Khóa chính định danh sản phẩm \\ \hline
@@ -157,8 +175,6 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \texttt{gia\_tri\_boi\_thuong} & \texttt{decimal(18,2)} & -- & \texttt{NOT NULL} & Giá trị đền bù tối đa khi làm mất/hỏng nặng \\ \hline
 \texttt{trang\_thai\_kinh\_doanh} & \texttt{nvarchar(30)} & -- & \texttt{NOT NULL} & \texttt{DangKinhDoanh}, \texttt{TamNgung}, \texttt{NgungKinhDoanh} \\ \hline
 \end{tabularx}
-\caption{Đặc tả cấu trúc bảng \texttt{SAN\_PHAM}}
-\label{tab:dd_san_pham}
 \end{table}
 
 % --- Bảng 3: THIET_BI ---
@@ -170,9 +186,11 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \end{itemize}
 \begin{table}[htbp]
 \centering
+\caption{Đặc tả cấu trúc bảng \texttt{THIET\_BI}}
+\label{tab:dd_thiet_bi}
 \footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\textwidth}{|P{3.6cm}|P{2.1cm}|c|P{2.5cm}|X|}
+\begin{tabularx}{\textwidth}{|P{3.6cm}|P{2.3cm}|c|P{2.5cm}|X|}
 \hline
 \rowcolor{black!10} \textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{PK/FK} & \textbf{Ràng buộc} & \textbf{Mô tả ý nghĩa} \\ \hline
 \texttt{ma\_thiet\_bi} & \texttt{bigint} & PK & \texttt{IDENTITY(1,1)} & Khóa chính thiết bị vật lý \\ \hline
@@ -184,8 +202,6 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \texttt{trang\_thai\_su\_dung} & \texttt{nvarchar(30)} & -- & \texttt{NOT NULL} & \texttt{SanSang}, \texttt{DangThue}, \texttt{DangBaoTri}, \texttt{ThatLac}, \texttt{NgungSuDung} \\ \hline
 \texttt{so\_lan\_cho\_thue} & \texttt{int} & -- & \texttt{NOT NULL, DEFAULT 0} & Số lượt đã bàn giao cho khách thuê \\ \hline
 \end{tabularx}
-\caption{Đặc tả cấu trúc bảng \texttt{THIET\_BI}}
-\label{tab:dd_thiet_bi}
 \end{table}
 
 % --- Bảng 4: DON_THUE ---
@@ -197,7 +213,7 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \end{itemize}
 {\footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{xltabular}{\textwidth}{|P{3.6cm}|P{2.1cm}|c|P{2.5cm}|X|}
+\begin{xltabular}{\textwidth}{|P{3.6cm}|P{2.3cm}|c|P{2.5cm}|X|}
 \caption{Đặc tả cấu trúc bảng \texttt{DON\_THUE}} \label{tab:dd_don_thue} \\
 \hline
 \rowcolor{black!10} \textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{PK/FK} & \textbf{Ràng buộc} & \textbf{Mô tả ý nghĩa} \\ \hline
@@ -231,7 +247,7 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \textbf{Mục đích:} \texttt{CHI\_TIET\_DON\_THUE} lưu từng dòng sản phẩm khách đặt kèm bản chụp (\textit{Snapshot}) đơn giá, mức cọc, mức bồi thường và danh sách phụ kiện tại đúng thời điểm đặt đơn; \texttt{GIU\_CHO} (quan hệ 1--1) khóa tạm số lượng của dòng đơn đó trong 15 phút chờ thanh toán.
 {\footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{xltabular}{\textwidth}{|P{3.6cm}|P{2.1cm}|c|P{2.5cm}|X|}
+\begin{xltabular}{\textwidth}{|P{3.6cm}|P{2.3cm}|c|P{2.5cm}|X|}
 \caption{Đặc tả cấu trúc bảng \texttt{CHI\_TIET\_DON\_THUE} (CT) và bảng \texttt{GIU\_CHO} (GC)} \label{tab:dd_chitiet_giucho} \\
 \hline
 \rowcolor{black!10} \textbf{Bảng / Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{PK/FK} & \textbf{Ràng buộc} & \textbf{Mô tả ý nghĩa} \\ \hline
@@ -263,7 +279,7 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \textbf{Mục đích:} Hỗ trợ nghiệp vụ nhận trả nhiều đợt (quan hệ 1--N từ \texttt{DON\_THUE} sang \texttt{PHIEU\_NHAN\_TRA}). Mỗi đợt trả ghi nhận số thứ tự đợt (\texttt{lan\_tra}), cờ đánh dấu đợt cuối (\texttt{la\_lan\_tra\_cuoi}) và kết luận kiểm tra từng thiết bị.
 {\footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{xltabular}{\textwidth}{|P{3.6cm}|P{2.1cm}|c|P{2.5cm}|X|}
+\begin{xltabular}{\textwidth}{|P{3.6cm}|P{2.3cm}|c|P{2.5cm}|X|}
 \caption{Đặc tả cấu trúc bảng \texttt{PHIEU\_NHAN\_TRA} (PNT) và \texttt{CHI\_TIET\_NHAN\_TRA} (CTNT)} \label{tab:dd_nhan_tra} \\
 \hline
 \rowcolor{black!10} \textbf{Bảng / Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{PK/FK} & \textbf{Ràng buộc} & \textbf{Mô tả ý nghĩa} \\ \hline
@@ -293,7 +309,7 @@ Phần này mô tả chi tiết cấu trúc cột, kiểu dữ liệu, khóa ch�
 \textbf{Mục đích:} Quản lý khép kín dòng tiền thu vào (tách chi tiết tiền thuê và tiền cọc, hỗ trợ cờ đối chiếu \texttt{trang\_thai\_doi\_chieu} cho tiền về trễ), các khoản phụ phí phát sinh kèm quy trình giải quyết tranh chấp và bảng tổng hợp đối soát tiền cọc (bao gồm cả bản đối soát gốc và bản điều chỉnh sau chốt).
 {\footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{xltabular}{\textwidth}{|P{3.6cm}|P{2.1cm}|c|P{2.5cm}|X|}
+\begin{xltabular}{\textwidth}{|P{3.6cm}|P{2.3cm}|c|P{2.5cm}|X|}
 \caption{Đặc tả các cột trọng tâm của bảng \texttt{THANH\_TOAN} (TT), \texttt{PHU\_PHI} (PP) và \texttt{DOI\_SOAT\_TIEN\_COC} (DS)} \label{tab:dd_tai_chinh} \\
 \hline
 \rowcolor{black!10} \textbf{Bảng / Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{PK/FK} & \textbf{Ràng buộc} & \textbf{Mô tả ý nghĩa} \\ \hline
@@ -413,6 +429,8 @@ Trong mã nguồn \texttt{backend/Data/ApplicationDbContext.cs}, phương thức
 
 \begin{table}[htbp]
 \centering
+\caption{Danh sách các bản EF Core Migrations trong tiến trình xây dựng CSDL GearGo}
+\label{tab:ef_migrations}
 \small
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\textwidth}{|c|P{6.2cm}|X|}
@@ -425,8 +443,6 @@ Trong mã nguồn \texttt{backend/Data/ApplicationDbContext.cs}, phương thức
 5 & \texttt{20261114062923\_AddIdempotencyAndQuaHanContactLog} & Bổ sung \texttt{idempotency\_key} cho \texttt{DON\_THUE} và tạo bảng \texttt{NHAT\_KY\_LIEN\_HE\_QUA\_HAN}. \\ \hline
 6 & \texttt{20261119062659\_AddTaiKhoanPermissionVersion} & Bổ sung cột \texttt{permission\_version} trực tiếp vào bảng \texttt{TAI\_KHOAN} phục vụ phân quyền cấp tài khoản. \\ \hline
 \end{tabularx}
-\caption{Danh sách các bản EF Core Migrations trong tiến trình xây dựng CSDL GearGo}
-\label{tab:ef_migrations}
 \end{table}
 
 Khi khởi chạy ứng dụng trong môi trường phát triển, lớp \texttt{DbSeeder.SeedAllAsync} (cùng các seeder chuyên biệt tại \texttt{backend/Data/Seeders/}) tự động kiểm tra và nạp dữ liệu khởi tạo theo đúng thứ tự khóa ngoại: tài khoản \& nhân sự mẫu, danh mục \& sản phẩm kèm ảnh, nhà cung cấp \& phiếu nhập đã xác nhận kèm thiết bị cá biệt, chính sách phiên bản 1, chương trình khuyến mãi, các đơn thuê mẫu ở nhiều trạng thái và ma trận quyền mặc định.

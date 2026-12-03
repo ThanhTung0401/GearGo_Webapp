@@ -15,7 +15,7 @@ Sau quá trình 7 tuần phân tích, thiết kế, lập trình và kiểm th�
     \begin{itemize}
         \item Xây dựng cổng thương mại điện tử cho thuê thiết bị dã ngoại trực quan với cây danh mục đa cấp, tìm kiếm và lọc sản phẩm phân trang theo 7 tiêu chí, xem chi tiết thông số, phụ kiện đi kèm và đánh giá thực tế.
         \item Giải quyết chính xác bài toán kiểm tra khả dụng theo khoảng thời gian thuê bằng thuật toán đường quét (\textit{Sweep Line}) trong \texttt{KhaDungService}, loại trừ tự động các thiết bị đang bảo trì hoặc bị giữ quá hạn chưa trả.
-        \item Tích hợp tính năng Tư vấn bộ đồ cắm trại bằng AI đối chiếu trực tiếp với tồn kho thực tế; quản lý giỏ thuê cộng dồn, tính báo giá tự động theo chu kỳ 24 giờ và áp dụng mã khuyến mãi có kiểm soát phạm vi (chỉ giảm trên tiền thuê, bảo toàn tiền cọc).
+        \item Tích hợp tính năng Tư vấn bộ đồ cắm trại bằng AI thông qua giao diện \texttt{IAIProvider} kèm 2 workflow tự động hóa \textbf{n8n + Gemini} (\texttt{integrations/n8n/}) và cơ chế fallback Mock an toàn khi chạy cục bộ, đối chiếu trực tiếp với tồn kho thực tế; quản lý giỏ thuê cộng dồn, tính báo giá tự động theo chu kỳ 24 giờ và áp dụng mã khuyến mãi có kiểm soát phạm vi (chỉ giảm trên tiền thuê, bảo toàn tiền cọc).
         \item Triển khai cơ chế tạo đơn đặt thuê kèm khóa giữ chỗ thiết bị và lượt khuyến mãi đồng bộ trong 15 phút chuẩn UTC với giao dịch mức cô lập \texttt{IsolationLevel.Serializable}; tích hợp thanh toán VietQR / VNPay Sandbox, theo dõi biên bản giao nhận từng đợt, hủy đơn trước bàn giao theo mốc thời gian chính sách ($>48\text{h} / 24\text{--}48\text{h} / <24\text{h}$) và đánh giá sản phẩm sau thuê.
     \end{itemize}
 
@@ -30,7 +30,7 @@ Sau quá trình 7 tuần phân tích, thiết kế, lập trình và kiểm th�
     \item \textbf{Đảm bảo chất lượng mã nguồn và kiểm thử tự động:}
     \begin{itemize}
         \item Kiến trúc mã nguồn tuân thủ nguyên tắc Clean Code, tách biệt rõ trách nhiệm giữa \texttt{BaseApiController}, tầng \texttt{Services}, tầng \texttt{Specifications}, tầng \texttt{Strategies} và \texttt{ApplicationDbContext}.
-        \item Hệ thống vượt qua toàn bộ các bộ kiểm thử tự động tích hợp API theo tuần (57/57 test cases luồng nghiệp vụ cốt lõi và 31/31 test cases nền tảng đạt 100\% PASS) cùng bộ kiểm thử E2E Playwright trên cả 10 phân hệ.
+        \item Hệ thống vượt qua toàn bộ bộ kiểm thử đơn vị Backend (xUnit), kiểm thử thành phần Frontend (Vitest) thông qua trình điều phối trung tâm \texttt{tests/run\_all\_tests.mjs}, cùng bộ kiểm thử tự động Playwright cho cả 10 phân hệ API (225/225 ca kiểm thử thực thi đạt 100\%, 0 lỗi).
     \end{itemize}
 \end{enumerate}
 
@@ -52,7 +52,7 @@ Trong giai đoạn tiếp theo, nhóm định hướng mở rộng và nâng c�
     \item \textbf{Tích hợp cổng thanh toán và hoàn tiền tự động Production:} Kết nối chính thức API Merchant của VNPay, MoMo và VietQR Napas 247 để tự động hóa cả hai chiều thu tiền đặt đơn và giải ngân lệnh hoàn tiền cọc trực tiếp về tài khoản ngân hàng của khách hàng.
     \item \textbf{Mở rộng mô hình Đa chi nhánh (Multi-Branch) và Giao nhận tận nơi:} Nâng cấp cơ sở dữ liệu hỗ trợ nhiều kho theo khu vực (TP.HCM, Đà Lạt, Bảo Lộc) và tích hợp API của các đơn vị vận chuyển nội thành (Ahamove, GrabExpress) để giao và thu hồi đồ cắm trại tận nhà.
     \item \textbf{Ứng dụng di động (Mobile App) quét mã QR / NFC thiết bị tại kho:} Phát triển ứng dụng di động bằng React Native / .NET MAUI cho nhân viên kho để quét trực tiếp tem QR hoặc thẻ từ NFC dán trên từng chiếc lều, trạm sạc khi thực hiện phân công, bàn giao, nhận trả và kiểm kê kho.
-    \item \textbf{Nâng cấp Trợ lý AI với kiến trúc RAG (Retrieval-Augmented Generation):} Kết nối trực tiếp dịch vụ \texttt{TuVanAIService} với mô hình ngôn ngữ lớn (Gemini API) kết hợp cơ sở tri thức về thời tiết, địa hình cắm trại và hướng dẫn lắp đặt thiết bị để tư vấn hội thoại đa lượt cho khách hàng.
+    \item \textbf{Mở rộng Trợ lý AI với kiến trúc RAG (Retrieval-Augmented Generation) trên hạ tầng Cloud:} Từ nền tảng \texttt{IAIProvider} và 2 workflow \textbf{n8n + Gemini} đã tích hợp sẵn trong dự án, triển khai máy chủ n8n cố định trên Cloud kết hợp cơ sở tri thức vector về thời tiết, địa hình cắm trại và hướng dẫn lắp đặt thiết bị để hỗ trợ hội thoại tư vấn đa lượt.
     \item \textbf{Hệ thống thông báo đẩy thời gian thực (SignalR \& Web Push / Email):} Tích hợp \textbf{ASP.NET Core SignalR} cùng dịch vụ SendGrid và Firebase Cloud Messaging (FCM) để đẩy thông báo tức thời lên trình duyệt và gửi email biên bản bàn giao / đối soát PDF có chữ ký số.
     \item \textbf{Phân tích dữ liệu dự báo nhu cầu và định giá thuê động (Dynamic Pricing):} Sử dụng dữ liệu lịch sử thuê và tỷ lệ quay vòng thiết bị để dự báo nhu cầu theo mùa lễ hội, tự động đề xuất kế hoạch nhập thêm thiết bị và điều chỉnh chính sách khuyến mãi phù hợp.
 \end{enumerate}

@@ -74,21 +74,18 @@ VALUES (N'SP-0001', 1, N'Lều cắm trại Naturehike Mongar 2 người UL', N'
 \section{Danh mục lệnh chạy các bộ kiểm thử tự động}
 \label{sec:apx_test_commands}
 
-Giảng viên có thể chạy kiểm chứng trực tiếp từng bộ kiểm thử tự động của hệ thống bằng các lệnh sau tại thư mục gốc dự án (khi Backend đang chạy tại cổng \texttt{5000}):
+Giảng viên có thể chạy kiểm chứng trực tiếp các bộ kiểm thử tự động của hệ thống bằng các lệnh sau tại thư mục gốc dự án:
 
 \begin{minted}[fontsize=\footnotesize]{bash}
-# 1. Kiểm thử toàn bộ 28 Endpoints nền tảng Tuần 2 (Auth, Danh mục, Sản phẩm, Giỏ, Đơn thuê, Thanh toán)
-node tests/week2/test_week2_apis.mjs
+# 1. Chạy bộ điều phối kiểm thử trung tâm (Backend xUnit + Frontend Vitest)
+node tests/run_all_tests.mjs
 
-# 2. Kiểm thử chuyên sâu luồng Đơn thuê, Bàn giao, Nhận trả nhiều đợt, Bảo trì, Vòng đời & Báo cáo (57/57 tests)
-node tests/week3/test_w3_tuankiet.mjs
-node tests/week4/test_w4_tuankiet.mjs
-node tests/week5/test_w5_tuankiet.mjs
-node tests/week6/test_w6_tuankiet.mjs
-
-# 3. Kiểm thử Unit Tests Backend bằng xUnit
+# 2. Chạy riêng Backend Unit & Integration Tests bằng xUnit
 dotnet test GearGo_Webapp.sln
 
-# 4. Kiểm thử End-to-End Playwright 10 phân hệ (Yêu cầu cả Backend :5000 và Frontend :8443 đang chạy)
+# 3. Chạy bộ kiểm thử Playwright 10 phân hệ Backend API (yêu cầu Backend đang chạy tại :5000)
+npm --prefix tests/playwright run test:backend
+
+# 4. Chạy toàn bộ Playwright E2E cả Frontend (:8443) + Backend (:5000)
 npm --prefix tests/playwright test
 \end{minted}

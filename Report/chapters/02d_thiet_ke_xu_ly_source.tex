@@ -51,13 +51,13 @@ GearGo_Webapp/
 ├── backend/                          # Mã nguồn ASP.NET Core 10 Web API
 │   ├── BackgroundJobs/               # 3 Hosted Services: DonThueExpirationJob, HoanTienDoiChieuJob, ThongBaoJob
 │   ├── Controllers/                  # REST Controllers chia theo 9 miền + BaseApiController
-│   │   ├── Auth/                     # AuthController, HoSoController, NhanVienController, PermissionController...
-│   │   ├── Catalog/                  # DanhMucController, SanPhamController, TuVanAIController...
+│   │   ├── Auth/                     # AuthController, HoSoController, NhanVienController, PhanQuyenController, TaiKhoanController
+│   │   ├── Catalog/                  # DanhMucController, SanPhamController, TuVanController
 │   │   ├── Order/                    # GioThue, DonThue, ChuanBiDon, BanGiao, NhanTra, QuaHanController
 │   │   ├── Finance/                  # ThanhToan, PhuPhi, DoiSoat, HoanTienController
-│   │   ├── Inventory/                # NhaCungCap, PhieuNhap, ThietBi, BaoTri, VongDoiThietBi, KhoController
-│   │   ├── Marketing/                # KhuyenMai, QuanTriKhuyenMai, ChinhSachController
-│   │   ├── Communication/            # DanhGia, ThongBaoController
+│   │   ├── Inventory/                # NhaCungCap, PhieuNhap, ThietBi, BaoTri, VongDoiThietBi, Kho, DieuChinhKhoController
+│   │   ├── Marketing/                # KhuyenMaiController, ChinhSachController, DanhGiaController
+│   │   ├── Communication/            # ThongBaoController
 │   │   └── Report/                   # BaoCaoVanHanh, BaoCaoTaiChinh, BaoCaoKho, NhatKyController
 │   ├── Data/                         # ApplicationDbContext.cs, DbSeeder.cs và thư mục Seeders/
 │   ├── Helpers/                      # DomainConstants, TransactionExecutionWrapper, VnPayLibrary, AuditLogHelper...
@@ -112,15 +112,15 @@ Toàn bộ hệ thống được phân rã thành 9 module chức năng chính, 
 \endfoot
 \hline
 \endlastfoot
-\textbf{1. Auth \& RBAC} & \texttt{XacThucService}, \texttt{JwtService}, \texttt{PermissionService}, \texttt{NhanVienService}, \texttt{QuanTriTaiKhoanService}, \texttt{HoSoService} & \texttt{AuthController}, \texttt{HoSoController}, \texttt{NhanVienController}, \texttt{PermissionController} & \texttt{modules/auth/}, \texttt{features/permissions/} \\ \hline
-\textbf{2. Catalog \& Availability} & \texttt{DanhMucService}, \texttt{SanPhamService}, \texttt{AdminDanhMucService}, \texttt{AdminSanPhamService}, \texttt{KhaDungService}, \texttt{TuVanAIService} & \texttt{DanhMucController}, \texttt{SanPhamController}, \texttt{AdminDanhMuc*}, \texttt{AdminSanPham*}, \texttt{TuVanAIController} & \texttt{modules/catalog/} \\ \hline
+\textbf{1. Auth \& RBAC} & \texttt{XacThucService}, \texttt{JwtService}, \texttt{PermissionService}, \texttt{NhanVienService}, \texttt{QuanTriTaiKhoanService}, \texttt{HoSoService} & \texttt{AuthController}, \texttt{HoSoController}, \texttt{NhanVienController}, \texttt{PhanQuyenController}, \texttt{TaiKhoanController} & \texttt{modules/auth/}, \texttt{features/permissions/} \\ \hline
+\textbf{2. Catalog \& Availability} & \texttt{DanhMucService}, \texttt{SanPhamService}, \texttt{AdminDanhMucService}, \texttt{AdminSanPhamService}, \texttt{KhaDungService}, \texttt{TuVanAIService} & \texttt{DanhMucController}, \texttt{SanPhamController}, \texttt{TuVanController} & \texttt{modules/catalog/} \\ \hline
 \textbf{3. Cart \& Quote} & \texttt{GioThueService}, \texttt{BaoGiaService} & \texttt{GioThueController} & \texttt{modules/catalog/cart/} \\ \hline
 \textbf{4. Order \& Hold 15'} & \texttt{DonThueService}, \texttt{TruyVanDonThueService}, \texttt{HuyDonService} & \texttt{DonThueController} & \texttt{modules/orders/} \\ \hline
 \textbf{5. Handover \& Return} & \texttt{ChuanBiDonService}, \texttt{PhanCongThietBiService}, \texttt{BanGiaoService}, \texttt{NhanTraService}, \texttt{TruyVanNhanTraService}, \texttt{QuaHanService} & \texttt{ChuanBiDonController}, \texttt{BanGiaoController}, \texttt{NhanTraController}, \texttt{QuaHanController} & \texttt{modules/orders/operations/} \\ \hline
 \textbf{6. Finance \& Deposit} & \texttt{ThanhToanService}, \texttt{PhuPhiService}, \texttt{DoiSoatService}, \texttt{HoanTienService} & \texttt{ThanhToanController}, \texttt{PhuPhiController}, \texttt{DoiSoatController}, \texttt{HoanTienController} & \texttt{modules/orders/finance/} \\ \hline
 \textbf{7. Inventory \& Lifecycle} & \texttt{NhaCungCapService}, \texttt{PhieuNhapService}, \texttt{NhapKhoService}, \texttt{ThietBiService}, \texttt{BaoTriService}, \texttt{VongDoiThietBiService}, \texttt{KhoService}, \texttt{DieuChinhKhoService} & \texttt{NhaCungCap*}, \texttt{PhieuNhap*}, \texttt{ThietBi*}, \texttt{BaoTri*}, \texttt{VongDoiThietBi*}, \texttt{Kho*}, \texttt{DieuChinhKho*} & \texttt{modules/inventory/} \\ \hline
-\textbf{8. Marketing \& Policy} & \texttt{KhuyenMaiService}, \texttt{QuanTriKhuyenMaiService}, \texttt{ChinhSachService} & \texttt{KhuyenMaiController}, \texttt{QuanTriKhuyenMai*}, \texttt{ChinhSachController} & \texttt{modules/marketing/} \\ \hline
-\textbf{9. Review, Notify \& Report} & \texttt{DanhGiaService}, \texttt{ThongBaoService}, \texttt{BaoCaoVanHanhService}, \texttt{BaoCaoTaiChinhService}, \texttt{BaoCaoKhoService}, \texttt{NhatKyService} & \texttt{DanhGia*}, \texttt{ThongBao*}, \texttt{BaoCaoVanHanh*}, \texttt{BaoCaoTaiChinh*}, \texttt{BaoCaoKho*}, \texttt{NhatKy*} & \texttt{modules/notifications/}, \texttt{modules/reports/} \\ \hline
+\textbf{8. Marketing \& Policy} & \texttt{KhuyenMaiService}, \texttt{QuanTriKhuyenMaiService}, \texttt{ChinhSachService} & \texttt{KhuyenMaiController}, \texttt{ChinhSachController} & \texttt{modules/marketing/} \\ \hline
+\textbf{9. Review, Notify \& Report} & \texttt{DanhGiaService}, \texttt{ThongBaoService}, \texttt{BaoCaoVanHanhService}, \texttt{BaoCaoTaiChinhService}, \texttt{BaoCaoKhoService}, \texttt{NhatKyService} & \texttt{DanhGiaController}, \texttt{ThongBaoController}, \texttt{BaoCaoVanHanhController}, \texttt{BaoCaoTaiChinhController}, \texttt{BaoCaoKhoController}, \texttt{NhatKyController} & \texttt{modules/notifications/}, \texttt{modules/reports/} \\ \hline
 \end{xltabular}
 }
 

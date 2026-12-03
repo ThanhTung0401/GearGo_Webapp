@@ -26,7 +26,7 @@ participant "Expiration\nJob (1'/lần)" as Job
 database "SQL Server\n(GearGoDb)" as DB
 
 == Giai đoạn 1: Tạo đơn thuê & Giữ chỗ 15 phút (Serializable) ==
-User -> Ctrl : POST /api/v1/don-thue\n(JWT + IdempotencyKey)
+User -> Ctrl : POST /api/don-thue\n(JWT + IdempotencyKey)
 Ctrl -> OrderSvc : TaoDonThueAsync(req)
 activate OrderSvc
 OrderSvc -> DB : BEGIN TX (Serializable)\nCheck Idempotency & Sweep Line

@@ -70,10 +70,6 @@
 \XeTeXinterchartoks \ttUpperClass \ttUpperClass = {\penalty300\hspace{0pt}}
 \XeTeXinterchartoks \ttUpperClass \ttLowerClass = {\penalty400\hspace{0pt}}
 
-% 3. Dự phòng cuối cùng: Nếu một từ đơn vẫn dài hơn độ rộng cột hẹp, cho phép ngắt ký tự
-\XeTeXinterchartoks \ttLowerClass \ttLowerClass = {\penalty800\hspace{0pt}}
-\XeTeXinterchartoks \ttDigitClass \ttDigitClass = {\penalty800\hspace{0pt}}
-
 % Cho phép ngắt dòng ngay sau dấu gạch dưới \_ ở mọi nơi
 \let\origunderscore\_
 \renewcommand{\_}{\origunderscore\allowbreak}
@@ -81,3 +77,6 @@
 % Bọc \texttt để chỉ bật XeTeXinterchartokenstate=1 bên trong các đoạn mã inline
 \let\origtexttt\texttt
 \renewcommand{\texttt}[1]{{\XeTeXinterchartokenstate=1\origtexttt{#1}}}
+
+% Chống đứt mồ côi 1 dòng ở đáy trang cho các khối mã nguồn minted
+\BeforeBeginEnvironment{minted}{\needspace{5\baselineskip}}

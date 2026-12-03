@@ -76,6 +76,8 @@ Hệ thống GearGo được phát triển theo kiến trúc tách biệt hoàn 
 
 \begin{table}[htbp]
 \centering
+\caption{Bảng tổng hợp ngăn xếp công nghệ sử dụng trong hệ thống GearGo}
+\label{tab:cong_nghe}
 \small
 \renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\textwidth}{|P{3.2cm}|P{4.3cm}|X|}
@@ -85,12 +87,10 @@ Hệ thống GearGo được phát triển theo kiến trúc tách biệt hoàn 
 \textbf{ORM \& Data Access} & Entity Framework Core 9 (\texttt{EF Core 9}) & Ánh xạ 41 thực thể C\# sang SQL Server qua Fluent API, quản lý Migrations và kiểm soát giao dịch \texttt{IsolationLevel.Serializable} \cite{efcore_transactions}. \\ \hline
 \textbf{Cơ sở dữ liệu} & Microsoft SQL Server 2022 (Docker Container) & Lưu trữ dữ liệu quan hệ toàn hệ thống, đảm bảo toàn vẹn khóa ngoại, ràng buộc Unique Index và khóa bản ghi mức giao dịch. \\ \hline
 \textbf{Bảo mật \& Phân quyền} & JWT Bearer + ASP.NET Core Identity + BCrypt & Xác thực không trạng thái (\textit{Stateless JWT}) \cite{rfc7519_jwt}, băm mật khẩu an toàn bằng \texttt{BCrypt.Net-Next}, kiểm soát quyền động qua \texttt{[RequirePermission]} và \texttt{IMemoryCache}. \\ \hline
-\textbf{Background Jobs} & \texttt{BackgroundService} (\texttt{IHostedService}) & Vận hành 3 tiến trình ngầm: \texttt{DonThueExpirationJob}, \texttt{HoanTienDoiChieuJob} và \texttt{ThongBaoJob}. \\ \hline
+\textbf{Background Jobs \& AI} & \texttt{IHostedService} + n8n/Gemini (\texttt{IAIProvider}) & Vận hành 3 tiến trình ngầm (\texttt{DonThueExpirationJob}, \texttt{HoanTienDoiChieuJob}, \texttt{ThongBaoJob}); hỗ trợ tư vấn AI qua workflow n8n + Gemini kèm cơ chế fallback Mock cục bộ. \\ \hline
 \textbf{Frontend SPA} & React 19, TypeScript 5.7, Vite 8, Tailwind CSS 4 & Xây dựng giao diện người dùng hiện đại, tách biệt 2 cổng Khách hàng (\texttt{/}) và Nội bộ (\texttt{/staff}), điều hướng với React Router DOM 7 \cite{react19_docs}. \\ \hline
-\textbf{Kiểm thử tự động} & xUnit, Vitest, Playwright E2E & Kiểm thử đơn vị Backend (xUnit), kiểm thử thành phần giao diện (Vitest) và kiểm thử đầu-cuối 10 phân hệ trên trình duyệt thật (Playwright) \cite{playwright_docs}. \\ \hline
+\textbf{Kiểm thử tự động} & xUnit, Vitest, Playwright E2E & Kiểm thử đơn vị Backend (xUnit), kiểm thử thành phần giao diện (Vitest) và kiểm thử đầu-cuối 10 phân hệ trên trình duyệt và API thật (Playwright) \cite{playwright_docs}. \\ \hline
 \end{tabularx}
-\caption{Bảng tổng hợp ngăn xếp công nghệ sử dụng trong hệ thống GearGo}
-\label{tab:cong_nghe}
 \end{table}
 
 \begin{figure}[htbp]
@@ -125,21 +125,21 @@ Dự án được Nhóm 10 triển khai theo mô hình lặp tăng trưởng qua
 
 \begin{table}[htbp]
 \centering
+\caption{Kế hoạch triển khai dự án GearGo qua 7 tuần phát triển}
+\label{tab:ke_hoach_7_tuan}
 \small
 \renewcommand{\arraystretch}{1.28}
 \begin{tabularx}{\textwidth}{|c|P{3.2cm}|X|P{3.6cm}|}
 \hline
 \rowcolor{black!10} \textbf{Tuần} & \textbf{Giai đoạn} & \textbf{Nội dung công việc trọng tâm} & \textbf{Sản phẩm bàn giao} \\ \hline
 Tuần 1 & Khởi tạo \& Thiết kế CSDL & Phân tích đặc tả 10 phân hệ, thiết kế ERD 39 bảng gốc, dựng khung Solution .NET 10, React 19 và Docker SQL Server. & \texttt{FullERDInitialCreate} Migration, Docker Compose \\ \hline
-Tuần 2 & Nền tảng, Danh mục, Giỏ \& Đặt đơn & Xây dựng xác thực JWT, CRUD Danh mục \& Sản phẩm, thuật toán khả dụng Sweep Line, Giỏ thuê, Đặt đơn giữ chỗ 15 phút, Thanh toán \& Job hết hạn. & 28 API nền tảng + Bộ test \texttt{test\_week2\_apis.mjs} \\ \hline
-Tuần 3 & Hồ sơ, Nhập kho, Chuẩn bị \& Bàn giao & Quản lý hồ sơ khách, theo dõi đơn, thông báo, CRUD Nhà cung cấp, Phiếu nhập nháp, Xác nhận nhập kho sinh Thiết bị, Phân công \& Phiếu bàn giao. & Các module W3-T1 đến W3-T8 (5 suites kiểm thử) \\ \hline
+Tuần 2 & Nền tảng, Danh mục, Giỏ \& Đặt đơn & Xây dựng xác thực JWT, CRUD Danh mục \& Sản phẩm, thuật toán khả dụng Sweep Line, Giỏ thuê, Đặt đơn giữ chỗ 15 phút, Thanh toán \& Job hết hạn. & 28 API nền tảng + Bộ kiểm thử tích hợp API \\ \hline
+Tuần 3 & Hồ sơ, Nhập kho, Chuẩn bị \& Bàn giao & Quản lý hồ sơ khách, theo dõi đơn, thông báo, CRUD Nhà cung cấp, Phiếu nhập nháp, Xác nhận nhập kho sinh Thiết bị, Phân công \& Phiếu bàn giao. & Các module W3-T1 đến W3-T8 \\ \hline
 Tuần 4 & Nhận trả, Quá hạn, Phụ phí \& Đối soát & Nhận trả nhiều đợt (1--N) \& duyệt kết luận mất đồ, xử lý đơn quá hạn, lập \& duyệt phụ phí tranh chấp, đối soát tiền cọc, thu thêm \& hoàn tiền. & Các module W4-T1 đến W4-T8 + Strategy Pattern \\ \hline
 Tuần 5 & Phân quyền động, Bảo trì \& Kiểm kê & Phân quyền RBAC động \texttt{[RequirePermission]}, quản lý bảo trì thiết bị, vòng đời giáng cấp/ngừng sử dụng, điều chỉnh phiếu nhập \& kiểm kê kho. & Các module W5-T1 đến W5-T5 + Migration RBAC \\ \hline
 Tuần 6 & Đánh giá, Khuyến mãi, Chính sách \& Báo cáo & Đánh giá sản phẩm \& phản hồi cửa hàng, quản trị khuyến mãi \& chính sách phiên bản, báo cáo vận hành, báo cáo tài chính \& nhật ký audit. & Các module W6-T1 đến W6-T6 + Xuất CSV \\ \hline
-Tuần 7 & Tích hợp E2E, VNPay \& Hoàn thiện báo cáo & Đồng bộ toàn diện 71 màn hình Frontend với Backend thật, tích hợp VNPay Sandbox, chạy kiểm thử Playwright 10 phân hệ và biên soạn báo cáo XeLaTeX. & Bộ test Playwright E2E + Báo cáo hoàn chỉnh \\ \hline
+Tuần 7 & Tích hợp E2E, VNPay \& Hoàn thiện báo cáo & Đồng bộ toàn diện 71 màn hình Frontend với Backend thật, tích hợp VNPay Sandbox, workflow n8n + Gemini, chạy Playwright 10 phân hệ và biên soạn báo cáo. & Bộ test Playwright E2E + Báo cáo hoàn chỉnh \\ \hline
 \end{tabularx}
-\caption{Kế hoạch triển khai dự án GearGo qua 7 tuần phát triển}
-\label{tab:ke_hoach_7_tuan}
 \end{table}
 
 \begin{figure}[htbp]

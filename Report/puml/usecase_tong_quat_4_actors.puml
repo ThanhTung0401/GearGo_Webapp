@@ -4,7 +4,8 @@ skinparam backgroundColor #FFFFFF
 skinparam defaultFontName "DejaVu Sans"
 skinparam defaultFontSize 12
 skinparam shadowing false
-skinparam packageStyle rectangle
+skinparam nodesep 25
+skinparam ranksep 60
 skinparam usecase {
     BackgroundColor #F8FAFC
     BorderColor #334155
@@ -20,49 +21,46 @@ title Sơ đồ Use Case Tổng quát Hệ thống GearGo (4 Tác nhân x 10 Ph�
 
 actor "Khách vãng lai\n(Guest)" as Guest
 actor "Khách hàng\n(Customer)" as Customer
-actor "Nhân viên\n(Staff - RBAC)" as Staff
-actor "Quản trị viên\n(Admin)" as Admin
 
-Customer -up-|> Guest
-Admin -up-|> Staff
-
-rectangle "Hệ thống Quản lý & Cho thuê Thiết bị Dã ngoại GearGo" {
+rectangle "Hệ thống Quản lý & Cho thuê Thiết bị GearGo (10 Phân hệ)" {
+    usecase "PH2: Tra cứu SP, Khả dụng\nSweep Line & Tư vấn AI" as PH2
     usecase "PH1: Tài khoản, Hồ sơ &\nPhân quyền động RBAC" as PH1
-    usecase "PH2: Tra cứu Sản phẩm,\nKhả dụng Sweep Line & AI" as PH2
     usecase "PH3: Giỏ thuê, Báo giá 24h,\nGiữ chỗ 15' & Hủy đơn" as PH3
-    usecase "PH4: Chuẩn bị FIFO, Bàn giao,\nNhận trả nhiều đợt & Quá hạn" as PH4
-    usecase "PH5: Thanh toán VietQR/VNPay,\nPhụ phí, Đối soát & Hoàn tiền" as PH5
-    usecase "PH6: Quản lý Danh mục, SP,\nBảo trì & Vòng đời Thiết bị" as PH6
-    usecase "PH7: Nhà cung cấp, Nhập kho\n& Kiểm kê điều chỉnh kho" as PH7
     usecase "PH8: Mã khuyến mãi &\nChính sách phiên bản" as PH8
     usecase "PH9: Đánh giá sau thuê &\nThông báo nghiệp vụ" as PH9
+    usecase "PH5: Thanh toán VNPay/VietQR,\nPhụ phí, Đối soát & Hoàn tiền" as PH5
+    usecase "PH4: Chuẩn bị FIFO, Bàn giao,\nNhận trả 1-N & Quá hạn" as PH4
+    usecase "PH6: Danh mục, Sản phẩm,\nBảo trì & Vòng đời TB" as PH6
+    usecase "PH7: Nhà cung cấp, Nhập kho\n& Kiểm kê điều chỉnh kho" as PH7
     usecase "PH10: Báo cáo Vận hành,\nTài chính & Nhật ký Audit" as PH10
 }
 
-Guest --> PH1 : Đăng ký / Đăng nhập
+actor "Nhân viên\n(Staff - RBAC)" as Staff
+actor "Quản trị viên\n(Admin)" as Admin
+
+Customer --|> Guest
+Admin --|> Staff
+
+' Nhánh trái: Guest & Customer
 Guest --> PH2
+Guest --> PH1
 
-Customer --> PH1 : Hồ sơ / OTP
 Customer --> PH3
-Customer --> PH4 : Theo dõi biên bản
-Customer --> PH5 : Thanh toán / Tranh chấp
-Customer --> PH8 : Áp mã giảm giá
-Customer --> PH9 : Đánh giá / Đọc TB
+Customer --> PH8
+Customer --> PH9
+Customer --> PH5
+Customer --> PH4
 
-Staff --> PH1 : Đăng nhập nội bộ
-Staff --> PH2 : Tư vấn khả dụng
-Staff --> PH4
-Staff --> PH5 : Lập phí / Đối soát
-Staff --> PH6 : Bảo trì / Đề nghị vòng đời
-Staff --> PH7 : Nhập nháp / Kiểm kê
-Staff --> PH9 : Xem thông báo
-Staff --> PH10 : Báo cáo ca (theo quyền)
+' Nhánh phải: Staff (Admin kế thừa toàn bộ quyền Staff + cấu hình hệ thống)
+PH1 <-- Staff
+PH2 <-- Staff
+PH4 <-- Staff
+PH5 <-- Staff
+PH6 <-- Staff
+PH7 <-- Staff
+PH9 <-- Staff
+PH10 <-- Staff
 
-Admin --> PH1 : Quản lý NV/KH & Phân quyền
-Admin --> PH5 : Duyệt tranh chấp / Bù trừ
-Admin --> PH6 : CRUD SP & Duyệt giáng cấp
-Admin --> PH7 : Xác nhận nhập / Duyệt điều chỉnh
-Admin --> PH8 : Cấu hình KM & Chính sách
-Admin --> PH9 : Kiểm duyệt đánh giá
-Admin --> PH10 : Báo cáo tổng hợp & Audit
+PH8 <-- Admin
+PH1 <-- Admin : Quản trị RBAC
 @enduml

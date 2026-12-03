@@ -3,39 +3,36 @@ skinparam dpi 220
 skinparam defaultFontName "DejaVu Sans"
 skinparam defaultFontSize 12
 skinparam shadowing false
+hide footbox
 
 title Biểu đồ Gantt Kế hoạch Triển khai Dự án GearGo (07 Tuần)
 Project starts 2026-10-05
 projectscale weekly
 
--- Giai đoạn 1: Khởi tạo & Nền tảng --
-[W1: Phân tích đặc tả, thiết kế ERD 41 bảng & Docker SQL] as [W1] lasts 7 days
-[W1] is colored in #3B82F6
+[GĐ1 - W1: Phân tích đặc tả, ERD 41 bảng & Docker SQL] as [W1] lasts 7 days
+[W1] is colored in #2563EB
 
-[W2: Auth JWT, Danh mục, SP, Sweep Line, Giỏ & Đặt giữ chỗ 15'] as [W2] lasts 7 days
+[GĐ1 - W2: Auth JWT, Danh mục, SP, Sweep Line, Giỏ & Giữ chỗ 15'] as [W2] lasts 7 days
 [W2] starts at [W1]'s end
-[W2] is colored in #2563EB
+[W2] is colored in #3B82F6
 
--- Giai đoạn 2: Vận hành Kho, Giao nhận & Đối soát --
-[W3: Hồ sơ, Thông báo, NCC, Nhập kho FIFO, Chuẩn bị & Bàn giao] as [W3] lasts 7 days
+[GĐ2 - W3: Hồ sơ, Thông báo, NCC, Nhập kho FIFO, Chuẩn bị & Bàn giao] as [W3] lasts 7 days
 [W3] starts at [W2]'s end
 [W3] is colored in #059669
 
-[W4: Nhận trả nhiều đợt (1-N), Quá hạn, Phụ phí, Đối soát & Hoàn tiền] as [W4] lasts 7 days
+[GĐ2 - W4: Nhận trả nhiều đợt (1-N), Quá hạn, Phụ phí, Đối soát & Hoàn tiền] as [W4] lasts 7 days
 [W4] starts at [W3]'s end
-[W4] is colored in #0D9488
+[W4] is colored in #10B981
 
--- Giai đoạn 3: Quản trị nâng cao & Báo cáo --
-[W5: RBAC động, Bảo trì, Giáng cấp thiết bị & Kiểm kê kho] as [W5] lasts 7 days
+[GĐ3 - W5: RBAC động, Bảo trì, Giáng cấp thiết bị & Kiểm kê kho] as [W5] lasts 7 days
 [W5] starts at [W4]'s end
 [W5] is colored in #D97706
 
-[W6: Đánh giá SP, Khuyến mãi, Chính sách phiên bản & Báo cáo] as [W6] lasts 7 days
+[GĐ3 - W6: Đánh giá SP, Khuyến mãi, Chính sách phiên bản & Báo cáo] as [W6] lasts 7 days
 [W6] starts at [W5]'s end
-[W6] is colored in #EA580C
+[W6] is colored in #F59E0B
 
--- Giai đoạn 4: Tích hợp, Kiểm thử & Nghiệm thu --
-[W7: Đồng bộ 71 màn hình FE, VNPay Sandbox, Playwright E2E & Báo cáo] as [W7] lasts 7 days
+[GĐ4 - W7: Đồng bộ 71 màn hình FE, VNPay, n8n/Gemini, Playwright & Báo cáo] as [W7] lasts 7 days
 [W7] starts at [W6]'s end
 [W7] is colored in #7C3AED
 

@@ -164,7 +164,7 @@ Dưới đây là đặc tả chi tiết 12 chức năng (Use Cases) cốt lõi 
     \item \textbf{Điều kiện trước:} Khách hàng có giỏ thuê hợp lệ; hệ thống có ít nhất một phiên bản chính sách (\texttt{CHINH\_SACH}) đang hiệu lực.
     \item \textbf{Luồng chính:}
     \begin{enumerate}
-        \item Khách hàng kiểm tra báo giá và nhấn \textit{Xác nhận đặt thuê} (\texttt{POST /api/v1/don-thue}).
+        \item Khách hàng kiểm tra báo giá và nhấn \textit{Xác nhận đặt thuê} (\texttt{POST /api/don-thue}).
         \item \texttt{DonThueController} trích xuất \texttt{MaTaiKhoan} trực tiếp từ JWT Claims (chống lỗ hổng IDOR giả mạo \texttt{MaKhachHang} từ body) và chuyển xuống \texttt{DonThueService.TaoDonThueAsync}.
         \item \texttt{DonThueService} mở giao dịch cơ sở dữ liệu với mức cô lập \texttt{IsolationLevel.Serializable}.
         \item Hệ thống kiểm tra \texttt{IdempotencyKey} (nếu trùng yêu cầu đã tạo trước đó thì trả lại ngay đơn cũ); tiếp theo gọi lại \texttt{KhaDungService.LayKhaDungNhieuAsync} ngay bên trong giao dịch để tái xác nhận số lượng khả dụng.
@@ -192,7 +192,7 @@ Dưới đây là đặc tả chi tiết 12 chức năng (Use Cases) cốt lõi 
     \item \textbf{Điều kiện trước:} Đơn thuê đã được khởi tạo trong hệ thống.
     \item \textbf{Luồng chính:}
     \begin{enumerate}
-        \item Khách hàng quét mã VietQR hoặc chuyển hướng sang cổng VNPay Sandbox (\texttt{POST /api/v1/thanh-toan/vnpay/tao-url}) để thanh toán tổng tiền (Tiền thuê sau giảm + Tiền cọc).
+        \item Khách hàng quét mã VietQR hoặc chuyển hướng sang cổng VNPay Sandbox (\texttt{POST /api/thanh-toan/vnpay/tao-url}) để thanh toán tổng tiền (Tiền thuê sau giảm + Tiền cọc).
         \item Khi nhận kết quả thanh toán (\texttt{ThanhToanService.XacNhanThanhToanAsync}), hệ thống mở giao dịch \texttt{Serializable} và kiểm tra tính Idempotent: nếu đã tồn tại bản ghi \texttt{THANH\_TOAN} thành công có cùng \texttt{MaGiaoDichCong}, lập tức trả về \texttt{MaYeuCau} cũ mà không ghi trùng.
         \item Hệ thống kiểm tra đơn đang ở trạng thái \texttt{ChoThanhToan} và đối chiếu $\lvert \texttt{SoTienDaTra} - \texttt{TongCanThu} \rvert \le 1\text{đ}$.
         \item Hệ thống tạo bản ghi \texttt{THANH\_TOAN} (\texttt{TrangThai = ThanhCong}) kèm 2 dòng \texttt{CHI\_TIET\_THANH\_TOAN} tách riêng mục đích \texttt{TienThue} và \texttt{TienCoc}.
@@ -283,9 +283,9 @@ Dưới đây là đặc tả chi tiết 12 chức năng (Use Cases) cốt lõi 
     \item \textbf{Điều kiện trước:} Đơn thuê đang ở trạng thái \texttt{DangThue} và đã có phiếu bàn giao \texttt{DaChot}.
     \item \textbf{Luồng chính:}
     \begin{enumerate}
-        \item Nhân viên truy vấn danh sách thiết bị còn nợ của đơn (\texttt{GET /api/v1/don-thue/\{id\}/thiet-bi-con-no}) và chọn các thiết bị khách mang trả trong đợt này để tạo phiếu nhận trả nháp (\texttt{LanTra = n}).
+        \item Nhân viên truy vấn danh sách thiết bị còn nợ của đơn (\texttt{GET /api/nhan-tra/theo-don/\{donId\}/con-no}) và chọn các thiết bị khách mang trả trong đợt này để tạo phiếu nhận trả nháp (\texttt{LanTra = n}).
         \item Nhân viên cập nhật kết quả kiểm tra thực tế cho từng thiết bị. Nếu trong phiếu nháp có thiết bị chưa thể kết luận ngay, nhân viên dùng chức năng \textit{Tách dòng nhận trả} để tách thiết bị đó sang phiếu nháp đợt kế tiếp, giúp chốt nhanh các thiết bị đã kiểm tra xong.
-        \item Nếu có dòng mang kết luận \texttt{MatThietBi}, Quản trị viên phải kiểm tra phụ phí bồi thường đã được duyệt và gọi API phê duyệt kết luận mất (\texttt{POST /api/v1/nhan-tra/chi-tiet/\{id\}/duyet-mat}).
+        \item Nếu có dòng mang kết luận \texttt{MatThietBi}, Quản trị viên phải kiểm tra phụ phí bồi thường đã được duyệt và gọi API phê duyệt kết luận mất (\texttt{POST /api/nhan-tra/\{phieuId\}/chi-tiet/\{chiTietId\}/duyet-mat}).
         \item Khi nhân viên nhấn \textit{Chốt phiếu nhận trả}, \texttt{NhanTraService} sử dụng \texttt{InspectionStrategyFactory} để thực thi chiến lược tương ứng cho từng dòng:
         \begin{itemize}
             \item \texttt{PassInspectionStrategy} (\texttt{Dat}): Chuyển thiết bị về ngay trạng thái \texttt{SanSang}.

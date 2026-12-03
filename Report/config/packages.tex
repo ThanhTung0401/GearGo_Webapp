@@ -16,6 +16,11 @@
 \usepackage{amsmath, amssymb, amsfonts, mathtools} % Ký hiệu và định dạng toán học
 \usepackage{chngcntr}                    % Quản lý counter (counterwithin)
 \usepackage{float}                       % Định vị chính xác vật thể (H)
+\usepackage[section]{placeins}           % Chặn hình ảnh/bảng trôi vượt sang section kế tiếp
+\usepackage{needspace}                   % Chống đứt mồ côi khung code 1 dòng ở cuối trang
+\usepackage{caption}                     % Căn chỉnh khoảng cách caption chuẩn học thuật
+\captionsetup[table]{skip=6pt}
+\usepackage{etoolbox}                    % Hook kiểm soát tự động trước môi trường minted
 \usepackage{tabularx}                    % Tạo bảng tự động điều chỉnh độ rộng
 \usepackage{longtable}                   % Hỗ trợ bảng dài nhiều trang
 \usepackage{xltabular}                   % Kết hợp linh hoạt giữa tabularx và longtable

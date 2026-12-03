@@ -37,7 +37,7 @@ package "Tầng Ứng dụng (Backend ASP.NET Core 10 Web API -- Port 5000)" as 
 package "Tầng Dữ liệu & Tích hợp ngoài" as DATA #FFF7ED {
     database "SQL Server 2022 Developer\nDocker Container: geargo-sql\n(41 bảng thực thể + Identity)" as SQL #FFEDD5
     cloud "Cổng Thanh toán\nVietQR / VNPay Sandbox\n(HMAC-SHA512 + IPN)" as VNPAY #F3E8FF
-    cloud "Dịch vụ Tư vấn AI\nTuVanAIService\n(Gemini / Mock Fallback)" as AI #F3E8FF
+    cloud "Dịch vụ Tư vấn AI\nTuVanAIService (IAIProvider)\n(n8n + Gemini / Mock Fallback)" as AI #F3E8FF
 }
 
 package "Hạ tầng Kiểm thử Tự động" as QA #F8FAFC {
