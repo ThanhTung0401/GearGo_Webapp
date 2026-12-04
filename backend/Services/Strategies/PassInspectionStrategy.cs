@@ -7,7 +7,8 @@ namespace GearGo.Services.Strategies;
 public class PassInspectionStrategy : IInspectionStrategy
 {
     public bool CanHandle(string ketLuan)
-        => ketLuan == KietDomainConstants.KetLuanKiemTra.Dat;
+        => ketLuan == DomainConstants.InspectionConclusions.Pass
+           || ketLuan == DomainConstants.InspectionConclusions.MissingAccessories;
 
     public Task XuLySauKiemTraAsync(
         ChiTietNhanTra chiTiet,

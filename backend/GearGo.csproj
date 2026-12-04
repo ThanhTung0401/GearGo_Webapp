@@ -6,7 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>GearGo</RootNamespace>
     <AssemblyName>GearGo</AssemblyName>
+    <DefaultItemExcludes>$(DefaultItemExcludes);test\**</DefaultItemExcludes>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- v2 §P3 — cho phép test project gọi internal seeders để setup RBAC trong test fixtures. -->
+    <InternalsVisibleTo Include="GearGo.Tests" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- EF Core 9 stable, tương thích .NET 10 -->
@@ -21,6 +27,7 @@
     </PackageReference>
     <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.*" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.*" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.*" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
   </ItemGroup>

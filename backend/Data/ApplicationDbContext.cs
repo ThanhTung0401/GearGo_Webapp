@@ -1,12 +1,19 @@
 using GearGo.Models.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace GearGo.Data;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<IdentityUser<long>, IdentityRole<long>, long>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options) { }
+
+    // ── Phân quyền động (feat/ROLE_Adjustment) ──
+    // AspNetRoles + AspNetRoleClaims (từ IdentityDbContext) lưu role + permission.
+    // AspNetUsers KHÔNG dùng; tài khoản vẫn ở TAI_KHOAN để không đụng BCrypt/JWT.
+    public DbSet<RolePermissionVersion> RolePermissionVersions { get; set; } = null!;
 
     // ── Tài khoản và hồ sơ ──────────────────────────────────────────────
     public DbSet<TaiKhoan> TaiKhoans { get; set; }
@@ -58,6 +65,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<ThongBao> ThongBaos { get; set; }
     public DbSet<LichSuTinhTrangThietBi> LichSuTinhTrangThietBis { get; set; }
     public DbSet<NhatKyThaoTac> NhatKyThaoTacs { get; set; }
+    public DbSet<NhatKyLienHeQuaHan> NhatKyLienHeQuaHans { get; set; }
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
@@ -503,6 +511,11 @@ public class ApplicationDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(d => d.MaNguoiAn)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            e.HasOne(d => d.NguoiPhanHoi)
+                .WithMany()
+                .HasForeignKey(d => d.MaNguoiPhanHoi)
+                .OnDelete(DeleteBehavior.Restrict);
         });
 
         // ── THÔNG BÁO ──
@@ -554,6 +567,28 @@ public class ApplicationDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(n => n.MaTaiKhoan)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ── NHẬT KÝ LIÊN HỆ QUÁ HẠN (UC4.4) ──
+        modelBuilder.Entity<NhatKyLienHeQuaHan>(e =>
+        {
+            e.HasIndex(n => new { n.MaDonThue, n.ThoiDiemLienHe });
+
+            e.HasOne(n => n.DonThue)
+                .WithMany()
+                .HasForeignKey(n => n.MaDonThue)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            e.HasOne(n => n.NguoiLienHe)
+                .WithMany()
+                .HasForeignKey(n => n.MaTaiKhoan)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ── INDEX IDEMPOTENCY CHO ĐƠN THUÊ (UC3.2) ──
+        modelBuilder.Entity<DonThue>(e =>
+        {
+            e.HasIndex(d => new { d.MaKhachHang, d.IdempotencyKey });
         });
     }
 }

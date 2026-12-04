@@ -17,7 +17,7 @@ namespace GearGo.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.20")
+                .HasAnnotation("ProductVersion", "9.0.23")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -425,6 +425,10 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_nguoi_an");
 
+                    b.Property<long?>("MaNguoiPhanHoi")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ma_nguoi_phan_hoi");
+
                     b.Property<DateTime?>("NgayCapNhat")
                         .HasColumnType("datetime2")
                         .HasColumnName("ngay_cap_nhat");
@@ -437,9 +441,17 @@ namespace GearGo.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("noi_dung");
 
+                    b.Property<string>("PhanHoiCuaHang")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("phan_hoi_cua_hang");
+
                     b.Property<int>("SoSao")
                         .HasColumnType("int")
                         .HasColumnName("so_sao");
+
+                    b.Property<DateTime?>("ThoiDiemPhanHoi")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("thoi_diem_phan_hoi");
 
                     b.Property<string>("TrangThaiHienThi")
                         .IsRequired()
@@ -453,6 +465,8 @@ namespace GearGo.Migrations
                         .IsUnique();
 
                     b.HasIndex("MaNguoiAn");
+
+                    b.HasIndex("MaNguoiPhanHoi");
 
                     b.ToTable("DANH_GIA");
                 });
@@ -616,6 +630,11 @@ namespace GearGo.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("han_thanh_toan");
 
+                    b.Property<string>("IdempotencyKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("idempotency_key");
+
                     b.Property<string>("KhuyenMaiLucDat")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("khuyen_mai_luc_dat");
@@ -696,9 +715,9 @@ namespace GearGo.Migrations
                     b.HasIndex("MaDonHienThi")
                         .IsUnique();
 
-                    b.HasIndex("MaKhachHang");
-
                     b.HasIndex("MaNguoiHuy");
+
+                    b.HasIndex("MaKhachHang", "IdempotencyKey");
 
                     b.ToTable("DON_THUE");
                 });
@@ -1322,6 +1341,57 @@ namespace GearGo.Migrations
                     b.ToTable("NHAN_VIEN");
                 });
 
+            modelBuilder.Entity("GearGo.Models.Entities.NhatKyLienHeQuaHan", b =>
+                {
+                    b.Property<long>("MaNhatKyLienHe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("ma_nhat_ky_lien_he");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaNhatKyLienHe"));
+
+                    b.Property<DateTime?>("HenTraMoi")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("hen_tra_moi");
+
+                    b.Property<string>("KenhLienHe")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("kenh_lien_he");
+
+                    b.Property<string>("KetQua")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("ket_qua");
+
+                    b.Property<long>("MaDonThue")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ma_don_thue");
+
+                    b.Property<long>("MaTaiKhoan")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ma_tai_khoan");
+
+                    b.Property<string>("NoiDung")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("noi_dung");
+
+                    b.Property<DateTime>("ThoiDiemLienHe")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("thoi_diem_lien_he");
+
+                    b.HasKey("MaNhatKyLienHe");
+
+                    b.HasIndex("MaTaiKhoan");
+
+                    b.HasIndex("MaDonThue", "ThoiDiemLienHe");
+
+                    b.ToTable("NHAT_KY_LIEN_HE_QUA_HAN");
+                });
+
             modelBuilder.Entity("GearGo.Models.Entities.NhatKyThaoTac", b =>
                 {
                     b.Property<long>("MaNhatKy")
@@ -1909,6 +1979,26 @@ namespace GearGo.Migrations
                     b.ToTable("PHU_PHI");
                 });
 
+            modelBuilder.Entity("GearGo.Models.Entities.RolePermissionVersion", b =>
+                {
+                    b.Property<string>("RoleName")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("role_name");
+
+                    b.Property<DateTime>("CapNhatLuc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("cap_nhat_luc");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint")
+                        .HasColumnName("version");
+
+                    b.HasKey("RoleName");
+
+                    b.ToTable("ROLE_PERMISSION_VERSION");
+                });
+
             modelBuilder.Entity("GearGo.Models.Entities.SanPham", b =>
                 {
                     b.Property<long>("MaSanPham")
@@ -2012,6 +2102,10 @@ namespace GearGo.Migrations
                     b.Property<DateTime>("NgayTao")
                         .HasColumnType("datetime2")
                         .HasColumnName("ngay_tao");
+
+                    b.Property<long>("PermissionVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("permission_version");
 
                     b.Property<string>("SoDienThoai")
                         .HasMaxLength(20)
@@ -2258,6 +2352,207 @@ namespace GearGo.Migrations
                     b.ToTable("THONG_BAO");
                 });
 
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<long>", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser<long>", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<long>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<long>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<long>", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<long>", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
+                });
+
             modelBuilder.Entity("GearGo.Models.Entities.ChiTietBanGiao", b =>
                 {
                     b.HasOne("GearGo.Models.Entities.PhanCongThietBi", "PhanCongThietBi")
@@ -2420,9 +2715,16 @@ namespace GearGo.Migrations
                         .HasForeignKey("MaNguoiAn")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("GearGo.Models.Entities.TaiKhoan", "NguoiPhanHoi")
+                        .WithMany()
+                        .HasForeignKey("MaNguoiPhanHoi")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("ChiTietDonThue");
 
                     b.Navigation("NguoiAn");
+
+                    b.Navigation("NguoiPhanHoi");
                 });
 
             modelBuilder.Entity("GearGo.Models.Entities.DanhMucSanPham", b =>
@@ -2689,6 +2991,25 @@ namespace GearGo.Migrations
                         .IsRequired();
 
                     b.Navigation("TaiKhoan");
+                });
+
+            modelBuilder.Entity("GearGo.Models.Entities.NhatKyLienHeQuaHan", b =>
+                {
+                    b.HasOne("GearGo.Models.Entities.DonThue", "DonThue")
+                        .WithMany()
+                        .HasForeignKey("MaDonThue")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GearGo.Models.Entities.TaiKhoan", "NguoiLienHe")
+                        .WithMany()
+                        .HasForeignKey("MaTaiKhoan")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DonThue");
+
+                    b.Navigation("NguoiLienHe");
                 });
 
             modelBuilder.Entity("GearGo.Models.Entities.NhatKyThaoTac", b =>
@@ -2973,6 +3294,57 @@ namespace GearGo.Migrations
                     b.Navigation("DonThue");
 
                     b.Navigation("TaiKhoan");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<long>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<long>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<long>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<long>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<long>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<long>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("GearGo.Models.Entities.ChiTietBanGiao", b =>

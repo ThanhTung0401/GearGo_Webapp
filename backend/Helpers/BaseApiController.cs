@@ -5,26 +5,42 @@ namespace GearGo.Helpers;
 
 public abstract class BaseApiController : ControllerBase
 {
-    protected IActionResult HandleResult<T>(Result<T> result)
-    {
-        if (result.ThanhCong)
-        {
-            return Ok(result.DuLieu);
-        }
+    /// <summary>Lấy mã tài khoản hiện tại từ JWT claims.</summary>
+    protected long MaTaiKhoanHienTai => User.LayMaTaiKhoan();
 
-        int statusCode = ResolveStatusCode(result.MaLoi);
-        return StatusCode(statusCode, new { result.MaLoi, result.ThongDiep });
+    /// <summary>
+    /// v2 §8.10 — biến thể an toàn cho action [AllowAnonymous]: trả về <paramref name="systemActor"/>
+    /// thay vì throw khi không có claim MaTaiKhoan (vd. callback payment gateway, cron, migration).
+    /// </summary>
+    protected long MaTaiKhoanHienTaiOrSystem(long systemActor)
+    {
+        var raw = User.FindFirst("MaTaiKhoan")?.Value
+                  ?? User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        return long.TryParse(raw, out var ma) ? ma : systemActor;
     }
 
-    protected IActionResult HandleCreatedResult<T>(Result<T> result)
-    {
-        if (result.ThanhCong)
-        {
-            return StatusCode(201, result.DuLieu);
-        }
+    protected IActionResult HandleResult<T>(Result<T> result, Func<string?, int>? statusResolver = null)
+        => result.ThanhCong
+            ? Ok(result.DuLieu)
+            : LoiActionResult(result.MaLoi, result.ThongDiep, result.ChiTiet, statusResolver);
 
-        int statusCode = ResolveStatusCode(result.MaLoi);
-        return StatusCode(statusCode, new { result.MaLoi, result.ThongDiep });
+    protected IActionResult HandleCreatedResult<T>(Result<T> result, Func<string?, int>? statusResolver = null)
+        => result.ThanhCong
+            ? StatusCode(201, result.DuLieu)
+            : LoiActionResult(result.MaLoi, result.ThongDiep, result.ChiTiet, statusResolver);
+
+    protected IActionResult HandleVoidResult(Result result, Func<string?, int>? statusResolver = null)
+        => result.ThanhCong
+            ? Ok(new { thongDiep = result.ThongDiep ?? "Thành công." })
+            : LoiActionResult(result.MaLoi, result.ThongDiep, result.ChiTiet, statusResolver);
+
+    private IActionResult LoiActionResult(string? maLoi, string? thongDiep, object? chiTiet, Func<string?, int>? statusResolver)
+    {
+        int statusCode = statusResolver != null ? statusResolver(maLoi) : ResolveStatusCode(maLoi);
+        object payload = chiTiet != null
+            ? new { maLoi, thongDiep, chiTiet }
+            : new { maLoi, thongDiep };
+        return StatusCode(statusCode, payload);
     }
 
     public static int ResolveStatusCode(string? maLoi) => maLoi switch
@@ -39,9 +55,12 @@ public abstract class BaseApiController : ControllerBase
         DomainConstants.Errors.SurchargeNotFound or
         DomainConstants.Errors.ReconciliationNotFound or
         DomainConstants.Errors.TransactionNotFound or
-        DomainConstants.Errors.ProductNotFound => 404,
+        DomainConstants.Errors.ProductNotFound or
+        DomainConstants.Errors.AccountNotFound => 404,
 
         DomainConstants.Errors.Forbidden or
+        DomainConstants.Errors.PermissionChanged or
+        DomainConstants.Errors.ForbiddenCostInspection or
         DomainConstants.Errors.NotAssignedStaff => 403,
 
         DomainConstants.Errors.InvalidState or
@@ -56,7 +75,14 @@ public abstract class BaseApiController : ControllerBase
         DomainConstants.Errors.StaffResigned or
         DomainConstants.Errors.EquipmentNotRecovered or
         DomainConstants.Errors.SupplementaryCollectionPending or
-        DomainConstants.Errors.ChangeViolatesCommitment => 409,
+        DomainConstants.Errors.ChangeViolatesCommitment or
+        DomainConstants.Errors.StaleAdjustmentSnapshot or
+        DomainConstants.Errors.MissingReceiptEvidence or
+        DomainConstants.Errors.DuplicateEquipmentCode or
+        DomainConstants.Errors.AdjustmentViolatesCommitment or
+        DomainConstants.Errors.ReceiptAlreadyApplied or
+        DomainConstants.Errors.ContactExists or
+        DomainConstants.Errors.LastActiveAdmin => 409,
 
         _ => 400
     };
