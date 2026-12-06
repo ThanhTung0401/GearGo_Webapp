@@ -126,7 +126,7 @@ export function RegisterView() {
         <div className="auth-wrapper text-center">
           <div className="auth-success-card">
             <div className="auth-success-icon">✓</div>
-            <h2 className="auth-title">Đăng ký thành công! (UC1.1)</h2>
+            <h2 className="auth-title">Đăng ký thành công!</h2>
             <p className="auth-subtitle mb-6">
               Chào mừng <strong>{createdCustomer.name}</strong> đến với GearGo! Mã khách hàng của bạn là <strong>{createdCustomer.id}</strong>.
             </p>
