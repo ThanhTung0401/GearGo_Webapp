@@ -36,7 +36,7 @@ public partial class TruyVanDonThueService : ITruyVanDonThueService
 
     public async Task<PagedResult<DonTomTatResponse>> LayDonCuaToiAsync(TimDonRequest filter, long maTaiKhoan)
     {
-        var maKhach = await ActorGuard.LayMaKhachHangAsync(_context, maTaiKhoan);
+        var maKhach = await ActorGuard.LayHoacTaoMaKhachHangAsync(_context, maTaiKhoan);
         var (trang, soMoi) = ChuanHoaPhanTrang(filter.Trang, filter.SoMoiTrang);
 
         var q = LocChung(_context.DonThues.AsNoTracking().Where(d => d.MaKhachHang == maKhach),
@@ -55,21 +55,21 @@ public partial class TruyVanDonThueService : ITruyVanDonThueService
 
     public async Task<DonChiTietResponse> LayChiTietDonCuaToiAsync(long maDonThue, long maTaiKhoan)
     {
-        var maKhach = await ActorGuard.LayMaKhachHangAsync(_context, maTaiKhoan);
+        var maKhach = await ActorGuard.LayHoacTaoMaKhachHangAsync(_context, maTaiKhoan);
         await EnsureChuDonAsync(maDonThue, maKhach);
         return await XayDungChiTietAsync(maDonThue, laNoiBo: false, maTaiKhoan);
     }
 
     public async Task<List<SuKienDonResponse>> LayLichSuDonCuaToiAsync(long maDonThue, long maTaiKhoan)
     {
-        var maKhach = await ActorGuard.LayMaKhachHangAsync(_context, maTaiKhoan);
+        var maKhach = await ActorGuard.LayHoacTaoMaKhachHangAsync(_context, maTaiKhoan);
         await EnsureChuDonAsync(maDonThue, maKhach);
         return await LayLichSuAsync(maDonThue, laNoiBo: false, maTaiKhoan);
     }
 
     public async Task<PhieuBanGiaoKhachResponse> LayBienBanBanGiaoCuaKhachAsync(long maDonThue, long maTaiKhoan)
     {
-        var maKhach = await ActorGuard.LayMaKhachHangAsync(_context, maTaiKhoan);
+        var maKhach = await ActorGuard.LayHoacTaoMaKhachHangAsync(_context, maTaiKhoan);
         await EnsureChuDonAsync(maDonThue, maKhach);
         var ds = await LayBanGiaoKhachAsync(maDonThue);
         return ds.FirstOrDefault() ?? throw new KhongTimThayException("Đơn thuê này chưa có biên bản bàn giao đã chốt.");

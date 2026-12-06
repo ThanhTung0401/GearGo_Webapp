@@ -86,18 +86,20 @@ public partial class TuVanAIService : ITuVanAIService
         var validSelections = new List<DongGoiYResponse>();
         foreach (var sel in selections)
         {
-            if (!candidateDict.TryGetValue(sel.MaSanPham, out var cand) || sel.SoLuong <= 0)
+            if (!candidateDict.TryGetValue(sel.MaSanPham, out var cand) || sel.SoLuong <= 0 || cand.SoLuongKhaDung <= 0)
             {
                 _logger.LogWarning("Bỏ qua sản phẩm AI đề xuất: {Ma}, SL={Qty}", sel.MaSanPham, sel.SoLuong);
                 continue;
             }
+            // Giới hạn số lượng AI đề xuất không vượt quá tồn kho khả dụng thực tế
+            var soLuongHopLe = Math.Min(sel.SoLuong, cand.SoLuongKhaDung);
             validSelections.Add(new DongGoiYResponse
             {
                 MaSanPham = cand.MaSanPham, MaSanPhamHienThi = cand.MaSanPhamHienThi, TenSanPham = cand.TenSanPham,
-                SoLuong = sel.SoLuong, SucChua = cand.SucChua, DonGiaThueMoiNgay = cand.GiaThueMoiNgay,
+                SoLuong = soLuongHopLe, SucChua = cand.SucChua, DonGiaThueMoiNgay = cand.GiaThueMoiNgay,
                 MucCocMoiThietBi = cand.MucCocMoiThietBi,
-                TienThue = cand.GiaThueMoiNgay * sel.SoLuong * thoiGianThueNgay,
-                TienCoc = cand.MucCocMoiThietBi * sel.SoLuong, SoLuongKhaDung = cand.SoLuongKhaDung,
+                TienThue = cand.GiaThueMoiNgay * soLuongHopLe * thoiGianThueNgay,
+                TienCoc = cand.MucCocMoiThietBi * soLuongHopLe, SoLuongKhaDung = cand.SoLuongKhaDung,
                 LyDo = string.IsNullOrWhiteSpace(sel.LyDo) ? "AI đề xuất phù hợp" : sel.LyDo
             });
         }

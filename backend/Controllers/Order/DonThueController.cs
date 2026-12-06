@@ -42,27 +42,27 @@ public class DonThueController : BaseApiController
             maLoi => maLoi switch { "DON_THUE_NOT_FOUND" => 404, "KHONG_CO_QUYEN" => 403, _ => 400 });
 
     [HttpGet]
-    [Authorize(Policy = "CustomerOnly")]
+    [Authorize(Roles = "KhachHang,NhanVien,QuanTriVien")]
     public async Task<IActionResult> LayDonCuaToi([FromQuery] TimDonRequest filter)
         => Ok(await _truyVanService.LayDonCuaToiAsync(filter, MaTaiKhoanHienTai));
 
     [HttpGet("{id:long}")]
-    [Authorize(Policy = "CustomerOnly")]
+    [Authorize(Roles = "KhachHang,NhanVien,QuanTriVien")]
     public async Task<IActionResult> LayChiTiet(long id)
         => Ok(await _truyVanService.LayChiTietDonCuaToiAsync(id, MaTaiKhoanHienTai));
 
     [HttpGet("{id:long}/lich-su")]
-    [Authorize(Policy = "CustomerOnly")]
+    [Authorize(Roles = "KhachHang,NhanVien,QuanTriVien")]
     public async Task<IActionResult> LayLichSu(long id)
         => Ok(await _truyVanService.LayLichSuDonCuaToiAsync(id, MaTaiKhoanHienTai));
 
     [HttpGet("{id:long}/ban-giao")]
-    [Authorize(Policy = "CustomerOnly")]
+    [Authorize(Roles = "KhachHang,NhanVien,QuanTriVien")]
     public async Task<IActionResult> LayBienBanBanGiao(long id)
         => Ok(await _truyVanService.LayBienBanBanGiaoCuaKhachAsync(id, MaTaiKhoanHienTai));
 
     [HttpPost]
-    [Authorize(Policy = "CustomerOnly")]
+    [Authorize(Roles = "KhachHang,NhanVien,QuanTriVien")]
     public async Task<IActionResult> TaoDonThue([FromBody] TaoDonThueRequest request)
     {
         request.MaTaiKhoan = MaTaiKhoanHienTai;
@@ -70,12 +70,12 @@ public class DonThueController : BaseApiController
     }
 
     [HttpGet("{id:long}/huy/xem-truoc")]
-    [Authorize(Policy = "CustomerOnly")]
+    [Authorize(Roles = "KhachHang,NhanVien,QuanTriVien")]
     public async Task<IActionResult> XemTruocHuy(long id, CancellationToken ct)
         => Ok(await _huyDonService.XemTruocHuyAsync(id, MaTaiKhoanHienTai, LoaiHuyDon.KhachHuy, ct));
 
     [HttpPost("{id:long}/huy")]
-    [Authorize(Policy = "CustomerOnly")]
+    [Authorize(Roles = "KhachHang,NhanVien,QuanTriVien")]
     public async Task<IActionResult> HuyDon(long id, [FromBody] HuyDonRequest request, CancellationToken ct)
         => Ok(await _huyDonService.KhachHuyAsync(id, request, MaTaiKhoanHienTai, ct));
 

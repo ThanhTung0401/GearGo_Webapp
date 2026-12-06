@@ -126,18 +126,19 @@ public partial class HuyDonService : IHuyDonService
     private async Task<TaiKhoan> KiemTraQuyenAsync(long maDonThue, long maTaiKhoan, string loaiHuy, CancellationToken ct)
     {
         var tk = await ActorGuard.LayTaiKhoanHoatDongAsync(_context, maTaiKhoan, ct);
-        if (tk.VaiTro == "KhachHang")
+        if (loaiHuy == LoaiHuyDon.KhachHuy)
         {
-            if (loaiHuy != LoaiHuyDon.KhachHuy)
-                throw new KhongCoQuyenHuyException("Khách hàng không được chọn hủy do cửa hàng hoặc ghi nhận không đến nhận.");
-            var maKhach = await ActorGuard.LayMaKhachHangAsync(_context, maTaiKhoan, ct);
+            // Cho phép khách hàng, nhân viên hoặc quản trị viên tự hủy đơn của chính mình
+            var maKhach = await ActorGuard.LayHoacTaoMaKhachHangAsync(_context, maTaiKhoan, ct);
             if (!await _context.DonThues.AnyAsync(d => d.MaDonThue == maDonThue && d.MaKhachHang == maKhach, ct))
-                throw new DonKhongTimThayException();
+                throw tk.VaiTro == "KhachHang"
+                    ? new DonKhongTimThayException()
+                    : new KhongCoQuyenHuyException("Nhân viên không hủy thay khách; dùng hủy do cửa hàng hoặc ghi nhận không đến nhận.");
             return tk;
         }
 
-        if (loaiHuy == LoaiHuyDon.KhachHuy)
-            throw new KhongCoQuyenHuyException("Nhân viên không hủy thay khách; dùng hủy do cửa hàng hoặc ghi nhận không đến nhận.");
+        if (tk.VaiTro == "KhachHang")
+            throw new KhongCoQuyenHuyException("Khách hàng không được chọn hủy do cửa hàng hoặc ghi nhận không đến nhận.");
         if (loaiHuy == LoaiHuyDon.CuaHangHuy) await ActorGuard.EnsureQuanTriVienAsync(_context, maTaiKhoan, ct);
         else await ActorGuard.EnsureVanHanhAsync(_context, maTaiKhoan, ct);
 
