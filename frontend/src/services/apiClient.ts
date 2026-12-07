@@ -8,7 +8,7 @@ import { permissionsRef } from "../features/permissions/PermissionsContext";
 
 const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
 
-export const API_BASE = (env.VITE_API_URL ?? "").replace(/\/+$/, "");
+export const API_BASE = (env.VITE_API_BASE_URL ?? env.VITE_API_URL ?? "").replace(/\/+$/, "");
 export const TOKEN_KEY = "geargo-token";
 
 /**
@@ -16,7 +16,7 @@ export const TOKEN_KEY = "geargo-token";
  */
 export function resolveAssetUrl(url: string | undefined | null): string {
   if (!url) return "";
-  if (url.startsWith("/uploads/")) {
+  if (url.startsWith("/uploads/") || url.startsWith("/images/")) {
     return API_BASE ? `${API_BASE}${url}` : url;
   }
   return url;
@@ -27,7 +27,7 @@ export function resolveAssetUrl(url: string | undefined | null): string {
  */
 export function toRelativeAssetUrl(url: string): string {
   const trimmed = url.trim();
-  if (API_BASE && trimmed.startsWith(`${API_BASE}/uploads/`)) {
+  if (API_BASE && (trimmed.startsWith(`${API_BASE}/uploads/`) || trimmed.startsWith(`${API_BASE}/images/`))) {
     return trimmed.slice(API_BASE.length);
   }
   return trimmed;
