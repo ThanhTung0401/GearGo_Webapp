@@ -159,7 +159,7 @@ internal static class NguoiDungNhanSuSeeder
                     "0000000001",
                     DomainConstants.SystemActors.SystemRole,
                     DomainConstants.AccountStatus.Active,
-                    DateTime.Now);
+                    DateTime.UtcNow);
             }
             if (needGateway)
             {
@@ -171,7 +171,7 @@ internal static class NguoiDungNhanSuSeeder
                     "0000000002",
                     DomainConstants.SystemActors.SystemRole,
                     DomainConstants.AccountStatus.Active,
-                    DateTime.Now);
+                    DateTime.UtcNow);
             }
         }
         finally
