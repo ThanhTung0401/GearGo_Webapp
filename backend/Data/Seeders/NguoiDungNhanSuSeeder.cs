@@ -144,45 +144,47 @@ internal static class NguoiDungNhanSuSeeder
 
         var needSeeder = !existing.Contains(DomainConstants.SystemActors.Seeder);
         var needGateway = !existing.Contains(DomainConstants.SystemActors.Gateway);
-        if (!needSeeder && !needGateway) return;
 
-        await using var tx = await context.Database.BeginTransactionAsync();
-        try
+        if (needSeeder || needGateway)
         {
-            if (needSeeder)
+            await using var tx = await context.Database.BeginTransactionAsync();
+            try
             {
-                await context.Database.ExecuteSqlRawAsync(
-                    "INSERT INTO \"TAI_KHOAN\" (ma_tai_khoan, email, so_dien_thoai, mat_khau_bam, vai_tro, trang_thai, ly_do_khoa, ngay_tao, ngay_cap_nhat, permission_version) " +
-                    "VALUES ({0}, {1}, {2}, NULL, {3}, {4}, NULL, {5}, {5}, 0)",
-                    DomainConstants.SystemActors.Seeder,
-                    "system@geargo.local",
-                    "0000000001",
-                    DomainConstants.SystemActors.SystemRole,
-                    DomainConstants.AccountStatus.Active,
-                    DateTime.UtcNow);
+                if (needSeeder)
+                {
+                    await context.Database.ExecuteSqlRawAsync(
+                        "INSERT INTO \"TAI_KHOAN\" (ma_tai_khoan, email, so_dien_thoai, mat_khau_bam, vai_tro, trang_thai, ly_do_khoa, ngay_tao, ngay_cap_nhat, permission_version) " +
+                        "VALUES ({0}, {1}, {2}, NULL, {3}, {4}, NULL, {5}, {5}, 0)",
+                        DomainConstants.SystemActors.Seeder,
+                        "system@geargo.local",
+                        "0000000001",
+                        DomainConstants.SystemActors.SystemRole,
+                        DomainConstants.AccountStatus.Active,
+                        DateTime.UtcNow);
+                }
+                if (needGateway)
+                {
+                    await context.Database.ExecuteSqlRawAsync(
+                        "INSERT INTO \"TAI_KHOAN\" (ma_tai_khoan, email, so_dien_thoai, mat_khau_bam, vai_tro, trang_thai, ly_do_khoa, ngay_tao, ngay_cap_nhat, permission_version) " +
+                        "VALUES ({0}, {1}, {2}, NULL, {3}, {4}, NULL, {5}, {5}, 0)",
+                        DomainConstants.SystemActors.Gateway,
+                        "gateway@geargo.local",
+                        "0000000002",
+                        DomainConstants.SystemActors.SystemRole,
+                        DomainConstants.AccountStatus.Active,
+                        DateTime.UtcNow);
+                }
             }
-            if (needGateway)
+            finally
             {
-                await context.Database.ExecuteSqlRawAsync(
-                    "INSERT INTO \"TAI_KHOAN\" (ma_tai_khoan, email, so_dien_thoai, mat_khau_bam, vai_tro, trang_thai, ly_do_khoa, ngay_tao, ngay_cap_nhat, permission_version) " +
-                    "VALUES ({0}, {1}, {2}, NULL, {3}, {4}, NULL, {5}, {5}, 0)",
-                    DomainConstants.SystemActors.Gateway,
-                    "gateway@geargo.local",
-                    "0000000002",
-                    DomainConstants.SystemActors.SystemRole,
-                    DomainConstants.AccountStatus.Active,
-                    DateTime.UtcNow);
             }
+            await tx.CommitAsync();
         }
-        finally
-        {
-        }
-        await tx.CommitAsync();
 
-        // Advance identity sequence past the manually-inserted rows so EF Core auto-generated IDs don't collide
+        // Always advance identity sequence past manually-inserted IDs so EF Core auto-generated IDs don't collide
         await context.Database.ExecuteSqlRawAsync(
             "SELECT setval(pg_get_serial_sequence('\"TAI_KHOAN\"', 'ma_tai_khoan'), " +
-            "(SELECT MAX(ma_tai_khoan) FROM \"TAI_KHOAN\"))");
+            "GREATEST((SELECT MAX(ma_tai_khoan) FROM \"TAI_KHOAN\"), 2))");
     }
 
     private static async Task<TaiKhoan> UpsertTaiKhoanAsync(
