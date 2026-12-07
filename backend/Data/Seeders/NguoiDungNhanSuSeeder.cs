@@ -146,10 +146,7 @@ internal static class NguoiDungNhanSuSeeder
         var needGateway = !existing.Contains(DomainConstants.SystemActors.Gateway);
         if (!needSeeder && !needGateway) return;
 
-        // Ép identity-insert ở mức bảng cho DbContext hiện tại; chạy trong 1 transaction để
-        // đảm bảo SET IDENTITY_INSERT tồn tại trên đúng connection khi INSERT.
         await using var tx = await context.Database.BeginTransactionAsync();
-        await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT TAI_KHOAN ON");
         try
         {
             if (needSeeder)
@@ -179,7 +176,6 @@ internal static class NguoiDungNhanSuSeeder
         }
         finally
         {
-            await context.Database.ExecuteSqlRawAsync("SET IDENTITY_INSERT TAI_KHOAN OFF");
         }
         await tx.CommitAsync();
     }

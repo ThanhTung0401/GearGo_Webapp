@@ -3,27 +3,27 @@ using System;
 using GearGo.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace GearGo.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260924045627_FullERDInitialCreate")]
-    partial class FullERDInitialCreate
+    [Migration("20261207023857_InitialPostgres")]
+    partial class InitialPostgres
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.20")
-                .HasAnnotation("Relational:MaxIdentifierLength", 128);
+                .HasAnnotation("ProductVersion", "9.0.23")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("GearGo.Models.Entities.ChiTietBanGiao", b =>
                 {
@@ -32,14 +32,14 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chi_tiet_ban_giao");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaChiTietBanGiao"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChiTietBanGiao"));
 
                     b.Property<string>("DanhSachAnh")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("danh_sach_anh");
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<long>("MaPhanCong")
@@ -55,7 +55,7 @@ namespace GearGo.Migrations
                         .HasColumnName("phu_kien_thuc_giao");
 
                     b.Property<string>("TinhTrangTruocThue")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("tinh_trang_truoc_thue");
 
                     b.HasKey("MaChiTietBanGiao");
@@ -75,10 +75,10 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chi_tiet_dieu_chinh");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaChiTietDieuChinh"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChiTietDieuChinh"));
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<string>("GiaTriSau")
@@ -119,15 +119,12 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chi_tiet_don");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaChiTietDon"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChiTietDon"));
 
                     b.Property<decimal>("DonGiaThueMoiNgay")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)")
                         .HasColumnName("don_gia_thue_moi_ngay");
-
-                    b.Property<long?>("DonThueMaDonThue")
-                        .HasColumnType("bigint");
 
                     b.Property<decimal>("GiaTriBoiThuongMoiThietBi")
                         .HasPrecision(18, 2)
@@ -152,16 +149,16 @@ namespace GearGo.Migrations
                         .HasColumnName("phu_kien_va_muc_boi_thuong_luc_dat");
 
                     b.Property<int>("SoLuong")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("so_luong");
 
                     b.Property<int>("SoNgayTinhTien")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("so_ngay_tinh_tien");
 
                     b.Property<string>("TenSanPhamLucDat")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_san_pham_luc_dat");
 
                     b.Property<decimal>("TienGiam")
@@ -170,8 +167,6 @@ namespace GearGo.Migrations
                         .HasColumnName("tien_giam");
 
                     b.HasKey("MaChiTietDon");
-
-                    b.HasIndex("DonThueMaDonThue");
 
                     b.HasIndex("MaDonThue");
 
@@ -187,7 +182,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chi_tiet_gio");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaChiTietGio"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChiTietGio"));
 
                     b.Property<long>("MaGioThue")
                         .HasColumnType("bigint")
@@ -198,7 +193,7 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_san_pham");
 
                     b.Property<int>("SoLuong")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("so_luong");
 
                     b.HasKey("MaChiTietGio");
@@ -217,23 +212,23 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chi_tiet_nhan_tra");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaChiTietNhanTra"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChiTietNhanTra"));
 
                     b.Property<string>("BienBanMat")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("bien_ban_mat");
 
                     b.Property<string>("DanhSachAnh")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("danh_sach_anh");
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<string>("KetLuan")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("ket_luan");
 
                     b.Property<long>("MaChiTietBanGiao")
@@ -249,28 +244,28 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_phieu_nhan_tra");
 
                     b.Property<string>("PhuKienConThieu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("phu_kien_con_thieu");
 
                     b.Property<string>("PhuKienThucNhan")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("phu_kien_thuc_nhan");
 
                     b.Property<DateTime?>("ThoiDiemDuyetMat")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_duyet_mat");
 
                     b.Property<DateTime?>("ThoiDiemTraThucTe")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_tra_thuc_te");
 
                     b.Property<string>("TinhTrangSauThue")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("tinh_trang_sau_thue");
 
                     b.Property<string>("TrangThaiXuLy")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_xu_ly");
 
                     b.HasKey("MaChiTietNhanTra");
@@ -292,15 +287,15 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chi_tiet_phieu_nhap");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaChiTietPhieuNhap"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChiTietPhieuNhap"));
 
                     b.Property<decimal>("DonGiaNhap")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("don_gia_nhap");
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<long>("MaPhieuNhap")
@@ -312,16 +307,16 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_san_pham");
 
                     b.Property<int>("SoLuong")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("so_luong");
 
                     b.Property<string>("TenSanPhamLucNhap")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_san_pham_luc_nhap");
 
                     b.Property<string>("TinhTrangKhiNhap")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("tinh_trang_khi_nhap");
 
                     b.HasKey("MaChiTietPhieuNhap");
@@ -340,7 +335,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chi_tiet_thanh_toan");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaChiTietThanhToan"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChiTietThanhToan"));
 
                     b.Property<long>("MaThanhToan")
                         .HasColumnType("bigint")
@@ -349,7 +344,7 @@ namespace GearGo.Migrations
                     b.Property<string>("MucDich")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("muc_dich");
 
                     b.Property<decimal>("SoTien")
@@ -371,14 +366,14 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chinh_sach");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaChinhSach"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChinhSach"));
 
                     b.Property<long>("MaNguoiTao")
                         .HasColumnType("bigint")
                         .HasColumnName("ma_nguoi_tao");
 
                     b.Property<DateTime>("NgayTao")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_tao");
 
                     b.Property<string>("NoiDungChinhSach")
@@ -386,16 +381,16 @@ namespace GearGo.Migrations
                         .HasColumnName("noi_dung_chinh_sach");
 
                     b.Property<int>("PhienBan")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("phien_ban");
 
                     b.Property<string>("TenChinhSach")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_chinh_sach");
 
                     b.Property<DateTime>("ThoiDiemApDung")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_ap_dung");
 
                     b.HasKey("MaChinhSach");
@@ -415,14 +410,14 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_danh_gia");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaDanhGia"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaDanhGia"));
 
                     b.Property<string>("DanhSachAnh")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("danh_sach_anh");
 
                     b.Property<string>("LyDoAn")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do_an");
 
                     b.Property<long>("MaChiTietDon")
@@ -433,26 +428,38 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_nguoi_an");
 
+                    b.Property<long?>("MaNguoiPhanHoi")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ma_nguoi_phan_hoi");
+
                     b.Property<DateTime?>("NgayCapNhat")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_cap_nhat");
 
                     b.Property<DateTime>("NgayTao")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_tao");
 
                     b.Property<string>("NoiDung")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("noi_dung");
 
+                    b.Property<string>("PhanHoiCuaHang")
+                        .HasColumnType("text")
+                        .HasColumnName("phan_hoi_cua_hang");
+
                     b.Property<int>("SoSao")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("so_sao");
+
+                    b.Property<DateTime?>("ThoiDiemPhanHoi")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("thoi_diem_phan_hoi");
 
                     b.Property<string>("TrangThaiHienThi")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_hien_thi");
 
                     b.HasKey("MaDanhGia");
@@ -461,6 +468,8 @@ namespace GearGo.Migrations
                         .IsUnique();
 
                     b.HasIndex("MaNguoiAn");
+
+                    b.HasIndex("MaNguoiPhanHoi");
 
                     b.ToTable("DANH_GIA");
                 });
@@ -472,28 +481,28 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_danh_muc");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaDanhMuc"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaDanhMuc"));
 
                     b.Property<long?>("MaDanhMucCha")
                         .HasColumnType("bigint")
                         .HasColumnName("ma_danh_muc_cha");
 
                     b.Property<string>("MoTa")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("mo_ta");
 
                     b.Property<string>("TenDanhMuc")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ten_danh_muc");
 
                     b.Property<int>("ThuTuHienThi")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("thu_tu_hien_thi");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaDanhMuc");
@@ -510,7 +519,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_doi_soat");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaDoiSoat"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaDoiSoat"));
 
                     b.Property<string>("BangTinhDoiSoat")
                         .HasColumnType("nvarchar(max)")
@@ -519,11 +528,11 @@ namespace GearGo.Migrations
                     b.Property<string>("LoaiDoiSoat")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("loai_doi_soat");
 
                     b.Property<string>("LyDoDieuChinh")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do_dieu_chinh");
 
                     b.Property<long?>("MaDoiSoatGoc")
@@ -544,41 +553,41 @@ namespace GearGo.Migrations
 
                     b.Property<decimal>("SoTienCanHoan")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("so_tien_can_hoan");
 
                     b.Property<decimal>("SoTienCanThuThem")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("so_tien_can_thu_them");
 
                     b.Property<string>("TenNguoiChotLucDoiSoat")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nguoi_chot_luc_doi_soat");
 
                     b.Property<DateTime?>("ThoiDiemChot")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_chot");
 
                     b.Property<DateTime>("ThoiDiemLap")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_lap");
 
                     b.Property<decimal>("TienCocDuocDoiSoat")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("tien_coc_duoc_doi_soat");
 
                     b.Property<decimal>("TongPhuPhiDuocDuyet")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("tong_phu_phi_duoc_duyet");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaDoiSoat");
@@ -601,35 +610,40 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_don_thue");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaDonThue"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaDonThue"));
 
                     b.Property<string>("EmailLienHe")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("email_lien_he");
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<DateTime>("GioNhanDuKien")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("gio_nhan_du_kien");
 
                     b.Property<DateTime>("GioTraDuKien")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("gio_tra_du_kien");
 
                     b.Property<DateTime?>("HanThanhToan")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("han_thanh_toan");
+
+                    b.Property<string>("IdempotencyKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("idempotency_key");
 
                     b.Property<string>("KhuyenMaiLucDat")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("khuyen_mai_luc_dat");
 
                     b.Property<string>("LyDoHuy")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do_huy");
 
                     b.Property<long>("MaChinhSach")
@@ -639,7 +653,7 @@ namespace GearGo.Migrations
                     b.Property<string>("MaDonHienThi")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("ma_don_hien_thi");
 
                     b.Property<long>("MaKhachHang")
@@ -651,25 +665,25 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_nguoi_huy");
 
                     b.Property<DateTime>("NgayDat")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_dat");
 
                     b.Property<string>("SoDienThoaiNguoiNhan")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)")
+                        .HasColumnType("character varying(20)")
                         .HasColumnName("so_dien_thoai_nguoi_nhan");
 
                     b.Property<string>("TenNguoiNhan")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nguoi_nhan");
 
                     b.Property<DateTime?>("ThoiDiemHoanTat")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_hoan_tat");
 
                     b.Property<DateTime?>("ThoiDiemHuy")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_huy");
 
                     b.Property<decimal>("TienThueGiuLaiKhiHuy")
@@ -694,7 +708,7 @@ namespace GearGo.Migrations
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaDonThue");
@@ -704,9 +718,9 @@ namespace GearGo.Migrations
                     b.HasIndex("MaDonHienThi")
                         .IsUnique();
 
-                    b.HasIndex("MaKhachHang");
-
                     b.HasIndex("MaNguoiHuy");
+
+                    b.HasIndex("MaKhachHang", "IdempotencyKey");
 
                     b.ToTable("DON_THUE");
                 });
@@ -718,7 +732,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_giao_dich_doi_soat");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaGiaoDichDoiSoat"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaGiaoDichDoiSoat"));
 
                     b.Property<long>("MaChiTietThanhToan")
                         .HasColumnType("bigint")
@@ -745,14 +759,14 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_gio_thue");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaGioThue"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaGioThue"));
 
                     b.Property<DateTime?>("GioNhanDuKien")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("gio_nhan_du_kien");
 
                     b.Property<DateTime?>("GioTraDuKien")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("gio_tra_du_kien");
 
                     b.Property<long>("MaKhachHang")
@@ -764,7 +778,7 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_khuyen_mai");
 
                     b.Property<DateTime>("NgayCapNhat")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_cap_nhat");
 
                     b.HasKey("MaGioThue");
@@ -784,27 +798,27 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_giu_cho");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaGiuCho"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaGiuCho"));
 
                     b.Property<long>("MaChiTietDon")
                         .HasColumnType("bigint")
                         .HasColumnName("ma_chi_tiet_don");
 
                     b.Property<DateTime?>("ThoiDiemGiaiPhong")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_giai_phong");
 
                     b.Property<DateTime>("ThoiDiemHetHan")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_het_han");
 
                     b.Property<DateTime>("ThoiDiemTao")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_tao");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaGiuCho");
@@ -822,15 +836,15 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_hinh_anh");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaHinhAnh"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaHinhAnh"));
 
                     b.Property<string>("DuongDan")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("duong_dan");
 
                     b.Property<bool>("LaAnhChinh")
-                        .HasColumnType("bit")
+                        .HasColumnType("boolean")
                         .HasColumnName("la_anh_chinh");
 
                     b.Property<long>("MaSanPham")
@@ -838,7 +852,7 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_san_pham");
 
                     b.Property<int>("ThuTu")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("thu_tu");
 
                     b.HasKey("MaHinhAnh");
@@ -855,19 +869,19 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_hoan_tien");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaHoanTien"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaHoanTien"));
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<string>("LoaiHoan")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("loai_hoan");
 
                     b.Property<string>("LyDo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do");
 
                     b.Property<long>("MaChiTietThanhToanGoc")
@@ -880,7 +894,7 @@ namespace GearGo.Migrations
 
                     b.Property<string>("MaGiaoDichHoanCong")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ma_giao_dich_hoan_cong");
 
                     b.Property<long?>("MaNguoiXuLy")
@@ -889,26 +903,26 @@ namespace GearGo.Migrations
 
                     b.Property<string>("MaYeuCau")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("ma_yeu_cau");
 
                     b.Property<decimal>("SoTien")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("so_tien");
 
                     b.Property<DateTime?>("ThoiDiemThanhCong")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_thanh_cong");
 
                     b.Property<DateTime>("ThoiDiemYeuCau")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_yeu_cau");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaHoanTien");
@@ -920,8 +934,7 @@ namespace GearGo.Migrations
                     b.HasIndex("MaNguoiXuLy");
 
                     b.HasIndex("MaYeuCau")
-                        .IsUnique()
-                        .HasFilter("[ma_yeu_cau] IS NOT NULL");
+                        .IsUnique();
 
                     b.ToTable("HOAN_TIEN");
                 });
@@ -933,19 +946,19 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_khach_hang");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaKhachHang"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaKhachHang"));
 
                     b.Property<string>("AnhDaiDien")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("anh_dai_dien");
 
                     b.Property<string>("DiaChi")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("dia_chi");
 
                     b.Property<string>("HoTen")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ho_ten");
 
                     b.Property<long>("MaTaiKhoan")
@@ -971,60 +984,60 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_khuyen_mai");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaKhuyenMai"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaKhuyenMai"));
 
                     b.Property<DateTime>("BatDau")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("bat_dau");
 
                     b.Property<decimal>("GiaTriGiam")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("gia_tri_giam");
 
                     b.Property<int?>("GioiHanMoiKhach")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("gioi_han_moi_khach");
 
                     b.Property<int?>("GioiHanTongLuot")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("gioi_han_tong_luot");
 
                     b.Property<DateTime>("KetThuc")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ket_thuc");
 
                     b.Property<int>("LoaiGiam")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("loai_giam");
 
                     b.Property<string>("MaGiamGia")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("ma_giam_gia");
 
                     b.Property<decimal?>("MucGiamToiDa")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("muc_giam_toi_da");
 
                     b.Property<int>("PhamVi")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("pham_vi_ap_dung");
 
                     b.Property<string>("TenKhuyenMai")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_khuyen_mai");
 
                     b.Property<decimal>("TienThueToiThieu")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("tien_thue_toi_thieu");
 
                     b.Property<int>("TrangThai")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaKhuyenMai");
@@ -1076,10 +1089,10 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_lich_su_thiet_bi");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaLichSuThietBi"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaLichSuThietBi"));
 
                     b.Property<string>("LyDo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do");
 
                     b.Property<long?>("MaNguoiThucHien")
@@ -1095,25 +1108,25 @@ namespace GearGo.Migrations
                         .HasColumnName("tham_chieu_chung_tu");
 
                     b.Property<DateTime>("ThoiDiem")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem");
 
                     b.Property<string>("TinhTrangSau")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("tinh_trang_sau");
 
                     b.Property<string>("TinhTrangTruoc")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("tinh_trang_truoc");
 
                     b.Property<string>("TrangThaiSau")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_sau");
 
                     b.Property<string>("TrangThaiTruoc")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_truoc");
 
                     b.HasKey("MaLichSuThietBi");
@@ -1132,10 +1145,10 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_lich_su_don");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaLichSuDon"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaLichSuDon"));
 
                     b.Property<string>("LyDo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do");
 
                     b.Property<long>("MaDonThue")
@@ -1147,17 +1160,17 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_nguoi_thuc_hien");
 
                     b.Property<DateTime>("ThoiDiem")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem");
 
                     b.Property<string>("TrangThaiSau")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("trang_thai_sau");
 
                     b.Property<string>("TrangThaiTruoc")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("trang_thai_truoc");
 
                     b.HasKey("MaLichSuDon");
@@ -1176,7 +1189,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_luot_su_dung");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaLuotSuDung"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaLuotSuDung"));
 
                     b.Property<long>("MaDonThue")
                         .HasColumnType("bigint")
@@ -1192,25 +1205,25 @@ namespace GearGo.Migrations
                         .HasColumnName("so_tien_giam");
 
                     b.Property<DateTime?>("ThoiDiemGiaiPhong")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_giai_phong");
 
                     b.Property<DateTime>("ThoiDiemGiuLuot")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_giu_luot");
 
                     b.Property<DateTime>("ThoiDiemHetHan")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_het_han");
 
                     b.Property<DateTime?>("ThoiDiemSuDung")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_su_dung");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaLuotSuDung");
@@ -1230,52 +1243,52 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_nha_cung_cap");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaNhaCungCap"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaNhaCungCap"));
 
                     b.Property<string>("DiaChi")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("dia_chi");
 
                     b.Property<string>("Email")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("email");
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<string>("MaNhaCungCapHienThi")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("ma_nha_cung_cap_hien_thi");
 
                     b.Property<string>("MaSoThue")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("ma_so_thue");
 
                     b.Property<string>("NguoiLienHe")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("nguoi_lien_he");
 
                     b.Property<string>("SoDienThoai")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)")
+                        .HasColumnType("character varying(20)")
                         .HasColumnName("so_dien_thoai");
 
                     b.Property<string>("TenNhaCungCap")
                         .IsRequired()
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nha_cung_cap");
 
                     b.Property<string>("TrangThaiHopTac")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_hop_tac");
 
                     b.HasKey("MaNhaCungCap");
@@ -1293,15 +1306,15 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_nhan_vien");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaNhanVien"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaNhanVien"));
 
                     b.Property<string>("DiaChi")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("dia_chi");
 
                     b.Property<string>("HoTen")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ho_ten");
 
                     b.Property<long>("MaTaiKhoan")
@@ -1319,7 +1332,7 @@ namespace GearGo.Migrations
                     b.Property<string>("TrangThaiLamViec")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_lam_viec");
 
                     b.HasKey("MaNhanVien");
@@ -1330,6 +1343,57 @@ namespace GearGo.Migrations
                     b.ToTable("NHAN_VIEN");
                 });
 
+            modelBuilder.Entity("GearGo.Models.Entities.NhatKyLienHeQuaHan", b =>
+                {
+                    b.Property<long>("MaNhatKyLienHe")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("ma_nhat_ky_lien_he");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaNhatKyLienHe"));
+
+                    b.Property<DateTime?>("HenTraMoi")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("hen_tra_moi");
+
+                    b.Property<string>("KenhLienHe")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("kenh_lien_he");
+
+                    b.Property<string>("KetQua")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ket_qua");
+
+                    b.Property<long>("MaDonThue")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ma_don_thue");
+
+                    b.Property<long>("MaTaiKhoan")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ma_tai_khoan");
+
+                    b.Property<string>("NoiDung")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("noi_dung");
+
+                    b.Property<DateTime>("ThoiDiemLienHe")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("thoi_diem_lien_he");
+
+                    b.HasKey("MaNhatKyLienHe");
+
+                    b.HasIndex("MaTaiKhoan");
+
+                    b.HasIndex("MaDonThue", "ThoiDiemLienHe");
+
+                    b.ToTable("NHAT_KY_LIEN_HE_QUA_HAN");
+                });
+
             modelBuilder.Entity("GearGo.Models.Entities.NhatKyThaoTac", b =>
                 {
                     b.Property<long>("MaNhatKy")
@@ -1337,7 +1401,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_nhat_ky");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaNhatKy"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaNhatKy"));
 
                     b.Property<string>("DuLieuSau")
                         .HasColumnType("nvarchar(max)")
@@ -1349,21 +1413,21 @@ namespace GearGo.Migrations
 
                     b.Property<string>("HanhDong")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("hanh_dong");
 
                     b.Property<string>("LoaiDoiTuong")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("loai_doi_tuong");
 
                     b.Property<string>("LyDo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do");
 
                     b.Property<string>("MaDoiTuong")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("ma_doi_tuong");
 
                     b.Property<long?>("MaTaiKhoan")
@@ -1371,7 +1435,7 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_tai_khoan");
 
                     b.Property<DateTime>("ThoiDiem")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem");
 
                     b.HasKey("MaNhatKy");
@@ -1388,10 +1452,10 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_phan_cong");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaPhanCong"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhanCong"));
 
                     b.Property<string>("LyDoHuyPhanCong")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do_huy_phan_cong");
 
                     b.Property<long>("MaChiTietDon")
@@ -1411,17 +1475,17 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_thiet_bi");
 
                     b.Property<DateTime?>("ThoiDiemHuyPhanCong")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_huy_phan_cong");
 
                     b.Property<DateTime>("ThoiDiemPhanCong")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_phan_cong");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaPhanCong");
@@ -1444,14 +1508,14 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_phieu_ban_giao");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaPhieuBanGiao"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhieuBanGiao"));
 
                     b.Property<string>("BangChungXacNhan")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("bang_chung_xac_nhan");
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<long>("MaDonThue")
@@ -1464,30 +1528,30 @@ namespace GearGo.Migrations
 
                     b.Property<string>("TenNguoiNhanThucTe")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nguoi_nhan_thuc_te");
 
                     b.Property<string>("TenNhanVienLucGiao")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nhan_vien_luc_giao");
 
                     b.Property<DateTime?>("ThoiDiemGiaoThucTe")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_giao_thuc_te");
 
                     b.Property<DateTime?>("ThoiDiemKhachXacNhan")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_khach_xac_nhan");
 
                     b.Property<DateTime>("ThoiDiemLap")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_lap");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaPhieuBanGiao");
@@ -1507,7 +1571,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_phieu_bao_tri");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaPhieuBaoTri"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhieuBaoTri"));
 
                     b.Property<string>("BangChung")
                         .HasColumnType("nvarchar(max)")
@@ -1515,16 +1579,16 @@ namespace GearGo.Migrations
 
                     b.Property<decimal?>("ChiPhi")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("chi_phi");
 
                     b.Property<string>("KetQua")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ket_qua");
 
                     b.Property<string>("LoaiXuLy")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("loai_xu_ly");
 
                     b.Property<long?>("MaDonThue")
@@ -1548,30 +1612,30 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_thiet_bi");
 
                     b.Property<string>("MoTaLoi")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("mo_ta_loi");
 
                     b.Property<string>("MucDo")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("muc_do");
 
                     b.Property<DateTime?>("NgayBatDau")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_bat_dau");
 
                     b.Property<DateTime?>("NgayDuKienHoanThanh")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_du_kien_hoan_thanh");
 
                     b.Property<DateTime?>("NgayHoanThanhThucTe")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_hoan_thanh_thuc_te");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaPhieuBaoTri");
@@ -1596,7 +1660,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_phieu_dieu_chinh");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaPhieuDieuChinh"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhieuDieuChinh"));
 
                     b.Property<string>("BangChung")
                         .HasColumnType("nvarchar(max)")
@@ -1604,11 +1668,11 @@ namespace GearGo.Migrations
 
                     b.Property<string>("LoaiDieuChinh")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("loai_dieu_chinh");
 
                     b.Property<string>("LyDo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do");
 
                     b.Property<long?>("MaNguoiDuyet")
@@ -1625,30 +1689,30 @@ namespace GearGo.Migrations
 
                     b.Property<string>("TenNguoiDuyetLucDuyet")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nguoi_duyet_luc_duyet");
 
                     b.Property<string>("TenNguoiLapLucLap")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nguoi_lap_luc_lap");
 
                     b.Property<DateTime?>("ThoiDiemApDung")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_ap_dung");
 
                     b.Property<DateTime?>("ThoiDiemDuyet")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_duyet");
 
                     b.Property<DateTime>("ThoiDiemLap")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_lap");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaPhieuDieuChinh");
@@ -1669,18 +1733,18 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_phieu_nhan_tra");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaPhieuNhanTra"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhieuNhanTra"));
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<bool>("LaLanTraCuoi")
-                        .HasColumnType("bit")
+                        .HasColumnType("boolean")
                         .HasColumnName("la_lan_tra_cuoi");
 
                     b.Property<int>("LanTra")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("lan_tra");
 
                     b.Property<long>("MaDonThue")
@@ -1694,25 +1758,25 @@ namespace GearGo.Migrations
                     b.Property<string>("MaPhieuHienThi")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("ma_phieu_hien_thi");
 
                     b.Property<string>("TenNhanVienLucNhan")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nhan_vien_luc_nhan");
 
                     b.Property<DateTime?>("ThoiDiemChot")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_chot");
 
                     b.Property<DateTime>("ThoiDiemLap")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_lap");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaPhieuNhanTra");
@@ -1735,14 +1799,14 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_phieu_nhap");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaPhieuNhap"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhieuNhap"));
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<string>("LyDoHuy")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do_huy");
 
                     b.Property<long>("MaNguoiLap")
@@ -1760,51 +1824,51 @@ namespace GearGo.Migrations
                     b.Property<string>("MaPhieuHienThi")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("ma_phieu_hien_thi");
 
                     b.Property<DateTime>("NgayLap")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_lap");
 
                     b.Property<DateTime?>("NgayNhapDuKien")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_nhap_du_kien");
 
                     b.Property<DateTime?>("NgayNhapThucTe")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_nhap_thuc_te");
 
                     b.Property<DateTime?>("NgayXacNhan")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_xac_nhan");
 
                     b.Property<string>("SoChungTuNhaCungCap")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("so_chung_tu_nha_cung_cap");
 
                     b.Property<string>("TenNguoiLapLucNhap")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nguoi_lap_luc_nhap");
 
                     b.Property<string>("TenNguoiXacNhanLucNhap")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ten_nguoi_xac_nhan_luc_nhap");
 
                     b.Property<string>("ThongTinNhaCungCapLucNhap")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("thong_tin_nha_cung_cap_luc_nhap");
 
                     b.Property<decimal>("TongTien")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("tong_tien");
 
                     b.Property<int>("TrangThai")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("trang_thai");
 
                     b.HasKey("MaPhieuNhap");
@@ -1828,7 +1892,7 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_phu_phi");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaPhuPhi"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhuPhi"));
 
                     b.Property<string>("BangChung")
                         .HasColumnType("nvarchar(max)")
@@ -1839,17 +1903,17 @@ namespace GearGo.Migrations
                         .HasColumnName("can_cu_tinh_phi");
 
                     b.Property<string>("KetQuaGiaiQuyet")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ket_qua_giai_quyet");
 
                     b.Property<string>("LoaiPhi")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("loai_phi");
 
                     b.Property<string>("LyDo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do");
 
                     b.Property<long?>("MaChiTietBanGiao")
@@ -1878,26 +1942,26 @@ namespace GearGo.Migrations
 
                     b.Property<decimal>("SoTien")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("so_tien");
 
                     b.Property<DateTime?>("ThoiDiemDuyet")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_duyet");
 
                     b.Property<DateTime>("ThoiDiemLap")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_lap");
 
                     b.Property<string>("TrangThaiDuyet")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_duyet");
 
                     b.Property<string>("TrangThaiTranhChap")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_tranh_chap");
 
                     b.HasKey("MaPhuPhi");
@@ -1917,6 +1981,26 @@ namespace GearGo.Migrations
                     b.ToTable("PHU_PHI");
                 });
 
+            modelBuilder.Entity("GearGo.Models.Entities.RolePermissionVersion", b =>
+                {
+                    b.Property<string>("RoleName")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("role_name");
+
+                    b.Property<DateTime>("CapNhatLuc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cap_nhat_luc");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint")
+                        .HasColumnName("version");
+
+                    b.HasKey("RoleName");
+
+                    b.ToTable("ROLE_PERMISSION_VERSION");
+                });
+
             modelBuilder.Entity("GearGo.Models.Entities.SanPham", b =>
                 {
                     b.Property<long>("MaSanPham")
@@ -1924,20 +2008,20 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_san_pham");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaSanPham"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaSanPham"));
 
                     b.Property<decimal>("GiaThueMoiNgay")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("gia_thue_moi_ngay");
 
                     b.Property<decimal>("GiaTriBoiThuong")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("gia_tri_boi_thuong");
 
                     b.Property<string>("KichThuoc")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("kich_thuoc");
 
                     b.Property<long>("MaDanhMuc")
@@ -1946,38 +2030,38 @@ namespace GearGo.Migrations
 
                     b.Property<string>("MaSanPhamHienThi")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)")
+                        .HasColumnType("text")
                         .HasColumnName("ma_san_pham_hien_thi");
 
                     b.Property<string>("MoTa")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("mo_ta");
 
                     b.Property<decimal>("MucCocMoiThietBi")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("muc_coc_moi_thiet_bi");
 
                     b.Property<int?>("SucChua")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("suc_chua");
 
                     b.Property<string>("TenSanPham")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ten_san_pham");
 
                     b.Property<string>("ThongSo")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("thong_so");
 
                     b.Property<string>("ThuongHieu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("thuong_hieu");
 
                     b.Property<string>("TrangThaiKinhDoanh")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("trang_thai_kinh_doanh");
 
                     b.HasKey("MaSanPham");
@@ -1997,56 +2081,58 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_tai_khoan");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaTaiKhoan"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaTaiKhoan"));
 
                     b.Property<string>("Email")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("email");
 
                     b.Property<string>("LyDoKhoa")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ly_do_khoa");
 
                     b.Property<string>("MatKhauBam")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("mat_khau_bam");
 
                     b.Property<DateTime>("NgayCapNhat")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_cap_nhat");
 
                     b.Property<DateTime>("NgayTao")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_tao");
+
+                    b.Property<long>("PermissionVersion")
+                        .HasColumnType("bigint")
+                        .HasColumnName("permission_version");
 
                     b.Property<string>("SoDienThoai")
                         .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)")
+                        .HasColumnType("character varying(20)")
                         .HasColumnName("so_dien_thoai");
 
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.Property<string>("VaiTro")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("vai_tro");
 
                     b.HasKey("MaTaiKhoan");
 
                     b.HasIndex("Email")
-                        .IsUnique()
-                        .HasFilter("[email] IS NOT NULL");
+                        .IsUnique();
 
                     b.HasIndex("SoDienThoai")
-                        .IsUnique()
-                        .HasFilter("[so_dien_thoai] IS NOT NULL");
+                        .IsUnique();
 
                     b.ToTable("TAI_KHOAN");
                 });
@@ -2058,15 +2144,15 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_thanh_toan");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaThanhToan"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaThanhToan"));
 
                     b.Property<string>("CongThanhToan")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("cong_thanh_toan");
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<long>("MaDonThue")
@@ -2075,7 +2161,7 @@ namespace GearGo.Migrations
 
                     b.Property<string>("MaGiaoDichCong")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("ma_giao_dich_cong");
 
                     b.Property<long?>("MaNguoiGhiNhan")
@@ -2085,21 +2171,21 @@ namespace GearGo.Migrations
                     b.Property<string>("MaYeuCau")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("ma_yeu_cau");
 
                     b.Property<string>("PhuongThuc")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("phuong_thuc");
 
                     b.Property<DateTime>("ThoiDiemTao")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_tao");
 
                     b.Property<DateTime?>("ThoiDiemThanhCong")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_thanh_cong");
 
                     b.Property<decimal>("TongSoTien")
@@ -2110,12 +2196,12 @@ namespace GearGo.Migrations
                     b.Property<string>("TrangThai")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai");
 
                     b.Property<string>("TrangThaiDoiChieu")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_doi_chieu");
 
                     b.HasKey("MaThanhToan");
@@ -2137,15 +2223,15 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_thiet_bi");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaThietBi"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaThietBi"));
 
                     b.Property<string>("GhiChu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("ghi_chu");
 
                     b.Property<decimal>("GiaNhap")
                         .HasPrecision(18, 2)
-                        .HasColumnType("decimal(18,2)")
+                        .HasColumnType("numeric(18,2)")
                         .HasColumnName("gia_nhap");
 
                     b.Property<long>("MaChiTietPhieuNhap")
@@ -2159,23 +2245,23 @@ namespace GearGo.Migrations
                     b.Property<string>("MaThietBiHienThi")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("ma_thiet_bi_hien_thi");
 
                     b.Property<DateTime>("NgayNhap")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("ngay_nhap");
 
                     b.Property<string>("PhuKienDiKem")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("phu_kien_di_kem");
 
                     b.Property<string>("TinhTrang")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("tinh_trang");
 
                     b.Property<int>("TrangThaiSuDung")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("trang_thai_su_dung");
 
                     b.HasKey("MaThietBi");
@@ -2197,20 +2283,20 @@ namespace GearGo.Migrations
                         .HasColumnType("bigint")
                         .HasColumnName("ma_thong_bao");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("MaThongBao"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaThongBao"));
 
                     b.Property<string>("KenhGui")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("kenh_gui");
 
                     b.Property<string>("LoaiSuKien")
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("loai_su_kien");
 
                     b.Property<string>("LoiGuiGanNhat")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("loi_gui_gan_nhat");
 
                     b.Property<long?>("MaDonThue")
@@ -2219,7 +2305,7 @@ namespace GearGo.Migrations
 
                     b.Property<string>("MaSuKien")
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)")
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("ma_su_kien");
 
                     b.Property<long>("MaTaiKhoan")
@@ -2227,34 +2313,34 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_tai_khoan");
 
                     b.Property<string>("NoiDung")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("noi_dung");
 
                     b.Property<int>("SoLanThuGui")
-                        .HasColumnType("int")
+                        .HasColumnType("integer")
                         .HasColumnName("so_lan_thu_gui");
 
                     b.Property<DateTime?>("ThoiDiemDoc")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_doc");
 
                     b.Property<DateTime?>("ThoiDiemGui")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_gui");
 
                     b.Property<DateTime>("ThoiDiemTao")
-                        .HasColumnType("datetime2")
+                        .HasColumnType("timestamp with time zone")
                         .HasColumnName("thoi_diem_tao");
 
                     b.Property<string>("TieuDe")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)")
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("tieu_de");
 
                     b.Property<string>("TrangThaiGui")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)")
+                        .HasColumnType("character varying(50)")
                         .HasColumnName("trang_thai_gui");
 
                     b.HasKey("MaThongBao");
@@ -2264,6 +2350,205 @@ namespace GearGo.Migrations
                     b.HasIndex("MaTaiKhoan");
 
                     b.ToTable("THONG_BAO");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<long>", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex");
+
+                    b.ToTable("AspNetRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("text");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUser<long>", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<long>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("text");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<long>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("text");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<long>", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("RoleId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<long>", b =>
+                {
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("text");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("GearGo.Models.Entities.ChiTietBanGiao", b =>
@@ -2312,12 +2597,8 @@ namespace GearGo.Migrations
 
             modelBuilder.Entity("GearGo.Models.Entities.ChiTietDonThue", b =>
                 {
-                    b.HasOne("GearGo.Models.Entities.DonThue", null)
-                        .WithMany("ChiTietDonThues")
-                        .HasForeignKey("DonThueMaDonThue");
-
                     b.HasOne("GearGo.Models.Entities.DonThue", "DonThue")
-                        .WithMany()
+                        .WithMany("ChiTietDonThues")
                         .HasForeignKey("MaDonThue")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2432,9 +2713,16 @@ namespace GearGo.Migrations
                         .HasForeignKey("MaNguoiAn")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("GearGo.Models.Entities.TaiKhoan", "NguoiPhanHoi")
+                        .WithMany()
+                        .HasForeignKey("MaNguoiPhanHoi")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("ChiTietDonThue");
 
                     b.Navigation("NguoiAn");
+
+                    b.Navigation("NguoiPhanHoi");
                 });
 
             modelBuilder.Entity("GearGo.Models.Entities.DanhMucSanPham", b =>
@@ -2701,6 +2989,25 @@ namespace GearGo.Migrations
                         .IsRequired();
 
                     b.Navigation("TaiKhoan");
+                });
+
+            modelBuilder.Entity("GearGo.Models.Entities.NhatKyLienHeQuaHan", b =>
+                {
+                    b.HasOne("GearGo.Models.Entities.DonThue", "DonThue")
+                        .WithMany()
+                        .HasForeignKey("MaDonThue")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GearGo.Models.Entities.TaiKhoan", "NguoiLienHe")
+                        .WithMany()
+                        .HasForeignKey("MaTaiKhoan")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DonThue");
+
+                    b.Navigation("NguoiLienHe");
                 });
 
             modelBuilder.Entity("GearGo.Models.Entities.NhatKyThaoTac", b =>
@@ -2985,6 +3292,57 @@ namespace GearGo.Migrations
                     b.Navigation("DonThue");
 
                     b.Navigation("TaiKhoan");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<long>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<long>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<long>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<long>", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<long>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<long>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser<long>", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("GearGo.Models.Entities.ChiTietBanGiao", b =>

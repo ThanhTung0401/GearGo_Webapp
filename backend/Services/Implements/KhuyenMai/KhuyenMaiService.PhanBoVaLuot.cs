@@ -73,15 +73,6 @@ public partial class KhuyenMaiService
     public async Task<KetQuaLuotResponse> GiuLuotV2Async(GiuLuotCommand command)
     {
         var now = DateTime.UtcNow;
-        // Khóa dòng KHUYEN_MAI bằng SQL Server UPDLOCK/ROWLOCK nếu dùng SQL Server
-        try
-        {
-            if (_context.Database.IsSqlServer())
-                await _context.Database.ExecuteSqlRawAsync(
-                    "SELECT ma_khuyen_mai FROM KHUYEN_MAI WITH (UPDLOCK, ROWLOCK) WHERE ma_khuyen_mai = {0}",
-                    command.MaKhuyenMai);
-        }
-        catch { /* Bỏ qua nếu provider InMemory không hỗ trợ hint */ }
 
         var km = await _context.KhuyenMais.FirstOrDefaultAsync(k => k.MaKhuyenMai == command.MaKhuyenMai)
             ?? throw new KhuyenMaiKhongHopLeException("Mã giảm giá không tồn tại.");

@@ -1,27 +1,69 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace GearGo.Migrations
 {
     /// <inheritdoc />
-    public partial class FullERDInitialCreate : Migration
+    public partial class InitialPostgres : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "AspNetRoles",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    NormalizedName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "text", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetRoles", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUsers",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    UserName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    NormalizedUserName = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    Email = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    NormalizedEmail = table.Column<string>(type: "character varying(256)", maxLength: 256, nullable: true),
+                    EmailConfirmed = table.Column<bool>(type: "boolean", nullable: false),
+                    PasswordHash = table.Column<string>(type: "text", nullable: true),
+                    SecurityStamp = table.Column<string>(type: "text", nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "text", nullable: true),
+                    PhoneNumber = table.Column<string>(type: "text", nullable: true),
+                    PhoneNumberConfirmed = table.Column<bool>(type: "boolean", nullable: false),
+                    TwoFactorEnabled = table.Column<bool>(type: "boolean", nullable: false),
+                    LockoutEnd = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
+                    LockoutEnabled = table.Column<bool>(type: "boolean", nullable: false),
+                    AccessFailedCount = table.Column<int>(type: "integer", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "DANH_MUC_SAN_PHAM",
                 columns: table => new
                 {
                     ma_danh_muc = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_danh_muc_cha = table.Column<long>(type: "bigint", nullable: true),
-                    ten_danh_muc = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    mo_ta = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    thu_tu_hien_thi = table.Column<int>(type: "int", nullable: false),
-                    trang_thai = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    ten_danh_muc = table.Column<string>(type: "text", nullable: false),
+                    mo_ta = table.Column<string>(type: "text", nullable: true),
+                    thu_tu_hien_thi = table.Column<int>(type: "integer", nullable: false),
+                    trang_thai = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -39,19 +81,19 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_khuyen_mai = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ma_giam_gia = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ten_khuyen_mai = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    loai_giam = table.Column<int>(type: "int", nullable: false),
-                    gia_tri_giam = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    muc_giam_toi_da = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: true),
-                    tien_thue_toi_thieu = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    pham_vi_ap_dung = table.Column<int>(type: "int", nullable: false),
-                    bat_dau = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ket_thuc = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    gioi_han_tong_luot = table.Column<int>(type: "int", nullable: true),
-                    gioi_han_moi_khach = table.Column<int>(type: "int", nullable: true),
-                    trang_thai = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    ma_giam_gia = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ten_khuyen_mai = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    loai_giam = table.Column<int>(type: "integer", nullable: false),
+                    gia_tri_giam = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    muc_giam_toi_da = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: true),
+                    tien_thue_toi_thieu = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    pham_vi_ap_dung = table.Column<int>(type: "integer", nullable: false),
+                    bat_dau = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    ket_thuc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    gioi_han_tong_luot = table.Column<int>(type: "integer", nullable: true),
+                    gioi_han_moi_khach = table.Column<int>(type: "integer", nullable: true),
+                    trang_thai = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -63,16 +105,16 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_nha_cung_cap = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ma_nha_cung_cap_hien_thi = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ten_nha_cung_cap = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
-                    nguoi_lien_he = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    so_dien_thoai = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
-                    email = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    dia_chi = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ma_so_thue = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    trang_thai_hop_tac = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    ma_nha_cung_cap_hien_thi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ten_nha_cung_cap = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
+                    nguoi_lien_he = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    so_dien_thoai = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: true),
+                    email = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    dia_chi = table.Column<string>(type: "text", nullable: true),
+                    ma_so_thue = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true),
+                    trang_thai_hop_tac = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -80,19 +122,33 @@ namespace GearGo.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "ROLE_PERMISSION_VERSION",
+                columns: table => new
+                {
+                    role_name = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    version = table.Column<long>(type: "bigint", nullable: false),
+                    cap_nhat_luc = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ROLE_PERMISSION_VERSION", x => x.role_name);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "TAI_KHOAN",
                 columns: table => new
                 {
                     ma_tai_khoan = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    email = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    so_dien_thoai = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
-                    mat_khau_bam = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    vai_tro = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ly_do_khoa = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ngay_tao = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ngay_cap_nhat = table.Column<DateTime>(type: "datetime2", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    email = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    so_dien_thoai = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: true),
+                    mat_khau_bam = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    vai_tro = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ly_do_khoa = table.Column<string>(type: "text", nullable: true),
+                    ngay_tao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    ngay_cap_nhat = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    permission_version = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -100,23 +156,129 @@ namespace GearGo.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "AspNetRoleClaims",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    RoleId = table.Column<long>(type: "bigint", nullable: false),
+                    ClaimType = table.Column<string>(type: "text", nullable: true),
+                    ClaimValue = table.Column<string>(type: "text", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetRoleClaims", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AspNetRoleClaims_AspNetRoles_RoleId",
+                        column: x => x.RoleId,
+                        principalTable: "AspNetRoles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserClaims",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    UserId = table.Column<long>(type: "bigint", nullable: false),
+                    ClaimType = table.Column<string>(type: "text", nullable: true),
+                    ClaimValue = table.Column<string>(type: "text", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserClaims", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AspNetUserClaims_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserLogins",
+                columns: table => new
+                {
+                    LoginProvider = table.Column<string>(type: "text", nullable: false),
+                    ProviderKey = table.Column<string>(type: "text", nullable: false),
+                    ProviderDisplayName = table.Column<string>(type: "text", nullable: true),
+                    UserId = table.Column<long>(type: "bigint", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserLogins", x => new { x.LoginProvider, x.ProviderKey });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserLogins_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserRoles",
+                columns: table => new
+                {
+                    UserId = table.Column<long>(type: "bigint", nullable: false),
+                    RoleId = table.Column<long>(type: "bigint", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserRoles", x => new { x.UserId, x.RoleId });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserRoles_AspNetRoles_RoleId",
+                        column: x => x.RoleId,
+                        principalTable: "AspNetRoles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_AspNetUserRoles_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUserTokens",
+                columns: table => new
+                {
+                    UserId = table.Column<long>(type: "bigint", nullable: false),
+                    LoginProvider = table.Column<string>(type: "text", nullable: false),
+                    Name = table.Column<string>(type: "text", nullable: false),
+                    Value = table.Column<string>(type: "text", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUserTokens", x => new { x.UserId, x.LoginProvider, x.Name });
+                    table.ForeignKey(
+                        name: "FK_AspNetUserTokens_AspNetUsers_UserId",
+                        column: x => x.UserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "SAN_PHAM",
                 columns: table => new
                 {
                     ma_san_pham = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_danh_muc = table.Column<long>(type: "bigint", nullable: false),
-                    ma_san_pham_hien_thi = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ten_san_pham = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    thuong_hieu = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    mo_ta = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    suc_chua = table.Column<int>(type: "int", nullable: true),
-                    kich_thuoc = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    thong_so = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    gia_thue_moi_ngay = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    muc_coc_moi_thiet_bi = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    gia_tri_boi_thuong = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    trang_thai_kinh_doanh = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    ma_san_pham_hien_thi = table.Column<string>(type: "text", nullable: false),
+                    ten_san_pham = table.Column<string>(type: "text", nullable: false),
+                    thuong_hieu = table.Column<string>(type: "text", nullable: true),
+                    mo_ta = table.Column<string>(type: "text", nullable: true),
+                    suc_chua = table.Column<int>(type: "integer", nullable: true),
+                    kich_thuoc = table.Column<string>(type: "text", nullable: true),
+                    thong_so = table.Column<string>(type: "text", nullable: true),
+                    gia_thue_moi_ngay = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    muc_coc_moi_thiet_bi = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    gia_tri_boi_thuong = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    trang_thai_kinh_doanh = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -158,12 +320,12 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_khach_hang = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_tai_khoan = table.Column<long>(type: "bigint", nullable: false),
-                    ho_ten = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    dia_chi = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ho_ten = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    dia_chi = table.Column<string>(type: "text", nullable: true),
                     ngay_sinh = table.Column<DateOnly>(type: "date", nullable: true),
-                    anh_dai_dien = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    anh_dai_dien = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -181,13 +343,13 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_nhan_vien = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_tai_khoan = table.Column<long>(type: "bigint", nullable: false),
-                    ho_ten = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    dia_chi = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ho_ten = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    dia_chi = table.Column<string>(type: "text", nullable: true),
                     ngay_vao_lam = table.Column<DateOnly>(type: "date", nullable: true),
                     ngay_nghi_viec = table.Column<DateOnly>(type: "date", nullable: true),
-                    trang_thai_lam_viec = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                    trang_thai_lam_viec = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -205,15 +367,15 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_nhat_ky = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_tai_khoan = table.Column<long>(type: "bigint", nullable: true),
-                    hanh_dong = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    loai_doi_tuong = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    ma_doi_tuong = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    hanh_dong = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    loai_doi_tuong = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    ma_doi_tuong = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     du_lieu_truoc = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     du_lieu_sau = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    thoi_diem = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ly_do = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    thoi_diem = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    ly_do = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -231,11 +393,11 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_hinh_anh = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_san_pham = table.Column<long>(type: "bigint", nullable: false),
-                    duong_dan = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    la_anh_chinh = table.Column<bool>(type: "bit", nullable: false),
-                    thu_tu = table.Column<int>(type: "int", nullable: false)
+                    duong_dan = table.Column<string>(type: "text", nullable: false),
+                    la_anh_chinh = table.Column<bool>(type: "boolean", nullable: false),
+                    thu_tu = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -277,12 +439,12 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_gio_thue = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_khach_hang = table.Column<long>(type: "bigint", nullable: false),
                     ma_khuyen_mai = table.Column<long>(type: "bigint", nullable: true),
-                    gio_nhan_du_kien = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    gio_tra_du_kien = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ngay_cap_nhat = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    gio_nhan_du_kien = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    gio_tra_du_kien = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ngay_cap_nhat = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -305,13 +467,13 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_chinh_sach = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_nguoi_tao = table.Column<long>(type: "bigint", nullable: false),
-                    ten_chinh_sach = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    phien_ban = table.Column<int>(type: "int", nullable: false),
-                    thoi_diem_ap_dung = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ten_chinh_sach = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    phien_ban = table.Column<int>(type: "integer", nullable: false),
+                    thoi_diem_ap_dung = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     noi_dung_chinh_sach = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ngay_tao = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    ngay_tao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -329,23 +491,23 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_phieu_nhap = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_nha_cung_cap = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_lap = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_xac_nhan = table.Column<long>(type: "bigint", nullable: true),
-                    ma_phieu_hien_thi = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    so_chung_tu_nha_cung_cap = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    ngay_lap = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ngay_nhap_du_kien = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ngay_nhap_thuc_te = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ngay_xac_nhan = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    tong_tien = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    thong_tin_nha_cung_cap_luc_nhap = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ten_nguoi_lap_luc_nhap = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    ten_nguoi_xac_nhan_luc_nhap = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    trang_thai = table.Column<int>(type: "int", nullable: false),
-                    ly_do_huy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ma_phieu_hien_thi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    so_chung_tu_nha_cung_cap = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    ngay_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    ngay_nhap_du_kien = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ngay_nhap_thuc_te = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ngay_xac_nhan = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    tong_tien = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    thong_tin_nha_cung_cap_luc_nhap = table.Column<string>(type: "text", nullable: true),
+                    ten_nguoi_lap_luc_nhap = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    ten_nguoi_xac_nhan_luc_nhap = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    trang_thai = table.Column<int>(type: "integer", nullable: false),
+                    ly_do_huy = table.Column<string>(type: "text", nullable: true),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -374,10 +536,10 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_chi_tiet_gio = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_gio_thue = table.Column<long>(type: "bigint", nullable: false),
                     ma_san_pham = table.Column<long>(type: "bigint", nullable: false),
-                    so_luong = table.Column<int>(type: "int", nullable: false)
+                    so_luong = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -401,28 +563,29 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_khach_hang = table.Column<long>(type: "bigint", nullable: false),
                     ma_chinh_sach = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_huy = table.Column<long>(type: "bigint", nullable: true),
-                    ma_don_hien_thi = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ngay_dat = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    gio_nhan_du_kien = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    gio_tra_du_kien = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    han_thanh_toan = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ten_nguoi_nhan = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    so_dien_thoai_nguoi_nhan = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
-                    email_lien_he = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    tong_tien_thue_truoc_giam = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    tong_tien_giam = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    tong_tien_coc = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    ma_don_hien_thi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ngay_dat = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    gio_nhan_du_kien = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    gio_tra_du_kien = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    han_thanh_toan = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ten_nguoi_nhan = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    so_dien_thoai_nguoi_nhan = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: true),
+                    email_lien_he = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    tong_tien_thue_truoc_giam = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    tong_tien_giam = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    tong_tien_coc = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     khuyen_mai_luc_dat = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    thoi_diem_huy = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ly_do_huy = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    tien_thue_giu_lai_khi_huy = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    thoi_diem_hoan_tat = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    trang_thai = table.Column<string>(type: "text", nullable: false),
+                    thoi_diem_huy = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ly_do_huy = table.Column<string>(type: "text", nullable: true),
+                    tien_thue_giu_lai_khi_huy = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    thoi_diem_hoan_tat = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true),
+                    idempotency_key = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true)
                 },
                 constraints: table =>
                 {
@@ -451,14 +614,14 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_chi_tiet_phieu_nhap = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_phieu_nhap = table.Column<long>(type: "bigint", nullable: false),
                     ma_san_pham = table.Column<long>(type: "bigint", nullable: false),
-                    ten_san_pham_luc_nhap = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    so_luong = table.Column<int>(type: "int", nullable: false),
-                    don_gia_nhap = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    tinh_trang_khi_nhap = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ten_san_pham_luc_nhap = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    so_luong = table.Column<int>(type: "integer", nullable: false),
+                    don_gia_nhap = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    tinh_trang_khi_nhap = table.Column<string>(type: "text", nullable: true),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -482,19 +645,19 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_phieu_dieu_chinh = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_phieu_nhap_lien_quan = table.Column<long>(type: "bigint", nullable: true),
                     ma_nguoi_lap = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_duyet = table.Column<long>(type: "bigint", nullable: true),
-                    loai_dieu_chinh = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    ly_do = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    loai_dieu_chinh = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    ly_do = table.Column<string>(type: "text", nullable: true),
                     bang_chung = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    thoi_diem_lap = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_duyet = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    thoi_diem_ap_dung = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ten_nguoi_lap_luc_lap = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    ten_nguoi_duyet_luc_duyet = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                    thoi_diem_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_duyet = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    thoi_diem_ap_dung = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ten_nguoi_lap_luc_lap = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    ten_nguoi_duyet_luc_duyet = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -524,27 +687,21 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_chi_tiet_don = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
                     ma_san_pham = table.Column<long>(type: "bigint", nullable: false),
-                    ten_san_pham_luc_dat = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    so_luong = table.Column<int>(type: "int", nullable: false),
-                    so_ngay_tinh_tien = table.Column<int>(type: "int", nullable: false),
-                    don_gia_thue_moi_ngay = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    tien_giam = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    muc_coc_moi_thiet_bi = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    gia_tri_boi_thuong_moi_thiet_bi = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    phu_kien_va_muc_boi_thuong_luc_dat = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    DonThueMaDonThue = table.Column<long>(type: "bigint", nullable: true)
+                    ten_san_pham_luc_dat = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    so_luong = table.Column<int>(type: "integer", nullable: false),
+                    so_ngay_tinh_tien = table.Column<int>(type: "integer", nullable: false),
+                    don_gia_thue_moi_ngay = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    tien_giam = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    muc_coc_moi_thiet_bi = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    gia_tri_boi_thuong_moi_thiet_bi = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    phu_kien_va_muc_boi_thuong_luc_dat = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_CHI_TIET_DON_THUE", x => x.ma_chi_tiet_don);
-                    table.ForeignKey(
-                        name: "FK_CHI_TIET_DON_THUE_DON_THUE_DonThueMaDonThue",
-                        column: x => x.DonThueMaDonThue,
-                        principalTable: "DON_THUE",
-                        principalColumn: "ma_don_thue");
                     table.ForeignKey(
                         name: "FK_CHI_TIET_DON_THUE_DON_THUE_ma_don_thue",
                         column: x => x.ma_don_thue,
@@ -564,22 +721,22 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_doi_soat = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
                     ma_doi_soat_goc = table.Column<long>(type: "bigint", nullable: true),
                     ma_nguoi_lap = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_chot = table.Column<long>(type: "bigint", nullable: true),
-                    loai_doi_soat = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    tien_coc_duoc_doi_soat = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    tong_phu_phi_duoc_duyet = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    so_tien_can_hoan = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    so_tien_can_thu_them = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    loai_doi_soat = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    tien_coc_duoc_doi_soat = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    tong_phu_phi_duoc_duyet = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    so_tien_can_hoan = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    so_tien_can_thu_them = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     bang_tinh_doi_soat = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ten_nguoi_chot_luc_doi_soat = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    thoi_diem_lap = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_chot = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ly_do_dieu_chinh = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ten_nguoi_chot_luc_doi_soat = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    thoi_diem_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_chot = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ly_do_dieu_chinh = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -615,13 +772,13 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_lich_su_don = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_thuc_hien = table.Column<long>(type: "bigint", nullable: true),
-                    trang_thai_truoc = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    trang_thai_sau = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    thoi_diem = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ly_do = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    trang_thai_truoc = table.Column<string>(type: "text", nullable: false),
+                    trang_thai_sau = table.Column<string>(type: "text", nullable: false),
+                    thoi_diem = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    ly_do = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -645,15 +802,15 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_luot_su_dung = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_khuyen_mai = table.Column<long>(type: "bigint", nullable: false),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
-                    thoi_diem_giu_luot = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_het_han = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_su_dung = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    thoi_diem_giai_phong = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    so_tien_giam = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                    thoi_diem_giu_luot = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_het_han = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_su_dung = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    thoi_diem_giai_phong = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    so_tien_giam = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -673,21 +830,52 @@ namespace GearGo.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "NHAT_KY_LIEN_HE_QUA_HAN",
+                columns: table => new
+                {
+                    ma_nhat_ky_lien_he = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
+                    ma_tai_khoan = table.Column<long>(type: "bigint", nullable: false),
+                    kenh_lien_he = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ket_qua = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    noi_dung = table.Column<string>(type: "text", nullable: false),
+                    hen_tra_moi = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    thoi_diem_lien_he = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_NHAT_KY_LIEN_HE_QUA_HAN", x => x.ma_nhat_ky_lien_he);
+                    table.ForeignKey(
+                        name: "FK_NHAT_KY_LIEN_HE_QUA_HAN_DON_THUE_ma_don_thue",
+                        column: x => x.ma_don_thue,
+                        principalTable: "DON_THUE",
+                        principalColumn: "ma_don_thue",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_NHAT_KY_LIEN_HE_QUA_HAN_TAI_KHOAN_ma_tai_khoan",
+                        column: x => x.ma_tai_khoan,
+                        principalTable: "TAI_KHOAN",
+                        principalColumn: "ma_tai_khoan",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "PHIEU_BAN_GIAO",
                 columns: table => new
                 {
                     ma_phieu_ban_giao = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
                     ma_nhan_vien = table.Column<long>(type: "bigint", nullable: false),
-                    thoi_diem_lap = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_giao_thuc_te = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ten_nhan_vien_luc_giao = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    ten_nguoi_nhan_thuc_te = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    thoi_diem_khach_xac_nhan = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    thoi_diem_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_giao_thuc_te = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ten_nhan_vien_luc_giao = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    ten_nguoi_nhan_thuc_te = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    thoi_diem_khach_xac_nhan = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     bang_chung_xac_nhan = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -711,17 +899,17 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_phieu_nhan_tra = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
                     ma_nhan_vien = table.Column<long>(type: "bigint", nullable: false),
-                    ma_phieu_hien_thi = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    lan_tra = table.Column<int>(type: "int", nullable: false),
-                    la_lan_tra_cuoi = table.Column<bool>(type: "bit", nullable: false),
-                    thoi_diem_lap = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_chot = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ten_nhan_vien_luc_nhan = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ma_phieu_hien_thi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    lan_tra = table.Column<int>(type: "integer", nullable: false),
+                    la_lan_tra_cuoi = table.Column<bool>(type: "boolean", nullable: false),
+                    thoi_diem_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_chot = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ten_nhan_vien_luc_nhan = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    trang_thai = table.Column<string>(type: "text", nullable: false),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -745,19 +933,19 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_thanh_toan = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_ghi_nhan = table.Column<long>(type: "bigint", nullable: true),
-                    ma_yeu_cau = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    cong_thanh_toan = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    ma_giao_dich_cong = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    tong_so_tien = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    phuong_thuc = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    thoi_diem_tao = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_thanh_cong = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    trang_thai_doi_chieu = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ma_yeu_cau = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    cong_thanh_toan = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    ma_giao_dich_cong = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    tong_so_tien = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    phuong_thuc = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    thoi_diem_tao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_thanh_cong = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    trang_thai_doi_chieu = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -781,20 +969,20 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_thong_bao = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_tai_khoan = table.Column<long>(type: "bigint", nullable: false),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: true),
-                    ma_su_kien = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    loai_su_kien = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    tieu_de = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    noi_dung = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    kenh_gui = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    trang_thai_gui = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    so_lan_thu_gui = table.Column<int>(type: "int", nullable: false),
-                    thoi_diem_tao = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_gui = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    thoi_diem_doc = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    loi_gui_gan_nhat = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ma_su_kien = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    loai_su_kien = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    tieu_de = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    noi_dung = table.Column<string>(type: "text", nullable: true),
+                    kenh_gui = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    trang_thai_gui = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    so_lan_thu_gui = table.Column<int>(type: "integer", nullable: false),
+                    thoi_diem_tao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_gui = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    thoi_diem_doc = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    loi_gui_gan_nhat = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -818,16 +1006,16 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_thiet_bi = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_chi_tiet_phieu_nhap = table.Column<long>(type: "bigint", nullable: false),
                     ma_san_pham_hien_tai = table.Column<long>(type: "bigint", nullable: false),
-                    ma_thiet_bi_hien_thi = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ngay_nhap = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    gia_nhap = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    tinh_trang = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    phu_kien_di_kem = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    trang_thai_su_dung = table.Column<int>(type: "int", nullable: false),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ma_thiet_bi_hien_thi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ngay_nhap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    gia_nhap = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    tinh_trang = table.Column<string>(type: "text", nullable: true),
+                    phu_kien_di_kem = table.Column<string>(type: "text", nullable: true),
+                    trang_thai_su_dung = table.Column<int>(type: "integer", nullable: false),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -851,16 +1039,19 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_danh_gia = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_chi_tiet_don = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_an = table.Column<long>(type: "bigint", nullable: true),
-                    so_sao = table.Column<int>(type: "int", nullable: false),
-                    noi_dung = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    so_sao = table.Column<int>(type: "integer", nullable: false),
+                    noi_dung = table.Column<string>(type: "text", nullable: true),
                     danh_sach_anh = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ngay_tao = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ngay_cap_nhat = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    trang_thai_hien_thi = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ly_do_an = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ngay_tao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    ngay_cap_nhat = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    trang_thai_hien_thi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ly_do_an = table.Column<string>(type: "text", nullable: true),
+                    phan_hoi_cua_hang = table.Column<string>(type: "text", nullable: true),
+                    thoi_diem_phan_hoi = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ma_nguoi_phan_hoi = table.Column<long>(type: "bigint", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -877,6 +1068,12 @@ namespace GearGo.Migrations
                         principalTable: "NHAN_VIEN",
                         principalColumn: "ma_nhan_vien",
                         onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_DANH_GIA_TAI_KHOAN_ma_nguoi_phan_hoi",
+                        column: x => x.ma_nguoi_phan_hoi,
+                        principalTable: "TAI_KHOAN",
+                        principalColumn: "ma_tai_khoan",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -884,12 +1081,12 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_giu_cho = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_chi_tiet_don = table.Column<long>(type: "bigint", nullable: false),
-                    thoi_diem_tao = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_het_han = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_giai_phong = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    thoi_diem_tao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_het_han = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_giai_phong = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    trang_thai = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -907,10 +1104,10 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_chi_tiet_thanh_toan = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_thanh_toan = table.Column<long>(type: "bigint", nullable: false),
-                    muc_dich = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    so_tien = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false)
+                    muc_dich = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    so_tien = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -928,25 +1125,25 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_chi_tiet_dieu_chinh = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_phieu_dieu_chinh = table.Column<long>(type: "bigint", nullable: false),
                     ma_thiet_bi = table.Column<long>(type: "bigint", nullable: true),
                     ma_chi_tiet_phieu_nhap = table.Column<long>(type: "bigint", nullable: true),
                     gia_tri_truoc = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     gia_tri_sau = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_CHI_TIET_DIEU_CHINH_KHO", x => x.ma_chi_tiet_dieu_chinh);
                     table.ForeignKey(
-                        name: "FK_CHI_TIET_DIEU_CHINH_KHO_CHI_TIET_PHIEU_NHAP_ma_chi_tiet_phieu_nhap",
+                        name: "FK_CHI_TIET_DIEU_CHINH_KHO_CHI_TIET_PHIEU_NHAP_ma_chi_tiet_phi~",
                         column: x => x.ma_chi_tiet_phieu_nhap,
                         principalTable: "CHI_TIET_PHIEU_NHAP",
                         principalColumn: "ma_chi_tiet_phieu_nhap",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_CHI_TIET_DIEU_CHINH_KHO_PHIEU_DIEU_CHINH_KHO_ma_phieu_dieu_chinh",
+                        name: "FK_CHI_TIET_DIEU_CHINH_KHO_PHIEU_DIEU_CHINH_KHO_ma_phieu_dieu_~",
                         column: x => x.ma_phieu_dieu_chinh,
                         principalTable: "PHIEU_DIEU_CHINH_KHO",
                         principalColumn: "ma_phieu_dieu_chinh",
@@ -964,15 +1161,15 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_lich_su_thiet_bi = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_thiet_bi = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_thuc_hien = table.Column<long>(type: "bigint", nullable: true),
-                    trang_thai_truoc = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    trang_thai_sau = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    tinh_trang_truoc = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    tinh_trang_sau = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    thoi_diem = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ly_do = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    trang_thai_truoc = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    trang_thai_sau = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    tinh_trang_truoc = table.Column<string>(type: "text", nullable: true),
+                    tinh_trang_sau = table.Column<string>(type: "text", nullable: true),
+                    thoi_diem = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    ly_do = table.Column<string>(type: "text", nullable: true),
                     tham_chieu_chung_tu = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
@@ -997,15 +1194,15 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_phan_cong = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_chi_tiet_don = table.Column<long>(type: "bigint", nullable: false),
                     ma_thiet_bi = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_phan_cong = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_huy_phan_cong = table.Column<long>(type: "bigint", nullable: true),
-                    thoi_diem_phan_cong = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_huy_phan_cong = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ly_do_huy_phan_cong = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                    thoi_diem_phan_cong = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_huy_phan_cong = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ly_do_huy_phan_cong = table.Column<string>(type: "text", nullable: true),
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -1040,22 +1237,22 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_phieu_bao_tri = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_thiet_bi = table.Column<long>(type: "bigint", nullable: false),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: true),
                     ma_nguoi_lap = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_xu_ly = table.Column<long>(type: "bigint", nullable: true),
                     ma_nguoi_xac_nhan_hoan_thanh = table.Column<long>(type: "bigint", nullable: true),
-                    loai_xu_ly = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    mo_ta_loi = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    muc_do = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    ngay_bat_dau = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ngay_du_kien_hoan_thanh = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ngay_hoan_thanh_thuc_te = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    chi_phi = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: true),
-                    ket_qua = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    loai_xu_ly = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    mo_ta_loi = table.Column<string>(type: "text", nullable: true),
+                    muc_do = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    ngay_bat_dau = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ngay_du_kien_hoan_thanh = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ngay_hoan_thanh_thuc_te = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    chi_phi = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: true),
+                    ket_qua = table.Column<string>(type: "text", nullable: true),
                     bang_chung = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -1097,7 +1294,7 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_giao_dich_doi_soat = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_doi_soat = table.Column<long>(type: "bigint", nullable: false),
                     ma_chi_tiet_thanh_toan = table.Column<long>(type: "bigint", nullable: false)
                 },
@@ -1105,7 +1302,7 @@ namespace GearGo.Migrations
                 {
                     table.PrimaryKey("PK_GIAO_DICH_DOI_SOAT", x => x.ma_giao_dich_doi_soat);
                     table.ForeignKey(
-                        name: "FK_GIAO_DICH_DOI_SOAT_CHI_TIET_THANH_TOAN_ma_chi_tiet_thanh_toan",
+                        name: "FK_GIAO_DICH_DOI_SOAT_CHI_TIET_THANH_TOAN_ma_chi_tiet_thanh_to~",
                         column: x => x.ma_chi_tiet_thanh_toan,
                         principalTable: "CHI_TIET_THANH_TOAN",
                         principalColumn: "ma_chi_tiet_thanh_toan",
@@ -1123,19 +1320,19 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_hoan_tien = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_chi_tiet_thanh_toan_goc = table.Column<long>(type: "bigint", nullable: false),
                     ma_doi_soat = table.Column<long>(type: "bigint", nullable: true),
                     ma_nguoi_xu_ly = table.Column<long>(type: "bigint", nullable: true),
-                    ma_yeu_cau = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    ma_giao_dich_hoan_cong = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: true),
-                    loai_hoan = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    so_tien = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    ly_do = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    thoi_diem_yeu_cau = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_thanh_cong = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    trang_thai = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ma_yeu_cau = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    ma_giao_dich_hoan_cong = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
+                    loai_hoan = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    so_tien = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    ly_do = table.Column<string>(type: "text", nullable: true),
+                    thoi_diem_yeu_cau = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_thanh_cong = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -1165,13 +1362,13 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_chi_tiet_ban_giao = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_phieu_ban_giao = table.Column<long>(type: "bigint", nullable: false),
                     ma_phan_cong = table.Column<long>(type: "bigint", nullable: false),
-                    tinh_trang_truoc_thue = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    tinh_trang_truoc_thue = table.Column<string>(type: "text", nullable: true),
                     phu_kien_thuc_giao = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     danh_sach_anh = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -1195,20 +1392,20 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_chi_tiet_nhan_tra = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_phieu_nhan_tra = table.Column<long>(type: "bigint", nullable: false),
                     ma_chi_tiet_ban_giao = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_duyet_mat = table.Column<long>(type: "bigint", nullable: true),
-                    thoi_diem_tra_thuc_te = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    thoi_diem_duyet_mat = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    ket_luan = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    tinh_trang_sau_thue = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    phu_kien_thuc_nhan = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    phu_kien_con_thieu = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    danh_sach_anh = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    bien_ban_mat = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    trang_thai_xu_ly = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    ghi_chu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    thoi_diem_tra_thuc_te = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    thoi_diem_duyet_mat = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    ket_luan = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
+                    tinh_trang_sau_thue = table.Column<string>(type: "text", nullable: true),
+                    phu_kien_thuc_nhan = table.Column<string>(type: "text", nullable: true),
+                    phu_kien_con_thieu = table.Column<string>(type: "text", nullable: true),
+                    danh_sach_anh = table.Column<string>(type: "text", nullable: true),
+                    bien_ban_mat = table.Column<string>(type: "text", nullable: true),
+                    trang_thai_xu_ly = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -1238,23 +1435,23 @@ namespace GearGo.Migrations
                 columns: table => new
                 {
                     ma_phu_phi = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     ma_don_thue = table.Column<long>(type: "bigint", nullable: false),
                     ma_chi_tiet_ban_giao = table.Column<long>(type: "bigint", nullable: true),
                     ma_nguoi_lap = table.Column<long>(type: "bigint", nullable: false),
                     ma_nguoi_duyet = table.Column<long>(type: "bigint", nullable: true),
                     ma_phu_phi_goc = table.Column<long>(type: "bigint", nullable: true),
                     ma_doi_soat = table.Column<long>(type: "bigint", nullable: true),
-                    loai_phi = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    so_tien = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
-                    ly_do = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    loai_phi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    so_tien = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
+                    ly_do = table.Column<string>(type: "text", nullable: true),
                     can_cu_tinh_phi = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     bang_chung = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    thoi_diem_lap = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    thoi_diem_duyet = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    trang_thai_duyet = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    trang_thai_tranh_chap = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    ket_qua_giai_quyet = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    thoi_diem_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    thoi_diem_duyet = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
+                    trang_thai_duyet = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
+                    trang_thai_tranh_chap = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
+                    ket_qua_giai_quyet = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -1298,6 +1495,43 @@ namespace GearGo.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_AspNetRoleClaims_RoleId",
+                table: "AspNetRoleClaims",
+                column: "RoleId");
+
+            migrationBuilder.CreateIndex(
+                name: "RoleNameIndex",
+                table: "AspNetRoles",
+                column: "NormalizedName",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserClaims_UserId",
+                table: "AspNetUserClaims",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserLogins_UserId",
+                table: "AspNetUserLogins",
+                column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUserRoles_RoleId",
+                table: "AspNetUserRoles",
+                column: "RoleId");
+
+            migrationBuilder.CreateIndex(
+                name: "EmailIndex",
+                table: "AspNetUsers",
+                column: "NormalizedEmail");
+
+            migrationBuilder.CreateIndex(
+                name: "UserNameIndex",
+                table: "AspNetUsers",
+                column: "NormalizedUserName",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_CHI_TIET_BAN_GIAO_ma_phan_cong",
                 table: "CHI_TIET_BAN_GIAO",
                 column: "ma_phan_cong",
@@ -1322,11 +1556,6 @@ namespace GearGo.Migrations
                 name: "IX_CHI_TIET_DIEU_CHINH_KHO_ma_thiet_bi",
                 table: "CHI_TIET_DIEU_CHINH_KHO",
                 column: "ma_thiet_bi");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_CHI_TIET_DON_THUE_DonThueMaDonThue",
-                table: "CHI_TIET_DON_THUE",
-                column: "DonThueMaDonThue");
 
             migrationBuilder.CreateIndex(
                 name: "IX_CHI_TIET_DON_THUE_ma_don_thue",
@@ -1402,6 +1631,11 @@ namespace GearGo.Migrations
                 column: "ma_nguoi_an");
 
             migrationBuilder.CreateIndex(
+                name: "IX_DANH_GIA_ma_nguoi_phan_hoi",
+                table: "DANH_GIA",
+                column: "ma_nguoi_phan_hoi");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_DANH_MUC_SAN_PHAM_ma_danh_muc_cha",
                 table: "DANH_MUC_SAN_PHAM",
                 column: "ma_danh_muc_cha");
@@ -1438,9 +1672,9 @@ namespace GearGo.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_DON_THUE_ma_khach_hang",
+                name: "IX_DON_THUE_ma_khach_hang_idempotency_key",
                 table: "DON_THUE",
-                column: "ma_khach_hang");
+                columns: new[] { "ma_khach_hang", "idempotency_key" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_DON_THUE_ma_nguoi_huy",
@@ -1499,8 +1733,7 @@ namespace GearGo.Migrations
                 name: "IX_HOAN_TIEN_ma_yeu_cau",
                 table: "HOAN_TIEN",
                 column: "ma_yeu_cau",
-                unique: true,
-                filter: "[ma_yeu_cau] IS NOT NULL");
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_KHACH_HANG_ma_tai_khoan",
@@ -1566,6 +1799,16 @@ namespace GearGo.Migrations
                 table: "NHAN_VIEN",
                 column: "ma_tai_khoan",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_NHAT_KY_LIEN_HE_QUA_HAN_ma_don_thue_thoi_diem_lien_he",
+                table: "NHAT_KY_LIEN_HE_QUA_HAN",
+                columns: new[] { "ma_don_thue", "thoi_diem_lien_he" });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_NHAT_KY_LIEN_HE_QUA_HAN_ma_tai_khoan",
+                table: "NHAT_KY_LIEN_HE_QUA_HAN",
+                column: "ma_tai_khoan");
 
             migrationBuilder.CreateIndex(
                 name: "IX_NHAT_KY_THAO_TAC_ma_tai_khoan",
@@ -1726,15 +1969,13 @@ namespace GearGo.Migrations
                 name: "IX_TAI_KHOAN_email",
                 table: "TAI_KHOAN",
                 column: "email",
-                unique: true,
-                filter: "[email] IS NOT NULL");
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_TAI_KHOAN_so_dien_thoai",
                 table: "TAI_KHOAN",
                 column: "so_dien_thoai",
-                unique: true,
-                filter: "[so_dien_thoai] IS NOT NULL");
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_THANH_TOAN_ma_don_thue",
@@ -1783,6 +2024,21 @@ namespace GearGo.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "AspNetRoleClaims");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserClaims");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserLogins");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserRoles");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserTokens");
+
+            migrationBuilder.DropTable(
                 name: "CHI_TIET_DIEU_CHINH_KHO");
 
             migrationBuilder.DropTable(
@@ -1822,6 +2078,9 @@ namespace GearGo.Migrations
                 name: "LUOT_SU_DUNG_KHUYEN_MAI");
 
             migrationBuilder.DropTable(
+                name: "NHAT_KY_LIEN_HE_QUA_HAN");
+
+            migrationBuilder.DropTable(
                 name: "NHAT_KY_THAO_TAC");
 
             migrationBuilder.DropTable(
@@ -1831,7 +2090,16 @@ namespace GearGo.Migrations
                 name: "PHU_PHI");
 
             migrationBuilder.DropTable(
+                name: "ROLE_PERMISSION_VERSION");
+
+            migrationBuilder.DropTable(
                 name: "THONG_BAO");
+
+            migrationBuilder.DropTable(
+                name: "AspNetRoles");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUsers");
 
             migrationBuilder.DropTable(
                 name: "PHIEU_DIEU_CHINH_KHO");

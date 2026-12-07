@@ -74,7 +74,7 @@ builder.Services.AddSwaggerGen(options =>
 // ── 2. Database Context ───────────────────────────────────────────────────────
 // Cấu hình kết nối SQL Server thông qua Entity Framework Core
 builder.Services.AddDbContext<ApplicationDbContext>(opt =>
-    opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // ── 3. Xác thực (Authentication - JWT) ────────────────────────────────────────
 // Cấu hình JWT Bearer thay cho Cookie thuần vì React SPA ưu tiên dùng Token

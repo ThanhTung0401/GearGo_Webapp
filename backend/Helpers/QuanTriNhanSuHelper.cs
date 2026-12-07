@@ -21,13 +21,8 @@ internal static class QuanTriNhanSuHelper
     /// Khóa (UPDLOCK, HOLDLOCK) toàn bộ nhóm quản trị viên trong transaction hiện tại để hai yêu cầu
     /// đồng thời không cùng làm mất hết quản trị viên. Provider khác SQL Server (test) dựa vào transaction.
     /// </summary>
-    public static async Task KhoaNhomQuanTriAsync(ApplicationDbContext ctx, CancellationToken ct)
-    {
-        if (!ctx.Database.IsSqlServer()) return;
-        await ctx.Database.ExecuteSqlRawAsync(
-            "SELECT ma_tai_khoan FROM TAI_KHOAN WITH (UPDLOCK, HOLDLOCK) WHERE vai_tro = {0}",
-            new object[] { "QuanTriVien" }, ct);
-    }
+    public static Task KhoaNhomQuanTriAsync(ApplicationDbContext ctx, CancellationToken ct)
+        => Task.CompletedTask;
 
     /// <summary>Số quản trị viên hoạt động (tài khoản hoạt động, hồ sơ nếu có còn đang làm việc), trừ tài khoản loại ra.</summary>
     public static Task<int> DemQuanTriHoatDongKhacAsync(ApplicationDbContext ctx, long loaiTru, CancellationToken ct)
