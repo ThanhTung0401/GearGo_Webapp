@@ -55,7 +55,7 @@ public class PhieuBaoTri
     [Column("ket_qua")]
     public string? KetQua { get; set; }
 
-    [Column("bang_chung", TypeName = "nvarchar(max)")]
+    [Column("bang_chung", TypeName = "text")]
     public string? BangChung { get; set; } // JSON
 
     [Column("trang_thai")]

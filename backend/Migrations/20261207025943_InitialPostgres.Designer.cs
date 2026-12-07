@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace GearGo.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261207023857_InitialPostgres")]
+    [Migration("20261207025943_InitialPostgres")]
     partial class InitialPostgres
     {
         /// <inheritdoc />
@@ -35,7 +35,7 @@ namespace GearGo.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaChiTietBanGiao"));
 
                     b.Property<string>("DanhSachAnh")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("danh_sach_anh");
 
                     b.Property<string>("GhiChu")
@@ -51,7 +51,7 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_phieu_ban_giao");
 
                     b.Property<string>("PhuKienThucGiao")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("phu_kien_thuc_giao");
 
                     b.Property<string>("TinhTrangTruocThue")
@@ -82,11 +82,11 @@ namespace GearGo.Migrations
                         .HasColumnName("ghi_chu");
 
                     b.Property<string>("GiaTriSau")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("gia_tri_sau");
 
                     b.Property<string>("GiaTriTruoc")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("gia_tri_truoc");
 
                     b.Property<long?>("MaChiTietPhieuNhap")
@@ -145,7 +145,7 @@ namespace GearGo.Migrations
                         .HasColumnName("muc_coc_moi_thiet_bi");
 
                     b.Property<string>("PhuKienVaMucBoiThuongLucDat")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("phu_kien_va_muc_boi_thuong_luc_dat");
 
                     b.Property<int>("SoLuong")
@@ -377,7 +377,7 @@ namespace GearGo.Migrations
                         .HasColumnName("ngay_tao");
 
                     b.Property<string>("NoiDungChinhSach")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("noi_dung_chinh_sach");
 
                     b.Property<int>("PhienBan")
@@ -413,7 +413,7 @@ namespace GearGo.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaDanhGia"));
 
                     b.Property<string>("DanhSachAnh")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("danh_sach_anh");
 
                     b.Property<string>("LyDoAn")
@@ -522,7 +522,7 @@ namespace GearGo.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaDoiSoat"));
 
                     b.Property<string>("BangTinhDoiSoat")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("bang_tinh_doi_soat");
 
                     b.Property<string>("LoaiDoiSoat")
@@ -639,7 +639,7 @@ namespace GearGo.Migrations
                         .HasColumnName("idempotency_key");
 
                     b.Property<string>("KhuyenMaiLucDat")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("khuyen_mai_luc_dat");
 
                     b.Property<string>("LyDoHuy")
@@ -1104,7 +1104,7 @@ namespace GearGo.Migrations
                         .HasColumnName("ma_thiet_bi");
 
                     b.Property<string>("ThamChieuChungTu")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("tham_chieu_chung_tu");
 
                     b.Property<DateTime>("ThoiDiem")
@@ -1404,11 +1404,11 @@ namespace GearGo.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaNhatKy"));
 
                     b.Property<string>("DuLieuSau")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("du_lieu_sau");
 
                     b.Property<string>("DuLieuTruoc")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("du_lieu_truoc");
 
                     b.Property<string>("HanhDong")
@@ -1511,7 +1511,7 @@ namespace GearGo.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhieuBanGiao"));
 
                     b.Property<string>("BangChungXacNhan")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("bang_chung_xac_nhan");
 
                     b.Property<string>("GhiChu")
@@ -1574,7 +1574,7 @@ namespace GearGo.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhieuBaoTri"));
 
                     b.Property<string>("BangChung")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("bang_chung");
 
                     b.Property<decimal?>("ChiPhi")
@@ -1663,7 +1663,7 @@ namespace GearGo.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhieuDieuChinh"));
 
                     b.Property<string>("BangChung")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("bang_chung");
 
                     b.Property<string>("LoaiDieuChinh")
@@ -1895,11 +1895,11 @@ namespace GearGo.Migrations
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaPhuPhi"));
 
                     b.Property<string>("BangChung")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("bang_chung");
 
                     b.Property<string>("CanCuTinhPhi")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("text")
                         .HasColumnName("can_cu_tinh_phi");
 
                     b.Property<string>("KetQuaGiaiQuyet")

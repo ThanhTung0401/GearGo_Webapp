@@ -29,10 +29,10 @@ public class NhatKyThaoTac
     [MaxLength(100)]
     public string? MaDoiTuong { get; set; }
 
-    [Column("du_lieu_truoc", TypeName = "nvarchar(max)")]
+    [Column("du_lieu_truoc", TypeName = "text")]
     public string? DuLieuTruoc { get; set; } // JSON
 
-    [Column("du_lieu_sau", TypeName = "nvarchar(max)")]
+    [Column("du_lieu_sau", TypeName = "text")]
     public string? DuLieuSau { get; set; } // JSON
 
     [Column("thoi_diem")]

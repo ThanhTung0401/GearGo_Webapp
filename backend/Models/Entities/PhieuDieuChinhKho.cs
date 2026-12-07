@@ -31,7 +31,7 @@ public class PhieuDieuChinhKho
     [Column("ly_do")]
     public string? LyDo { get; set; }
 
-    [Column("bang_chung", TypeName = "nvarchar(max)")]
+    [Column("bang_chung", TypeName = "text")]
     public string? BangChung { get; set; } // JSON
 
     [Column("thoi_diem_lap")]

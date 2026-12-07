@@ -372,8 +372,8 @@ namespace GearGo.Migrations
                     hanh_dong = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     loai_doi_tuong = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
                     ma_doi_tuong = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: true),
-                    du_lieu_truoc = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    du_lieu_sau = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    du_lieu_truoc = table.Column<string>(type: "text", nullable: true),
+                    du_lieu_sau = table.Column<string>(type: "text", nullable: true),
                     thoi_diem = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     ly_do = table.Column<string>(type: "text", nullable: true)
                 },
@@ -472,7 +472,7 @@ namespace GearGo.Migrations
                     ten_chinh_sach = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
                     phien_ban = table.Column<int>(type: "integer", nullable: false),
                     thoi_diem_ap_dung = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    noi_dung_chinh_sach = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    noi_dung_chinh_sach = table.Column<string>(type: "text", nullable: true),
                     ngay_tao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false)
                 },
                 constraints: table =>
@@ -578,7 +578,7 @@ namespace GearGo.Migrations
                     tong_tien_thue_truoc_giam = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     tong_tien_giam = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     tong_tien_coc = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
-                    khuyen_mai_luc_dat = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    khuyen_mai_luc_dat = table.Column<string>(type: "text", nullable: true),
                     trang_thai = table.Column<string>(type: "text", nullable: false),
                     thoi_diem_huy = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     ly_do_huy = table.Column<string>(type: "text", nullable: true),
@@ -651,7 +651,7 @@ namespace GearGo.Migrations
                     ma_nguoi_duyet = table.Column<long>(type: "bigint", nullable: true),
                     loai_dieu_chinh = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: true),
                     ly_do = table.Column<string>(type: "text", nullable: true),
-                    bang_chung = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    bang_chung = table.Column<string>(type: "text", nullable: true),
                     thoi_diem_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     thoi_diem_duyet = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     thoi_diem_ap_dung = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
@@ -697,7 +697,7 @@ namespace GearGo.Migrations
                     tien_giam = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     muc_coc_moi_thiet_bi = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     gia_tri_boi_thuong_moi_thiet_bi = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
-                    phu_kien_va_muc_boi_thuong_luc_dat = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    phu_kien_va_muc_boi_thuong_luc_dat = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -731,7 +731,7 @@ namespace GearGo.Migrations
                     tong_phu_phi_duoc_duyet = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     so_tien_can_hoan = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     so_tien_can_thu_them = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
-                    bang_tinh_doi_soat = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    bang_tinh_doi_soat = table.Column<string>(type: "text", nullable: true),
                     ten_nguoi_chot_luc_doi_soat = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
                     thoi_diem_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     thoi_diem_chot = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
@@ -873,7 +873,7 @@ namespace GearGo.Migrations
                     ten_nhan_vien_luc_giao = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
                     ten_nguoi_nhan_thuc_te = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: true),
                     thoi_diem_khach_xac_nhan = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
-                    bang_chung_xac_nhan = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    bang_chung_xac_nhan = table.Column<string>(type: "text", nullable: true),
                     trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
                     ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
@@ -1044,7 +1044,7 @@ namespace GearGo.Migrations
                     ma_nguoi_an = table.Column<long>(type: "bigint", nullable: true),
                     so_sao = table.Column<int>(type: "integer", nullable: false),
                     noi_dung = table.Column<string>(type: "text", nullable: true),
-                    danh_sach_anh = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    danh_sach_anh = table.Column<string>(type: "text", nullable: true),
                     ngay_tao = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     ngay_cap_nhat = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     trang_thai_hien_thi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
@@ -1129,8 +1129,8 @@ namespace GearGo.Migrations
                     ma_phieu_dieu_chinh = table.Column<long>(type: "bigint", nullable: false),
                     ma_thiet_bi = table.Column<long>(type: "bigint", nullable: true),
                     ma_chi_tiet_phieu_nhap = table.Column<long>(type: "bigint", nullable: true),
-                    gia_tri_truoc = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    gia_tri_sau = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    gia_tri_truoc = table.Column<string>(type: "text", nullable: true),
+                    gia_tri_sau = table.Column<string>(type: "text", nullable: true),
                     ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
@@ -1170,7 +1170,7 @@ namespace GearGo.Migrations
                     tinh_trang_sau = table.Column<string>(type: "text", nullable: true),
                     thoi_diem = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     ly_do = table.Column<string>(type: "text", nullable: true),
-                    tham_chieu_chung_tu = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    tham_chieu_chung_tu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -1251,7 +1251,7 @@ namespace GearGo.Migrations
                     ngay_hoan_thanh_thuc_te = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     chi_phi = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: true),
                     ket_qua = table.Column<string>(type: "text", nullable: true),
-                    bang_chung = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    bang_chung = table.Column<string>(type: "text", nullable: true),
                     trang_thai = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
@@ -1366,8 +1366,8 @@ namespace GearGo.Migrations
                     ma_phieu_ban_giao = table.Column<long>(type: "bigint", nullable: false),
                     ma_phan_cong = table.Column<long>(type: "bigint", nullable: false),
                     tinh_trang_truoc_thue = table.Column<string>(type: "text", nullable: true),
-                    phu_kien_thuc_giao = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    danh_sach_anh = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    phu_kien_thuc_giao = table.Column<string>(type: "text", nullable: true),
+                    danh_sach_anh = table.Column<string>(type: "text", nullable: true),
                     ghi_chu = table.Column<string>(type: "text", nullable: true)
                 },
                 constraints: table =>
@@ -1445,8 +1445,8 @@ namespace GearGo.Migrations
                     loai_phi = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),
                     so_tien = table.Column<decimal>(type: "numeric(18,2)", precision: 18, scale: 2, nullable: false),
                     ly_do = table.Column<string>(type: "text", nullable: true),
-                    can_cu_tinh_phi = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    bang_chung = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    can_cu_tinh_phi = table.Column<string>(type: "text", nullable: true),
+                    bang_chung = table.Column<string>(type: "text", nullable: true),
                     thoi_diem_lap = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     thoi_diem_duyet = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     trang_thai_duyet = table.Column<string>(type: "character varying(50)", maxLength: 50, nullable: false),

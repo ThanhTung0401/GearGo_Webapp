@@ -25,7 +25,7 @@ public class ChinhSach
     public DateTime ThoiDiemApDung { get; set; }
 
     // Dạng chuỗi JSON
-    [Column("noi_dung_chinh_sach", TypeName = "nvarchar(max)")]
+    [Column("noi_dung_chinh_sach", TypeName = "text")]
     public string? NoiDungChinhSach { get; set; }
 
     [Column("ngay_tao")]

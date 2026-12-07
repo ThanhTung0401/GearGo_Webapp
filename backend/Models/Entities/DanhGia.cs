@@ -26,7 +26,7 @@ public class DanhGia
     [Column("noi_dung")]
     public string? NoiDung { get; set; }
 
-    [Column("danh_sach_anh", TypeName = "nvarchar(max)")]
+    [Column("danh_sach_anh", TypeName = "text")]
     public string? DanhSachAnh { get; set; } // JSON
 
     [Column("ngay_tao")]

@@ -43,7 +43,7 @@ public class DoiSoatTienCoc
     [Column("so_tien_can_thu_them")]
     public decimal SoTienCanThuThem { get; set; }
 
-    [Column("bang_tinh_doi_soat", TypeName = "nvarchar(max)")]
+    [Column("bang_tinh_doi_soat", TypeName = "text")]
     public string? BangTinhDoiSoat { get; set; } // JSON
 
     [Column("ten_nguoi_chot_luc_doi_soat")]

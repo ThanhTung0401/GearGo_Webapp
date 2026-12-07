@@ -62,7 +62,7 @@ public class DonThue
     [Column("tong_tien_coc", TypeName = "decimal(18,2)")]
     public decimal TongTienCoc { get; set; }
 
-    [Column("khuyen_mai_luc_dat", TypeName = "nvarchar(max)")]
+    [Column("khuyen_mai_luc_dat", TypeName = "text")]
     public string? KhuyenMaiLucDat { get; set; }
 
     [Column("trang_thai")]

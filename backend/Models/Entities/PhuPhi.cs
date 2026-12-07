@@ -42,10 +42,10 @@ public class PhuPhi
     [Column("ly_do")]
     public string? LyDo { get; set; }
 
-    [Column("can_cu_tinh_phi", TypeName = "nvarchar(max)")]
+    [Column("can_cu_tinh_phi", TypeName = "text")]
     public string? CanCuTinhPhi { get; set; } // JSON
 
-    [Column("bang_chung", TypeName = "nvarchar(max)")]
+    [Column("bang_chung", TypeName = "text")]
     public string? BangChung { get; set; } // JSON
 
     [Column("thoi_diem_lap")]

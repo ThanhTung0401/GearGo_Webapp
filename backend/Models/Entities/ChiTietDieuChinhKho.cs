@@ -22,10 +22,10 @@ public class ChiTietDieuChinhKho
     [Column("ma_chi_tiet_phieu_nhap")]
     public long? MaChiTietPhieuNhap { get; set; }
 
-    [Column("gia_tri_truoc", TypeName = "nvarchar(max)")]
+    [Column("gia_tri_truoc", TypeName = "text")]
     public string? GiaTriTruoc { get; set; } // JSON
 
-    [Column("gia_tri_sau", TypeName = "nvarchar(max)")]
+    [Column("gia_tri_sau", TypeName = "text")]
     public string? GiaTriSau { get; set; } // JSON
 
     [Column("ghi_chu")]

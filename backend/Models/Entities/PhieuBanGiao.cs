@@ -39,7 +39,7 @@ public class PhieuBanGiao
     [Column("thoi_diem_khach_xac_nhan")]
     public DateTime? ThoiDiemKhachXacNhan { get; set; }
 
-    [Column("bang_chung_xac_nhan", TypeName = "nvarchar(max)")]
+    [Column("bang_chung_xac_nhan", TypeName = "text")]
     public string? BangChungXacNhan { get; set; } // JSON
 
     [Column("trang_thai")]

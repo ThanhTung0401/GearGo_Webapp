@@ -40,7 +40,7 @@ public class LichSuTinhTrangThietBi
     [Column("ly_do")]
     public string? LyDo { get; set; }
 
-    [Column("tham_chieu_chung_tu", TypeName = "nvarchar(max)")]
+    [Column("tham_chieu_chung_tu", TypeName = "text")]
     public string? ThamChieuChungTu { get; set; } // JSON
 
     // Navigation properties
