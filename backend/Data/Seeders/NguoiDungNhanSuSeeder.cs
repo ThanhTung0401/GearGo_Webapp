@@ -152,7 +152,7 @@ internal static class NguoiDungNhanSuSeeder
             if (needSeeder)
             {
                 await context.Database.ExecuteSqlRawAsync(
-                    "INSERT INTO TAI_KHOAN (ma_tai_khoan, email, so_dien_thoai, mat_khau_bam, vai_tro, trang_thai, ly_do_khoa, ngay_tao, ngay_cap_nhat, permission_version) " +
+                    "INSERT INTO \"TAI_KHOAN\" (ma_tai_khoan, email, so_dien_thoai, mat_khau_bam, vai_tro, trang_thai, ly_do_khoa, ngay_tao, ngay_cap_nhat, permission_version) " +
                     "VALUES ({0}, {1}, {2}, NULL, {3}, {4}, NULL, {5}, {5}, 0)",
                     DomainConstants.SystemActors.Seeder,
                     "system@geargo.local",
@@ -164,7 +164,7 @@ internal static class NguoiDungNhanSuSeeder
             if (needGateway)
             {
                 await context.Database.ExecuteSqlRawAsync(
-                    "INSERT INTO TAI_KHOAN (ma_tai_khoan, email, so_dien_thoai, mat_khau_bam, vai_tro, trang_thai, ly_do_khoa, ngay_tao, ngay_cap_nhat, permission_version) " +
+                    "INSERT INTO \"TAI_KHOAN\" (ma_tai_khoan, email, so_dien_thoai, mat_khau_bam, vai_tro, trang_thai, ly_do_khoa, ngay_tao, ngay_cap_nhat, permission_version) " +
                     "VALUES ({0}, {1}, {2}, NULL, {3}, {4}, NULL, {5}, {5}, 0)",
                     DomainConstants.SystemActors.Gateway,
                     "gateway@geargo.local",
