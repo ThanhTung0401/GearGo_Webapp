@@ -74,15 +74,16 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4, 5]
     services:
-      sqlserver:
-        image: mcr.microsoft.com/mssql/server:2022-latest
+      postgres:
+        image: postgres:16
         env:
-          ACCEPT_EULA: "Y"
-          MSSQL_SA_PASSWORD: "GearGo@123"
+          POSTGRES_DB: GearGoDb
+          POSTGRES_USER: geargo
+          POSTGRES_PASSWORD: GearGo@123
         ports:
-          - 1433:1433
+          - 5432:5432
         options: >-
-          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'GearGo@123' -C -Q 'SELECT 1' || exit 1"
+          --health-cmd "pg_isready -U geargo -d GearGoDb"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 10
@@ -110,19 +111,19 @@ jobs:
       - name: Build Backend
         run: dotnet build backend/GearGo.csproj -c Release
 
-      - name: Wait for SQL Server & Start Backend + Frontend
+      - name: Wait for PostgreSQL & Start Backend + Frontend
         env:
           ASPNETCORE_ENVIRONMENT: Development
           ASPNETCORE_URLS: http://localhost:5000
           AppSettings__AllowDemoOtp: "true"
-          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=GearGoDb;User Id=sa;Password=GearGo@123;TrustServerCertificate=True;MultipleActiveResultSets=true"
+          ConnectionStrings__DefaultConnection: "Host=localhost;Port=5432;Database=GearGoDb;Username=geargo;Password=GearGo@123"
           VITE_API_URL: http://localhost:5000
           VITE_USE_MOCK: "false"
         run: |
-          # Chờ cổng TCP 1433 của SQL Server container mở hoàn toàn
+          # Chờ cổng TCP 5432 của PostgreSQL container mở hoàn toàn
           for i in $(seq 1 30); do
-            if (echo > /dev/tcp/localhost/1433) >/dev/null 2>&1; then
-              echo "SQL Server đã sẵn sàng."
+            if (echo > /dev/tcp/localhost/5432) >/dev/null 2>&1; then
+              echo "PostgreSQL đã sẵn sàng."
               break
             fi
             sleep 2

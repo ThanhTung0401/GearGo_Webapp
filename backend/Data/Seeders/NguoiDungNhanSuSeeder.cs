@@ -181,10 +181,14 @@ internal static class NguoiDungNhanSuSeeder
             await tx.CommitAsync();
         }
 
-        // Always advance identity sequence past manually-inserted IDs so EF Core auto-generated IDs don't collide
-        await context.Database.ExecuteSqlRawAsync(
-            "SELECT setval(pg_get_serial_sequence('\"TAI_KHOAN\"', 'ma_tai_khoan'), " +
-            "GREATEST((SELECT MAX(ma_tai_khoan) FROM \"TAI_KHOAN\"), 2))");
+        // Advance PostgreSQL identity sequence past manually-inserted IDs so EF Core auto-generated IDs don't collide.
+        // Skip on SQLite (unit tests): SQLite has no sequences and GREATEST/pg_get_serial_sequence don't exist there.
+        if (context.Database.IsNpgsql())
+        {
+            await context.Database.ExecuteSqlRawAsync(
+                "SELECT setval(pg_get_serial_sequence('\"TAI_KHOAN\"', 'ma_tai_khoan'), " +
+                "GREATEST((SELECT MAX(ma_tai_khoan) FROM \"TAI_KHOAN\"), 2))");
+        }
     }
 
     private static async Task<TaiKhoan> UpsertTaiKhoanAsync(
