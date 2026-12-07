@@ -178,6 +178,11 @@ internal static class NguoiDungNhanSuSeeder
         {
         }
         await tx.CommitAsync();
+
+        // Advance identity sequence past the manually-inserted rows so EF Core auto-generated IDs don't collide
+        await context.Database.ExecuteSqlRawAsync(
+            "SELECT setval(pg_get_serial_sequence('\"TAI_KHOAN\"', 'ma_tai_khoan'), " +
+            "(SELECT MAX(ma_tai_khoan) FROM \"TAI_KHOAN\"))");
     }
 
     private static async Task<TaiKhoan> UpsertTaiKhoanAsync(
