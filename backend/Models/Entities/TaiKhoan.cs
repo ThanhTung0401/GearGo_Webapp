@@ -36,10 +36,10 @@ public class TaiKhoan
     public string? LyDoKhoa { get; set; }
 
     [Column("ngay_tao")]
-    public DateTime NgayTao { get; set; } = DateTime.Now;
+    public DateTime NgayTao { get; set; } = DateTime.UtcNow;
 
     [Column("ngay_cap_nhat")]
-    public DateTime NgayCapNhat { get; set; } = DateTime.Now;
+    public DateTime NgayCapNhat { get; set; } = DateTime.UtcNow;
 
     /// <summary>
     /// v2 §8.3 — version quyền riêng của tài khoản. Bump khi admin ghi override
