@@ -192,7 +192,8 @@ var allowedOrigins = new List<string>
     "http://localhost:8443",
     "http://127.0.0.1:8443",
     "http://localhost:5173",
-    "http://localhost:3000"
+    "http://localhost:3000",
+    "https://*.vercel.app"   // Vercel preview & production deployments
 };
 var extraOrigins = builder.Configuration["AllowedOrigins"];
 if (!string.IsNullOrWhiteSpace(extraOrigins))
@@ -201,6 +202,7 @@ if (!string.IsNullOrWhiteSpace(extraOrigins))
 builder.Services.AddCors(opt =>
     opt.AddPolicy("ReactApp", p =>
         p.WithOrigins([.. allowedOrigins])
+        .SetIsOriginAllowedToAllowWildcardSubdomains()
         .AllowAnyMethod()
         .AllowAnyHeader()
         .AllowCredentials()
