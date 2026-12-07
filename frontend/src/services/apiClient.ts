@@ -16,7 +16,8 @@ export const TOKEN_KEY = "geargo-token";
  */
 export function resolveAssetUrl(url: string | undefined | null): string {
   if (!url) return "";
-  if (url.startsWith("/uploads/") || url.startsWith("/images/")) {
+  // Chỉ ghép API_BASE cho /uploads/ (file trên Backend); /images/ là static asset của Frontend (public/images)
+  if (url.startsWith("/uploads/")) {
     return API_BASE ? `${API_BASE}${url}` : url;
   }
   return url;

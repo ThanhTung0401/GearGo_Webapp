@@ -11,6 +11,8 @@ services:
       - N8N_PROTOCOL=http
       - GENERIC_TIMEZONE=Asia/Ho_Chi_Minh
       - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      # Cần encryption key cố định để n8n import:credentials chạy được ngay lần khởi tạo volume đầu tiên
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:-geargo-local-n8n-encryption-key}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - EMAIL_FROM=${EMAIL_FROM:-no-reply@geargo.vn}
       # Override giá trị credential "GearGo SMTP" lúc runtime bằng env var
@@ -22,6 +24,13 @@ services:
         set -e
         # Import workflows & credentials chỉ lần đầu tiên (khi volume mới)
         if [ ! -f /home/node/.n8n/.geargo_imported ]; then
+          # Khởi chạy n8n trước để DB và encryption key được khởi tạo rồi mới import
+          n8n start &
+          N8N_PID=$$!
+          echo "[GearGo] Waiting for n8n to initialize..."
+          until node -e "fetch('http://127.0.0.1:5678/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" 2>/dev/null; do
+            sleep 2
+          done
           echo "[GearGo] Importing credentials..."
           n8n import:credentials --input=/geargo/credentials/geargo-smtp.json
           echo "[GearGo] Importing workflows..."
@@ -29,9 +38,11 @@ services:
           n8n import:workflow --input=/geargo/workflows/workflow_tu_van_thiet_bi_gemini.json
           n8n import:workflow --input=/geargo/workflows/workflow_faq_ngan_gemini.json
           touch /home/node/.n8n/.geargo_imported
-          echo "[GearGo] Import done. Starting n8n..."
+          echo "[GearGo] Import done."
+          wait $$N8N_PID
+        else
+          exec n8n start
         fi
-        exec n8n start
     volumes:
       - n8n_data:/home/node/.n8n
       - ./credentials:/geargo/credentials:ro

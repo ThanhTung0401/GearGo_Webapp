@@ -5,7 +5,8 @@
  */
 export function resolveAssetUrl(url: string | undefined | null): string {
   if (!url) return "";
-  if (url.startsWith("/uploads/") || url.startsWith("/images/")) {
+  // Chỉ ghép API_BASE cho /uploads/ (file trên Backend); /images/ là static asset của Frontend (public/images)
+  if (url.startsWith("/uploads/")) {
     const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
     const normalized = (env.VITE_API_BASE_URL ?? env.VITE_API_URL ?? "").replace(/\/+$/, "");
     return normalized ? `${normalized}${url}` : url;
