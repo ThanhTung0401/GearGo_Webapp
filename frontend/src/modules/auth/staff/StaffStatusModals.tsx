@@ -44,7 +44,7 @@ export function StaffStatusModals({
         <div role="dialog" aria-modal="true" className="modal-overlay">
           <div className="modal-container is-xs">
             <div className="modal-header">
-              <h3 className="modal-title">Khóa tài khoản {lockModalStaff.name} (UC1.11)</h3>
+              <h3 className="modal-title">Khóa tài khoản {lockModalStaff.name}</h3>
               <button onClick={onCloseLock} className="btn btn-ghost btn-sm text-lg">×</button>
             </div>
             <div className="modal-body">

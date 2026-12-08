@@ -52,7 +52,7 @@ export function CollectSurchargeModal(props: Props) {
             <div className="flex justify-between items-start mb-3">
               <div>
                 <span className="recon-modal-badge-danger">
-                  EP5.4-THU → GỌI UC5.5
+                  THU BỔ SUNG
                 </span>
                 <h3 className="recon-modal-title">
                   Thu Tiền Bổ Sung: Đơn {order.id}

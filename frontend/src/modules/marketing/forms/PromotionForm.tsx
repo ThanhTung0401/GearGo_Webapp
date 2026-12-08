@@ -168,7 +168,7 @@ export function PromotionForm({ app, promotion, onClose }: { app: ReturnType<typ
         <label className="adm-label">
           <div className="flex items-center justify-between">
             <span>Mã giảm giá (In hoa)</span>
-            {isCodeLocked && <span className="adm-pill is-warning adm-pill--xs">Đang khóa (UC8.3)</span>}
+            {isCodeLocked && <span className="adm-pill is-warning adm-pill--xs">Đang khóa</span>}
           </div>
           {/* Khóa mã khuyến mãi nếu đã có lượt sử dụng hoặc đang sửa trên API thật */}
           <input
@@ -214,7 +214,7 @@ export function PromotionForm({ app, promotion, onClose }: { app: ReturnType<typ
 
       {/* Demo tính giảm giá trực quan */}
       <div className="adm-promo-sim-box">
-        <strong>Mô phỏng tính giảm giá (UC8.2):</strong> Với đơn hàng có tiền thuê hợp lệ <strong>{fmt(testSubtotal)}</strong>:
+        <strong>Mô phỏng tính giảm giá:</strong> Với đơn hàng có tiền thuê hợp lệ <strong>{fmt(testSubtotal)}</strong>:
         <span className="adm-promo-sim-highlight">
           Được giảm: -{fmt(simulatedDiscount)}
         </span>

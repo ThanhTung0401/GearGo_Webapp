@@ -83,7 +83,7 @@ export function usePolicyPromoFinanceActions(p: Params) {
   };
 
   const pausePromotion = (promoId: string, reason: string): ActionResult => {
-    if (!reason.trim()) return { ok: false, message: "Vui lòng nhập lý do tạm dừng/ngừng chương trình (bắt buộc theo UC8.5)." };
+    if (!reason.trim()) return { ok: false, message: "Vui lòng nhập lý do tạm dừng/ngừng chương trình (bắt buộc)." };
     const promo = p.promotions.find((item) => item.id === promoId);
     if (!promo) return { ok: false, message: "Khuyến mãi không tồn tại." };
     if (promo.status === "inactive") return { ok: false, message: "Chương trình đã ở trạng thái tạm dừng." };
@@ -111,7 +111,7 @@ export function usePolicyPromoFinanceActions(p: Params) {
     if (!promo) return { ok: false, message: "Khuyến mãi không tồn tại." };
     if (promo.status === "active") return { ok: false, message: "Chương trình đang hoạt động." };
     if (new Date(promo.endsAt).getTime() < Date.now()) {
-      return { ok: false, message: "Không thể kích hoạt lại chương trình đã hết hạn thời gian (theo quy tắc UC8.5)." };
+      return { ok: false, message: "Không thể kích hoạt lại chương trình đã hết hạn thời gian." };
     }
 
     p.setPromotions((prev) =>

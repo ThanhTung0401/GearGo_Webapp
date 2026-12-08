@@ -184,7 +184,7 @@ export function OrdersTable({
                             type="button"
                             onClick={() => handleOpenNoShow(o)}
                             className="so-btn-noshow"
-                            title="Ghi nhận khách không đến nhận đồ theo UC4.5 Dòng 836"
+                            title="Ghi nhận khách không đến nhận đồ"
                           >
                             No-show
                           </button>

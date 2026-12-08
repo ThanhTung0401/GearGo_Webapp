@@ -41,7 +41,7 @@ export default function GoodsReceivingModal({ receipt, app, onClose, onSuccess }
             <div className="flex items-center gap-2">
               <span className="text-xl">📦</span>
               <h3 className="m-0 text-lg font-bold text-[var(--color-bark,#1F2937)] font-[family-name:var(--font-display)]">
-                Biên bản kiểm nhận & Nghiệm thu nhập kho (UC7.7 & UC7.7.2)
+                Biên bản kiểm nhận & Nghiệm thu nhập kho
               </h3>
             </div>
             <p className="mt-0.5 mb-0 text-xs text-gray-500">
@@ -97,10 +97,10 @@ export default function GoodsReceivingModal({ receipt, app, onClose, onSuccess }
 
           {/* Hướng dẫn nghiệp vụ */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg px-3.5 py-2.5 text-xs text-blue-800">
-            <strong>💡 Quy tắc nghiệp vụ kiểm định (UC7.7 & UC7.7.2):</strong>
+            <strong>💡 Quy tắc nghiệp vụ kiểm định:</strong>
             <ul className="mt-1 mb-0 ml-4 list-disc">
               <li><strong>Hàng đạt:</strong> Nhập mã serial → Kích hoạt trạng thái <code>Sẵn sàng</code> cho thuê.</li>
-              <li><strong>Hàng lỗi (UC7.7.2):</strong> Nhập mã serial → Kích hoạt trạng thái <code>Đang bảo trì</code> để xử lý kỹ thuật trước.</li>
+              <li><strong>Hàng lỗi:</strong> Nhập mã serial → Kích hoạt trạng thái <code>Đang bảo trì</code> để xử lý kỹ thuật trước.</li>
               <li><strong>Hàng từ chối:</strong> Ghi rõ lý do trả hàng → KHÔNG sinh mã, KHÔNG tăng kho, tự động trừ tiền thanh toán.</li>
             </ul>
           </div>
@@ -145,7 +145,7 @@ export default function GoodsReceivingModal({ receipt, app, onClose, onSuccess }
               onClick={handleSubmit}
               className="bg-[var(--color-forest,#15803D)] text-white border-0 px-5 py-2 rounded-lg text-sm font-bold cursor-pointer disabled:opacity-60"
             >
-              ✓ Chốt kiểm nhận & Xác nhận nhập kho (UC7.7)
+              ✓ Chốt kiểm nhận & Xác nhận nhập kho
             </button>
           </div>
         </div>

@@ -50,7 +50,7 @@ export function usePromotionsTab(app: ReturnType<typeof useApp>) {
     e.preventDefault();
     if (!stoppingPromo) return;
     if (!stopReason.trim()) {
-      return setStopError("Bắt buộc phải nhập lý do tạm dừng chương trình (UC8.5)!");
+      return setStopError("Bắt buộc phải nhập lý do tạm dừng chương trình!");
     }
     if (isRealApi) {
       const promoId = Number(stoppingPromo.id);
@@ -91,7 +91,7 @@ export function usePromotionsTab(app: ReturnType<typeof useApp>) {
     } else {
       // Kích hoạt lại
       if (isExpired) {
-        setPromoActionError("Chương trình đã quá hạn thời gian hiệu lực, không thể kích hoạt lại (UC8.5)!");
+        setPromoActionError("Chương trình đã quá hạn thời gian hiệu lực, không thể kích hoạt lại!");
         return;
       }
       if (isRealApi) {

@@ -11,7 +11,7 @@ export interface Supplier {
   taxCode: string;
   note: string;
   cooperationStatus: "active" | "inactive";
-  statusReason?: string; // Lý do ngừng hợp tác / thay đổi trạng thái (UC7.4)
+  statusReason?: string; // Lý do ngừng hợp tác / thay đổi trạng thái
 }
 
 export interface ImportReceiptLine {
@@ -26,7 +26,7 @@ export interface ImportReceiptLine {
   // Bổ sung kiểm định chất lượng UC7.7 & UC7.7.2:
   acceptedQty?: number; // Số lượng đạt chuẩn
   acceptedCodes?: string[]; // Mã thiết bị đạt -> vào kho Sẵn sàng
-  damagedQty?: number; // Số lượng lỗi chấp nhận bảo hành (UC7.7.2)
+  damagedQty?: number; // Số lượng lỗi chấp nhận bảo hành
   damagedCodes?: string[]; // Mã thiết bị lỗi -> vào kho Đang bảo trì
   damageNotes?: string; // Mô tả lỗi kỹ thuật
   rejectedQty?: number; // Số lượng từ chối trả lại NCC -> không tăng kho
@@ -69,7 +69,7 @@ export interface ImportReceipt {
   cancelledAt?: string; // Hỗ trợ phiếu hủy
   cancelReason?: string; // Lý do hủy
   lines: ImportReceiptLine[];
-  inspectedBy?: string; // Nhân viên kho kiểm nhận thực tế (UC7.7)
+  inspectedBy?: string; // Nhân viên kho kiểm nhận thực tế
   inspectedAt?: string;
-  adjustments?: ImportReceiptAdjustment[]; // Các bản ghi điều chỉnh sau chốt (UC7.10)
+  adjustments?: ImportReceiptAdjustment[]; // Các bản ghi điều chỉnh sau chốt
 }

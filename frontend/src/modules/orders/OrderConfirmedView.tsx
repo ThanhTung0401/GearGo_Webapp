@@ -9,7 +9,34 @@ export function OrderConfirmedView() {
   const vm = useOrderConfirmed();
   const { app, order, paid, cancelled, expired, seconds, latestPayment, displayOrderCode, totalAmount } = vm;
 
-  if (!order) return null;
+  if (!order) {
+    return (
+      <div className="confirmed-wrap cp-confirmed-wrap">
+        <div className="card-panel text-left overflow-hidden p-6 cp-confirmed-card">
+          {vm.payError ? (
+            <div role="alert" className="form-error-msg bg-red-50 p-3 rounded mb-4 text-red-700 text-sm border border-red-200">
+              {vm.payError}
+            </div>
+          ) : vm.gatewayMessage ? (
+            <div className="bg-emerald-50 p-3 rounded mb-4 text-emerald-800 text-sm border border-emerald-200">
+              {vm.gatewayMessage}
+            </div>
+          ) : (
+            <div className="text-center text-sm text-gray-500 py-6">
+              Đang tải thông tin đơn thuê...
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => app.setPage("my-orders")}
+            className="btn btn-secondary btn-md btn-full"
+          >
+            Quản lý danh sách đơn thuê của tôi →
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   // Tính thời gian giữ chỗ thực tế của đơn (ưu tiên expiresAt - createdAt, fallback chính sách hiện hành)
   const holdMinutes = (() => {

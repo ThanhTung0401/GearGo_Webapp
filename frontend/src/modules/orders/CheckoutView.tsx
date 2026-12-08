@@ -21,7 +21,7 @@ export function CheckoutView() {
       </button>
 
       <div className="customer-page-header cp-page-header">
-        <h1 className="customer-page-title">Xác nhận thông tin đặt thuê & Giữ chỗ (UC3.2)</h1>
+        <h1 className="customer-page-title">Xác nhận thông tin đặt thuê & Giữ chỗ</h1>
         <p className="text-sm text-gray-500 mt-1">
           Hệ thống sẽ ghi nhận đơn và kích hoạt đồng hồ giữ chỗ {holdMinutes} phút để bạn hoàn tất thanh toán.
         </p>

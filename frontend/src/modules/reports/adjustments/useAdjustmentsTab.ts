@@ -126,7 +126,7 @@ export function useAdjustmentsTab(app: ReturnType<typeof useApp>) {
         if (cancelled) return;
         setOrderDoiSoat(ds);
         if (!ds) {
-          setOrderLookupError("Đơn hàng này chưa có biên bản đối soát gốc (UC5.4) để lập điều chỉnh sau chốt.");
+          setOrderLookupError("Đơn hàng này chưa có biên bản đối soát gốc để lập điều chỉnh sau chốt.");
         }
         const list = (phis ?? []).map((p) => ({
           id: p.maPhuPhi,
@@ -190,7 +190,7 @@ export function useAdjustmentsTab(app: ReturnType<typeof useApp>) {
         return;
       }
       if (!orderId && importReceiptId) {
-        setModalError("Sai lệch phiếu nhập kho (UC7.10) được kiểm soát và duyệt tại mục Điều chỉnh kho.");
+        setModalError("Sai lệch phiếu nhập kho được kiểm soát và duyệt tại mục Điều chỉnh kho.");
         return;
       }
       if (!orderDoiSoat || orderDoiSoat.trangThai !== "DaChot") {

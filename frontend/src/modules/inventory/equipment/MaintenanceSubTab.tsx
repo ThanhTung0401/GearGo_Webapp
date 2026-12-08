@@ -54,7 +54,7 @@ export function MaintenanceSubTab({
           </p>
         </div>
         <button type="button" onClick={onOpenCreateModal} className="so-btn-primary">
-          + Tạo phiếu bảo trì (UC6.12)
+          + Tạo phiếu bảo trì
         </button>
       </div>
 

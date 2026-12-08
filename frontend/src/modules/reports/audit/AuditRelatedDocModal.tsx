@@ -27,7 +27,7 @@ export function AuditRelatedDocModal({
             <h3 className="adm-card-title">
               {inspectDoc.title}
             </h3>
-            <div className="text-[0.75rem] text-[var(--color-forest)] font-semibold">Chế độ tra cứu chứng từ gốc (Read-only — UC10.4.2)</div>
+            <div className="text-[0.75rem] text-[var(--color-forest)] font-semibold">Chế độ tra cứu chứng từ gốc (Read-only)</div>
           </div>
           <button type="button" onClick={onClose} className="adm-btn-ghost">
             <Icon name="close" size={20} />

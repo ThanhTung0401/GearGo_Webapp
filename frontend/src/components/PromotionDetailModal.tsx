@@ -210,7 +210,7 @@ export default function PromotionDetailModal({ promotion, app, onClose, onEdit, 
                 Danh sách đơn hàng áp dụng ({appliedRows.length})
               </span>
               <span style={{ fontSize: "0.72rem", color: "#6B7280" }}>
-                {loadingUsage ? "Đang tải thống kê..." : "Bảo toàn mức giảm chốt ban đầu (UC8.3.1)"}
+                {loadingUsage? "Đang tải thống kê...": "Bảo toàn mức giảm chốt ban đầu"}
               </span>
             </div>
 
@@ -286,7 +286,7 @@ export default function PromotionDetailModal({ promotion, app, onClose, onEdit, 
                     cursor: "pointer",
                   }}
                 >
-                  {promotion.status === "active" ? "⏸ Tạm dừng chương trình (UC8.5)" : "▶ Kích hoạt lại"}
+                  {promotion.status === "active"? "⏸ Tạm dừng chương trình": "▶ Kích hoạt lại"}
                 </button>
               </Can>
             )}
@@ -299,7 +299,7 @@ export default function PromotionDetailModal({ promotion, app, onClose, onEdit, 
                   onClick={onEdit}
                   style={{ background: "white", color: "var(--color-forest)", border: "1px solid var(--color-forest)", borderRadius: 8, padding: "8px 16px", cursor: "pointer", fontWeight: 700, fontSize: "0.82rem" }}
                 >
-                  ✏️ Chỉnh sửa (UC8.3)
+                  ✏️ Chỉnh sửa
                 </button>
               </Can>
             )}

@@ -17,7 +17,7 @@ export function MyOrdersView() {
   return (
     <div className="customer-container cp-container cp-container--1100">
       <div className="customer-page-header cp-page-header">
-        <h1 className="customer-page-title">Đơn thuê của tôi (UC3.3)</h1>
+        <h1 className="customer-page-title">Đơn thuê của tôi</h1>
         <p className="text-sm text-gray-500">
           Theo dõi tiến độ đơn, thời gian giữ chỗ {holdMinutes} phút, tra cứu biên bản bàn giao BBBG, phiếu nhận trả PNT và bảng đối soát cọc.
         </p>

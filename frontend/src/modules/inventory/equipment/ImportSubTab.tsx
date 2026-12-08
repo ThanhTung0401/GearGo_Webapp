@@ -44,7 +44,7 @@ export function ImportSubTab({
       <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
         <div>
           <h3 className="so-section-title">
-            Quản lý nhập hàng & Kiểm nhận thực tế tại kho (UC7.3 - UC7.8)
+            Quản lý nhập hàng & Kiểm nhận thực tế tại kho
           </h3>
           <p className="so-section-sub">
             Khi xe hàng tới kho, nhân viên kho mở biên bản kiểm nhận thực tế để đếm số lượng, phân loại đạt/lỗi/từ chối và chốt mã serial.
@@ -125,7 +125,7 @@ export function ImportSubTab({
                           onClick={() => setViewingSupplierProfile(supplier)}
                           className="so-link-btn-sm"
                         >
-                          👁 Xem hồ sơ NCC (UC7.3)
+                          👁 Xem hồ sơ NCC
                         </button>
                       )}
                     </td>
@@ -146,7 +146,7 @@ export function ImportSubTab({
                           onClick={() => setInspectingImportReceipt(r)}
                           className="so-btn-receive"
                         >
-                          📦 Kiểm nhận thực tế (UC7.7) →
+                          📦 Kiểm nhận thực tế →
                         </button>
                       ) : (
                         <span className="so-import-done">

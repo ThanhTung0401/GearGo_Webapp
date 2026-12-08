@@ -53,7 +53,7 @@ export function useImportReceiptActions(params: Params) {
       return { ok: false, message: "Mã phiếu nhập đã tồn tại." };
     }
     if (!suppliers.some((supplier) => supplier.id === input.supplierId && supplier.cooperationStatus === "active")) {
-      return { ok: false, message: "Vui lòng chọn nhà cung cấp đang hợp tác (UC7.5)." };
+      return { ok: false, message: "Vui lòng chọn nhà cung cấp đang hợp tác." };
     }
     if (input.lines.length === 0) return { ok: false, message: "Phiếu nhập cần ít nhất một dòng sản phẩm." };
 
@@ -61,7 +61,7 @@ export function useImportReceiptActions(params: Params) {
       if (line.quantity <= 0 || !Number.isInteger(line.quantity)) return { ok: false, message: "Số lượng từng dòng phải là số nguyên dương." };
       if (line.unitPrice < 0) return { ok: false, message: "Đơn giá nhập không được âm." };
       if (line.unitPrice === 0 && !line.priceZeroReason?.trim() && !line.note?.trim()) {
-        return { ok: false, message: "Sản phẩm với đơn giá 0 ₫ bắt buộc phải nhập lý do (hàng khuyến mãi/tài trợ/bảo hành) theo UC7.5.1!" };
+        return { ok: false, message: "Sản phẩm với đơn giá 0 ₫ bắt buộc phải nhập lý do (hàng khuyến mãi/tài trợ/bảo hành)!" };
       }
       if (!products.some((product) => product.id === line.productId)) return { ok: false, message: "Sản phẩm không tồn tại trong danh mục." };
     }
@@ -150,7 +150,7 @@ export function useImportReceiptActions(params: Params) {
             importPrice: unitPrice,
             condition: "Lỗi khi nhập kho (chờ xử lý)",
             includedAccessories: [],
-            note: inspLine.damageNotes || "Hàng lỗi khi nhập kho (UC7.7.2)",
+            note: inspLine.damageNotes || "Hàng lỗi khi nhập kho",
             equipmentStatus: "Đang bảo trì",
             rentCount: 0,
           });
@@ -158,7 +158,7 @@ export function useImportReceiptActions(params: Params) {
           newMaintReceipts.push({
             id: `PBTI-${Date.now().toString().slice(-4)}-${code}`,
             equipmentId: code,
-            issueDescription: `Hàng lỗi khi giao nhận từ NCC ${supplier.name}: ${inspLine.damageNotes || "Lỗi kỹ thuật xuất xưởng"} (UC7.7.2)`,
+            issueDescription: `Hàng lỗi khi giao nhận từ NCC ${supplier.name}: ${inspLine.damageNotes || "Lỗi kỹ thuật xuất xưởng"}`,
             estimatedCost: 0,
             status: "Đang sửa chữa",
             createdAt: now,
@@ -232,7 +232,7 @@ export function useImportReceiptActions(params: Params) {
     addAuditLog({
       actor: inspection?.inspectedBy || "Quản trị viên",
       role: "admin",
-      action: "Xác nhận nhập kho (UC7.7)",
+      action: "Xác nhận nhập kho",
       targetEntity: "ImportReceipt",
       targetId: receiptId,
       detail: `Đã kích hoạt ${newEquipment.length} thiết bị mới vào kho từ NCC ${supplier.name}`,

@@ -217,7 +217,7 @@ export function useStockAdjustTab(app: ReturnType<typeof useApp>) {
         }
         await inventoryApi.duyetVaApDung(idNum);
         await Promise.all([loadRealAdjustments(), app.refreshEquipment?.(), app.refreshCatalog?.()]);
-        setTabMessage({ type: "success", text: `Đã phê duyệt phiếu điều chỉnh #${sa.id} thành công (UC57, UC58)!` });
+        setTabMessage({ type: "success", text: `Đã phê duyệt phiếu điều chỉnh #${sa.id} thành công!` });
       } catch (err) {
         setTabMessage({ type: "error", text: err instanceof Error ? err.message : "Lỗi phê duyệt điều chỉnh kho." });
       } finally {

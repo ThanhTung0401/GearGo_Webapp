@@ -41,7 +41,7 @@ export function CustomersTable({
       <div className="flex justify-between items-center mb-4 flex-wrap gap-3">
         <div>
           <h2 className="adm-page-title">
-            Quản lý tài khoản khách hàng (UC1.13)
+            Quản lý tài khoản khách hàng
           </h2>
           <p className="adm-page-subtitle">
             Tra cứu lịch sử đơn thuê, theo dõi tiền cọc đang giữ và quản lý trạng thái tài khoản khách.

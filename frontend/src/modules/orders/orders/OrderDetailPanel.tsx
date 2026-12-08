@@ -163,7 +163,7 @@ export function OrderDetailPanel({
             onClick={() => onViewRecord("bbbg")}
             className="cp-doc-btn cp-doc-btn--bbbg"
           >
-            📋 Xem Biên bản bàn giao (BBBG - UC4.2)
+            📋 Xem Biên bản bàn giao (BBBG)
           </button>
         )}
 
@@ -172,7 +172,7 @@ export function OrderDetailPanel({
             onClick={() => onViewRecord("pnt")}
             className="cp-doc-btn cp-doc-btn--pnt"
           >
-            📦 Xem Phiếu nhận trả ({detail.returnReceipts.length} đợt - UC4.3)
+            📦 Xem Phiếu nhận trả ({detail.returnReceipts.length} đợt)
           </button>
         )}
 
@@ -182,7 +182,7 @@ export function OrderDetailPanel({
             onClick={() => onViewRecord("reconciliation")}
             className="cp-doc-btn cp-doc-btn--reconcile"
           >
-            📑 Xem Bảng đối soát cọc & Hoàn tất đơn (UC5.4)
+            📑 Xem Bảng đối soát cọc & Hoàn tất đơn
           </button>
         )}
 
@@ -224,7 +224,7 @@ export function OrderDetailPanel({
             onClick={onGoToReviewQuick}
             className="cp-doc-btn cp-doc-btn--review"
           >
-            ⭐ Viết đánh giá trải nghiệm sản phẩm (UC9.1) →
+            ⭐ Viết đánh giá trải nghiệm sản phẩm →
           </button>
         )}
       </div>
@@ -305,7 +305,7 @@ export function OrderDetailPanel({
           onClick={() => void onOpenCancel(detail.id)}
           className="btn btn-danger btn-sm btn-full cp-btn-order-cancel"
         >
-          Yêu cầu hủy đơn thuê (UC3.4)
+          Yêu cầu hủy đơn thuê
         </button>
       )}
 
@@ -314,7 +314,7 @@ export function OrderDetailPanel({
           onClick={onGoToProfile}
           className="btn btn-primary btn-sm btn-full cp-btn-order-review"
         >
-          ⭐ Viết đánh giá trải nghiệm (UC9.1)
+          ⭐ Viết đánh giá trải nghiệm
         </button>
       )}
 
@@ -378,7 +378,7 @@ export function OrderDetailPanel({
 
               {huyDon && (
                 <div className="p-2.5 rounded-lg bg-cream border border-bone text-xs flex flex-col gap-1">
-                  <div className="font-bold text-bark">Quy định hủy đơn (UC3.4):</div>
+                  <div className="font-bold text-bark">Quy định hủy đơn:</div>
                   <div>• Trước 48 giờ nhận đồ: <strong>Hoàn 100%</strong> tiền thuê & cọc</div>
                   {huyDon.tyLeGiuLaiTu24Den48Gio != null && (
                     <div>

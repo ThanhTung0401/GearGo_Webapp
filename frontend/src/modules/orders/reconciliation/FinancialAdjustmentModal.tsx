@@ -45,7 +45,7 @@ export function FinancialAdjustmentModal(props: Props) {
             <div className="modal-header flex justify-between items-center mb-4 pb-3 border-b border-bone">
               <div>
                 <span className="recon-modal-badge-warning">
-                  UC5.7: ĐIỀU CHỈNH TÀI CHÍNH SAU CHỐT
+                  ĐIỀU CHỈNH TÀI CHÍNH SAU CHỐT
                 </span>
                 <h3 className="modal-title font-bold text-base text-bark mt-1">
                   Lập hồ sơ sửa sai tài chính cho Đơn {order.id}
@@ -213,7 +213,7 @@ export function FinancialAdjustmentModal(props: Props) {
                     type="submit"
                     className="btn btn-primary btn-sm recon-adj-submit-btn"
                   >
-                    Lưu chứng từ điều chỉnh (UC5.7)
+                    Lưu chứng từ điều chỉnh
                   </button>
                 </div>
               </form>

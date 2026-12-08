@@ -22,7 +22,7 @@ export default function SupplierStatusSubModal({
   return (
     <div className="fixed inset-0 bg-black/40 z-[10000] grid place-items-center p-4">
       <div className="bg-white rounded-xl p-5 max-w-[440px] w-full shadow-xl">
-        <h4 className="text-base font-bold m-0 mb-2">Thay đổi tình trạng hợp tác (UC7.4)</h4>
+        <h4 className="text-base font-bold m-0 mb-2">Thay đổi tình trạng hợp tác</h4>
         <p className="text-xs text-gray-500 m-0 mb-3">
           {newStatus === "inactive"
             ? "Khi ngừng hợp tác, NCC này sẽ không thể dùng để lập phiếu nhập mới hoặc xác nhận nhập hàng. Lịch sử phiếu cũ vẫn được bảo toàn."
@@ -41,7 +41,7 @@ export default function SupplierStatusSubModal({
             </select>
           </label>
           <label className="text-xs font-semibold">
-            Lý do thay đổi (bắt buộc theo UC7.4):
+            Lý do thay đổi (bắt buộc):
             <textarea
               required
               rows={2}

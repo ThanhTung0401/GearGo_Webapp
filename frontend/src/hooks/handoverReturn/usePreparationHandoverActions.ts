@@ -146,7 +146,7 @@ export function usePreparationHandoverActions(params: HandoverReturnParams) {
 
     sendNotification({
       title: "Khách hàng không đến nhận đồ",
-      message: `Đơn hàng #${order.id} (${order.customerName}) quá giờ hẹn nhận nhưng khách chưa đến. Ghi chú: ${note}. Quản trị viên vui lòng xử lý theo UC3.4.`,
+      message: `Đơn hàng #${order.id} (${order.customerName}) quá giờ hẹn nhận nhưng khách chưa đến. Ghi chú: ${note}. Quản trị viên vui lòng xử lý.`,
       type: "order",
       targetRole: "admin",
     });

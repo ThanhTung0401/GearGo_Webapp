@@ -58,7 +58,7 @@ export function OrderConfirmedItemsAndReceipt({
         <div className="cp-receipt-card">
           <div className="flex items-center gap-2 mb-3">
             <span className="cp-receipt-icon">🧾</span>
-            <strong className="cp-receipt-title">Biên Lai Giao Dịch Điện Tử VietQR (UC5.1)</strong>
+            <strong className="cp-receipt-title">Biên Lai Giao Dịch Điện Tử VietQR</strong>
           </div>
           <div className="cp-receipt-rows">
             <div className="flex justify-between items-center gap-2 flex-wrap">

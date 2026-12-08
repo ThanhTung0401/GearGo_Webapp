@@ -146,7 +146,7 @@ export function useCancelAndReviewActions({
     addAuditLog({
       actor: responderName,
       role: "Quản trị viên",
-      action: "Phản hồi đánh giá (UC9.2)",
+      action: "Phản hồi đánh giá",
       targetEntity: "Review",
       targetId: reviewId,
       detail: `Phản hồi cho khách hàng ${rev.customerName} tại sản phẩm ${rev.productName || rev.productId}`,
@@ -184,7 +184,7 @@ export function useCancelAndReviewActions({
     addAuditLog({
       actor: "Quản trị viên",
       role: "Quản trị viên",
-      action: "Khôi phục đánh giá (UC9.2)",
+      action: "Khôi phục đánh giá",
       targetEntity: "Review",
       targetId: reviewId,
       detail: note?.trim() || "Mở hiển thị lại đánh giá đã kiểm duyệt",

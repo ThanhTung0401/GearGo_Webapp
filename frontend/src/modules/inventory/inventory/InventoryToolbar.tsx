@@ -43,7 +43,7 @@ export function InventoryToolbar({
       <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
         <div>
           <h2 className="adm-page-title adm-page-title--compact">Phiếu nhập hàng</h2>
-          <p className="adm-page-subtitle adm-page-subtitle--sm">Phiếu nháp không làm thay đổi tồn kho cho đến khi được kiểm nhận và xác nhận (UC7.7).</p>
+          <p className="adm-page-subtitle adm-page-subtitle--sm">Phiếu nháp không làm thay đổi tồn kho cho đến khi được kiểm nhận và xác nhận.</p>
         </div>
         <button onClick={onCreateNew} className="adm-btn-primary">+ Tạo phiếu nháp</button>
       </div>

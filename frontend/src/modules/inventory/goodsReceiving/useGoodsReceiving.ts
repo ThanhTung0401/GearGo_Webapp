@@ -117,7 +117,7 @@ export function useGoodsReceiving(
         }
       }
       if (st.damagedQty > 0 && !st.damageNotes.trim()) {
-        return `Dòng "${label}": Vui lòng ghi rõ mô tả lỗi hư hỏng theo quy định UC7.7.2.`;
+        return `Dòng "${label}": Vui lòng ghi rõ mô tả lỗi hư hỏng.`;
       }
       if (st.rejectedQty > 0 && !st.rejectionReason.trim()) {
         return `Dòng "${label}": Vui lòng ghi rõ lý do từ chối trả lại NCC cho ${st.rejectedQty} món.`;

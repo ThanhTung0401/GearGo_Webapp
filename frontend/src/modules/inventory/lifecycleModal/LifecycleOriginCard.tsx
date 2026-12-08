@@ -68,7 +68,7 @@ export default function LifecycleOriginCard({
         <div className="mt-3 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2 text-xs text-blue-800 flex items-center gap-2">
           <span>🔄</span>
           <div>
-            <strong>Đã điều chuyển loại sản phẩm (UC6.15):</strong> Nguyên bản nhập là{" "}
+            <strong>Đã điều chuyển loại sản phẩm:</strong> Nguyên bản nhập là{" "}
             <strong>{originalProduct?.name || equipment.originalProductId}</strong>, đã được giáng cấp / chuyển sang{" "}
             <strong>{currentProduct?.name}</strong>. Mã định danh serial <code>{serialLabel}</code> và phiếu nhập gốc{" "}
             <code>{importReceiptLabel}</code> vẫn được bảo toàn nguyên trạng.

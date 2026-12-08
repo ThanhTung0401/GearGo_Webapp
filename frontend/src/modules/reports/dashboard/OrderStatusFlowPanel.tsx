@@ -36,7 +36,7 @@ export function OrderStatusFlowPanel({
       <div className="flex justify-between items-center mb-3 flex-wrap gap-2">
         <div>
           <h3 className="adm-section-heading m-0">
-            Luồng trạng thái đơn thuê & Giám sát đối soát (UC5.4)
+            Luồng trạng thái đơn thuê & Giám sát đối soát
           </h3>
           <div className="adm-hint-text">Click vào một trạng thái để xem danh sách đơn hoặc thực hiện đối soát cọc</div>
         </div>
@@ -108,7 +108,7 @@ export function OrderStatusFlowPanel({
                         onClick={() => onOpenStoreCancel(o)}
                         className="adm-btn-danger-soft px-3 py-1.5 font-bold"
                       >
-                        Cửa hàng hủy (UC3.4)
+                        Cửa hàng hủy
                       </button>
                     )}
                     {(o.status === "Chờ đối soát" || o.status === "Hoàn tất") && (
@@ -121,7 +121,7 @@ export function OrderStatusFlowPanel({
                             : "adm-btn-outline px-3.5 py-1.5 font-bold"
                         }
                       >
-                        {o.status === "Chờ đối soát" ? "📝 Mở bảng đối soát (UC5.4)" : "🔍 Xem đối soát đã khóa"}
+                        {o.status === "Chờ đối soát"? "📝 Mở bảng đối soát": "🔍 Xem đối soát đã khóa"}
                       </button>
                     )}
                   </div>

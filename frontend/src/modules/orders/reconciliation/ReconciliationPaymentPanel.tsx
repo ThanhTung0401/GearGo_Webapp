@@ -85,9 +85,9 @@ export function ReconciliationPaymentPanel({
                 type="button"
                 onClick={onOpenAdjustment}
                 className="recon-btn-adjust"
-                title="Sửa sai tài chính sau khi đã đối soát có liên kết chứng từ gốc (UC5.7)"
+                title="Sửa sai tài chính sau khi đã đối soát có liên kết chứng từ gốc"
               >
-                📑 Lập điều chỉnh sau chốt (UC5.7)
+                📑 Lập điều chỉnh sau chốt
               </button>
             )}
           </div>
@@ -237,7 +237,7 @@ export function ReconciliationPaymentPanel({
             onClick={onOpenCollect}
             className={`recon-btn-settle is-collect ${isBlocked || reconBusy ? "is-disabled" : ""}`}
           >
-            Thu thêm bổ sung: {fmt(extraAmount)} (UC5.5) →
+            Thu thêm bổ sung: {fmt(extraAmount)} →
           </button>
         ) : (
           <button
@@ -246,7 +246,7 @@ export function ReconciliationPaymentPanel({
             onClick={onOpenRefund}
             className={`recon-btn-settle ${isBlocked || reconBusy ? "is-disabled" : ""}`}
           >
-            Lập & xử lý hoàn tiền cọc: {fmt(refundAmount)} (UC5.6) →
+            Lập & xử lý hoàn tiền cọc: {fmt(refundAmount)} →
           </button>
         )}
 

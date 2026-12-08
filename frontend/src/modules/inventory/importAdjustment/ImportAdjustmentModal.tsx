@@ -30,7 +30,7 @@ export default function ImportAdjustmentModal({ receipt, app, onClose, onSuccess
         <div className="px-5 py-4 border-b border-[var(--color-bone,#E5E7EB)] flex justify-between items-center bg-[var(--color-cream,#FAFAF9)]">
           <div>
             <h3 className="m-0 text-lg font-bold text-[var(--color-bark,#1F2937)] font-[family-name:var(--font-display)]">
-              Lập đề nghị điều chỉnh sai lệch phiếu nhập (UC7.10)
+              Lập đề nghị điều chỉnh sai lệch phiếu nhập
             </h3>
             <p className="mt-0.5 mb-0 text-xs text-gray-500">
               Liên kết chứng từ gốc: <strong className="font-mono">{receipt.displayCode || receipt.id}</strong> ({receipt.supplierName})

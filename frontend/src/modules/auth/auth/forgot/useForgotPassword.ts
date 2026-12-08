@@ -164,7 +164,7 @@ export function useForgotPassword() {
     app.addAuditLog({
       actor: matchedCust?.name || matchedStaff?.name || contact,
       role: matchedStaff ? (matchedStaff.role === "Quản trị viên" ? "Quản trị viên" : "Nhân viên") : "Khách hàng",
-      action: "Khôi phục mật khẩu (UC1.4)",
+      action: "Khôi phục mật khẩu",
       targetEntity: "UserSecurity",
       targetId: contact,
       detail: "Đặt lại mật khẩu thành công qua mã OTP xác minh",

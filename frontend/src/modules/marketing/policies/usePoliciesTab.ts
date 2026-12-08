@@ -173,7 +173,7 @@ export function usePoliciesTab(app: ReturnType<typeof useApp>) {
   // Ban hành phiên bản chính sách mới lên máy chủ hoặc cập nhật store mẫu
   const handleConfirmSave = async () => {
     if (!changeReason.trim()) {
-      setModalError("Vui lòng ghi rõ lý do ban hành chính sách mới (bắt buộc theo UC8.1).");
+      setModalError("Vui lòng ghi rõ lý do ban hành chính sách mới (bắt buộc).");
       return;
     }
 
@@ -206,7 +206,7 @@ export function usePoliciesTab(app: ReturnType<typeof useApp>) {
         setPreviewCheck(null);
         setMessage({
           type: "success",
-          text: "Đã ban hành phiên bản chính sách mới lên máy chủ! Đơn cũ giữ nguyên chính sách đã chốt (UC8.1).",
+          text: "Đã ban hành phiên bản chính sách mới lên máy chủ! Đơn cũ giữ nguyên chính sách đã chốt.",
         });
       } catch (err) {
         setModalError(err instanceof Error ? err.message : "Không thể ban hành phiên bản chính sách mới.");
@@ -222,7 +222,7 @@ export function usePoliciesTab(app: ReturnType<typeof useApp>) {
       setChangeReason("");
       setMessage({
         type: "success",
-        text: `Đã ban hành phiên bản chính sách mới thành công! Đơn cũ giữ nguyên chính sách đã chốt (UC8.1).`,
+        text: `Đã ban hành phiên bản chính sách mới thành công! Đơn cũ giữ nguyên chính sách đã chốt.`,
       });
     } else {
       setModalError(res.message);

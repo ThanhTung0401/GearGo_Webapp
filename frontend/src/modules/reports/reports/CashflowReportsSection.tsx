@@ -103,7 +103,7 @@ export function CashflowReportsSection({
 
       <div className="adm-card adm-card--padded-sm mb-5">
         <h3 className="adm-section-heading mb-2">
-          Bảng đối chiếu chênh lệch: Doanh thu thuần vs Dòng tiền thực tế (UC10.2 - Bước 6)
+          Bảng đối chiếu chênh lệch: Doanh thu thuần vs Dòng tiền thực tế
         </h3>
         <p className="adm-page-subtitle adm-page-subtitle--sm mb-3">
           Giải thích nguyên nhân chênh lệch giữa Doanh thu ghi nhận trên đơn hoàn tất và Dòng tiền ra vào tài khoản ngân hàng trong kỳ.

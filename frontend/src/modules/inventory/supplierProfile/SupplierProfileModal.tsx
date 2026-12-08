@@ -44,7 +44,7 @@ export default function SupplierProfileModal({ supplier, app, onClose, onOpenRec
                 </span>
               </div>
               <p className="mt-0.5 mb-0 text-xs text-gray-500">
-                Hồ sơ đối tác cung ứng, sản phẩm từng nhập và lịch sử chứng từ (UC7.3 & UC7.4)
+                Hồ sơ đối tác cung ứng, sản phẩm từng nhập và lịch sử chứng từ
               </p>
             </div>
           </div>
@@ -89,7 +89,7 @@ export default function SupplierProfileModal({ supplier, app, onClose, onOpenRec
                     : "bg-green-50 border-green-300 text-green-700"
                 }`}
               >
-                🔄 {isActive ? "Ngừng hợp tác (UC7.4)" : "Kích hoạt lại hợp tác"}
+                🔄 {isActive? "Ngừng hợp tác": "Kích hoạt lại hợp tác"}
               </button>
             </div>
 

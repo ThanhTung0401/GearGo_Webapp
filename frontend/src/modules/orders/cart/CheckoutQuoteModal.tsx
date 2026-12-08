@@ -21,7 +21,7 @@ export function CheckoutQuoteModal({
     <div className="cp-modal-overlay cp-modal-overlay--light">
       <div className="cp-modal-box cp-modal-box--460">
         <h3 className="cp-quote-modal-title">
-          ⚠️ Báo giá đơn thuê vừa thay đổi (UC3.2.2)
+          ⚠️ Báo giá đơn thuê vừa thay đổi
         </h3>
         <p className="cp-quote-modal-desc">
           {modal.message}

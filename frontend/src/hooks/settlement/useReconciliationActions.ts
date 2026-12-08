@@ -70,7 +70,7 @@ export function useReconciliationActions({ orders, setOrders, currentUser, addAu
     addAuditLog({
       actor: currentUser?.name || "Nhân viên",
       role: currentUser?.role || "staff",
-      action: "Xác nhận bảng đối soát (UC5.4 Bước 4)",
+      action: "Xác nhận bảng đối soát",
       targetEntity: "Order",
       targetId: orderId,
       detail: `Căn cứ: Cọc ${fmt(order.depositTotal)}, Phí duyệt: ${fmt(approved)}, Đã xử lý trước: ${fmt(priorSettled)}, Chênh lệch: ${fmt(Math.abs(netDifference))} (${netDifference > 0 ? "Phải hoàn" : netDifference < 0 ? "Phải thu" : "Cân bằng 0đ"})`,
@@ -124,7 +124,7 @@ export function useReconciliationActions({ orders, setOrders, currentUser, addAu
     addAuditLog({
       actor: currentUser?.name || "Nhân viên",
       role: currentUser?.role || "staff",
-      action: "Khóa đối soát & Hoàn tất đơn (UC5.4 Bước 5.1/6/7)",
+      action: "Khóa đối soát & Hoàn tất đơn",
       targetEntity: "Order",
       targetId: orderId,
       detail: `Khóa đối soát chênh lệch 0 đ - Chuyển Hoàn tất đơn ${orderId}`,
@@ -156,7 +156,7 @@ export function useReconciliationActions({ orders, setOrders, currentUser, addAu
           addAuditLog({
             actor: currentUser?.name || "Nhân viên",
             role: currentUser?.role || "staff",
-            action: difference >= 0 ? "Hoàn cọc đối soát (UC5.6)" : "Thu thêm đối soát (UC5.5)",
+            action: difference >= 0? "Hoàn cọc đối soát": "Thu thêm đối soát",
             targetEntity: "Order",
             targetId: orderId,
             detail: `${fullNote} - Số tiền: ${fmt(amount)}`,

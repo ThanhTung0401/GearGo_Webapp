@@ -33,7 +33,7 @@ export function HandoverTab({
           /* Dùng .is-active để làm nổi bật phân hệ đang chọn (Chuẩn bị kho vs Bàn giao) */
           className={`so-subtab-btn ${state.subTab === "prep" ? "is-active" : ""}`}
         >
-          <span>📦 1. Chuẩn bị kho (UC4.1)</span>
+          <span>📦 1. Chuẩn bị kho</span>
           <span className="so-subtab-count is-amber">{state.eligiblePrep.length}</span>
         </button>
 
@@ -45,7 +45,7 @@ export function HandoverTab({
           }}
           className={`so-subtab-btn ${state.subTab === "handover" ? "is-active" : ""}`}
         >
-          <span>🤝 2. Tiếp khách & Bàn giao (UC4.2)</span>
+          <span>🤝 2. Tiếp khách & Bàn giao</span>
           <span className="so-subtab-count is-green">{state.eligibleHandover.length}</span>
         </button>
       </div>

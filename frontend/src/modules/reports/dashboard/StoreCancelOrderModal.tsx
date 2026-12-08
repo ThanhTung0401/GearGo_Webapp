@@ -32,7 +32,7 @@ export function StoreCancelOrderModal({
         <div className="modal-header flex justify-between items-center mb-3 p-0 border-0">
           <h3 className="modal-title font-bold text-base text-bark">
             {/* [DB-02] Hiển thị displayCode (DT-...) thay vì id số thô */}
-            Cửa hàng hủy đơn {order.displayCode || order.id} (UC3.4)
+            Cửa hàng hủy đơn {order.displayCode || order.id}
           </h3>
           <button type="button" onClick={onClose} className="btn btn-ghost btn-sm text-lg">×</button>
         </div>

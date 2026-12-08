@@ -95,7 +95,7 @@ export function ProductDetailTabs({ product: p, detailTab, setDetailTab }: Produ
         {detailTab === "policy" && (
           <div className="flex flex-col gap-3">
             <h3 className="lp-tab-heading lp-tab-heading--xs">
-              Chính sách nhận trả & Bảo đảm cọc tại GearGo (UC8.1)
+              Chính sách nhận trả & Bảo đảm cọc tại GearGo
             </h3>
             <div className="grid gap-3 lp-policy-cols">
               <div className="lp-policy-box lp-policy-box--green">

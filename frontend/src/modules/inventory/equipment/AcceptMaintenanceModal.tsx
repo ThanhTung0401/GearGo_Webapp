@@ -85,7 +85,7 @@ export function AcceptMaintenanceModal({
       <div className="so-modal-card-480">
         <div className="flex justify-between items-start mb-3">
           <div>
-            <span className="so-modal-tag is-green">UC6.13: NGHIỆM THU BẢO TRÌ</span>
+            <span className="so-modal-tag is-green">NGHIỆM THU BẢO TRÌ</span>
             <h3 className="so-modal-title-md">Nghiệm thu phiếu: {acceptingMaintenance.id}</h3>
           </div>
           <button type="button" onClick={onClose} className="so-modal-close-sm">✕</button>

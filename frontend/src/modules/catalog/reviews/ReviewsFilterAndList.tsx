@@ -55,7 +55,7 @@ export function ReviewsFilterAndList({
       <div className="flex justify-between items-center mb-4 flex-wrap gap-3">
         <div>
           <h2 className="adm-page-title">
-            Kiểm duyệt đánh giá sản phẩm (UC9.2)
+            Kiểm duyệt đánh giá sản phẩm
           </h2>
           <p className="adm-page-subtitle">
             Kiểm tra và xử lý đánh giá theo quy tắc khách quan: Đánh giá điểm thấp không phải lý do vi phạm.
@@ -96,7 +96,7 @@ export function ReviewsFilterAndList({
       <div className="adm-alert is-info mb-4">
         <span className="text-lg">⚖️</span>
         <div className="text-[0.8rem]">
-          <strong>Quy tắc bất biến kiểm duyệt (UC9.2):</strong> Điểm đánh giá thấp (1 - 2 sao) tự nó không phải căn cứ vi phạm. Hệ thống bảo vệ tính khách quan của phản hồi, không cho phép sửa đổi điểm số hoặc bình luận của khách. Quản trị viên chỉ ẩn khi nội dung chứa từ ngữ thô tục, quảng cáo spam hoặc hình ảnh phản cảm.
+          <strong>Quy tắc bất biến kiểm duyệt:</strong> Điểm đánh giá thấp (1 - 2 sao) tự nó không phải căn cứ vi phạm. Hệ thống bảo vệ tính khách quan của phản hồi, không cho phép sửa đổi điểm số hoặc bình luận của khách. Quản trị viên chỉ ẩn khi nội dung chứa từ ngữ thô tục, quảng cáo spam hoặc hình ảnh phản cảm.
         </div>
       </div>
 

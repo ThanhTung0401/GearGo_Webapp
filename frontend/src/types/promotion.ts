@@ -17,7 +17,7 @@ export interface Promotion {
   perCustomerLimit: number | null;
   usedCount: number;
   status: "active" | "inactive";
-  stopReason?: string; // Lý do tạm dừng / ngừng chương trình (UC8.5)
+  stopReason?: string; // Lý do tạm dừng / ngừng chương trình
   updatedAt?: string;
   updatedBy?: string;
 }

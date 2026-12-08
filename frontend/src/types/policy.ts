@@ -6,7 +6,7 @@ export interface AccessoryFeeItem {
 }
 
 export interface RentalPolicyConfig {
-  version: string; // VD: "v1.0", "v1.1" (UC8.1.1)
+  version: string; // VD: "v1.0", "v1.1"
   effectiveDate: string; // Ngày bắt đầu áp dụng
   changeReason?: string; // Lý do điều chỉnh phiên bản
   holdMinutes: number; // Mặc định 15 phút giữ chỗ

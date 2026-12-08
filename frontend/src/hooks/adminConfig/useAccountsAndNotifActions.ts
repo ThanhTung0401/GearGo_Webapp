@@ -123,7 +123,7 @@ export function useAccountsAndNotifActions(p: Params) {
     addAuditLog({
       actor: "Admin",
       role: "Quản trị viên",
-      action: "Gửi thông báo hệ thống (UC9.4)",
+      action: "Gửi thông báo hệ thống",
       targetEntity: "AppNotification",
       targetId: newNotif.id,
       detail: `Tiêu đề: ${newNotif.title} - Đối tượng: ${newNotif.targetRole}`,

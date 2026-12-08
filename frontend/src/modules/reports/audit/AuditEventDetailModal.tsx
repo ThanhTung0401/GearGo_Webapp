@@ -66,7 +66,7 @@ export function AuditEventDetailModal({
                   }}
                   className="btn btn-secondary btn-sm adm-btn-xs text-[0.7rem]"
                 >
-                  Mở chứng từ đối chiếu (UC10.4.2)
+                  Mở chứng từ đối chiếu
                 </button>
               </div>
             </div>
@@ -106,7 +106,7 @@ export function AuditEventDetailModal({
           )}
 
           <div className="adm-audit-seal-note">
-            🔒 Nhật ký kiểm toán được niêm phong bất biến. Chức năng tra cứu chỉ hỗ trợ đọc (Read-only) và không cung cấp thao tác sửa/xóa theo chuẩn an toàn thông tin (UC10.4 Dòng phụ 4.2).
+            🔒 Nhật ký kiểm toán được niêm phong bất biến. Chức năng tra cứu chỉ hỗ trợ đọc (Read-only) và không cung cấp thao tác sửa/xóa theo chuẩn an toàn thông tin.
           </div>
         </div>
 

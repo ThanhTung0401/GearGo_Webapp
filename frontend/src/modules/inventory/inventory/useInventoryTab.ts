@@ -199,7 +199,7 @@ export function useInventoryTab(app: ReturnType<typeof useApp>) {
           app.refreshEquipment?.(),
           loadServerReceiptAdjustments(receiptId),
         ]);
-        setMessage({ type: "success", text: "Đã duyệt và áp dụng điều chỉnh phiếu nhập thành công (UC7.10)!" });
+        setMessage({ type: "success", text: "Đã duyệt và áp dụng điều chỉnh phiếu nhập thành công!" });
       } catch (err) {
         setMessage({ type: "error", text: err instanceof Error ? err.message : "Lỗi duyệt điều chỉnh phiếu nhập." });
       } finally {
@@ -210,7 +210,7 @@ export function useInventoryTab(app: ReturnType<typeof useApp>) {
     const res = app.approveImportAdjustment(receiptId, adj.id, "Quản trị viên");
     setMessage(
       res.ok
-        ? { type: "success", text: "Đã duyệt và áp dụng điều chỉnh phiếu nhập thành công (UC7.10)!" }
+? { type: "success", text: "Đã duyệt và áp dụng điều chỉnh phiếu nhập thành công!" }
         : { type: "error", text: res.message }
     );
   };

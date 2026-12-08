@@ -98,7 +98,7 @@ export function useProfilePasswordActions(p: Params) {
     p.addAuditLog({
       actor: info.name,
       role: p.role === "admin" ? "Quản trị viên" : p.role === "staff" ? "Nhân viên" : "Khách hàng",
-      action: "Cập nhật hồ sơ cá nhân (UC1.6)",
+      action: "Cập nhật hồ sơ cá nhân",
       targetEntity: "UserProfile",
       targetId: p.currentUser.id || info.email,
       detail: `Cập nhật thông tin liên hệ: SĐT ${info.phone}, Email ${info.email}`,
@@ -155,7 +155,7 @@ export function useProfilePasswordActions(p: Params) {
     p.addAuditLog({
       actor: p.currentUser.name,
       role: p.role === "admin" ? "Quản trị viên" : p.role === "staff" ? "Nhân viên" : "Khách hàng",
-      action: "Đổi mật khẩu tài khoản (UC1.12)",
+      action: "Đổi mật khẩu tài khoản",
       targetEntity: "UserSecurity",
       targetId: p.currentUser.id || p.currentUser.email,
       detail: "Người dùng đổi mật khẩu bảo mật cá nhân thành công",

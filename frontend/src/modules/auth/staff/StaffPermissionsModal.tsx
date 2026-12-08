@@ -61,7 +61,7 @@ export function StaffPermissionsModal({
     <div role="dialog" aria-modal="true" className="modal-overlay">
       <div className="modal-container is-560">
         <div className="modal-header">
-          <h3 className="modal-title">Cấu hình phân quyền: {permStaff.name} (UC1.10)</h3>
+          <h3 className="modal-title">Cấu hình phân quyền: {permStaff.name}</h3>
           <button onClick={onClose} className="btn btn-ghost btn-sm text-lg">×</button>
         </div>
         <div className="modal-body">

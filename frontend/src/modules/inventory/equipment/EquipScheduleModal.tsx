@@ -13,7 +13,7 @@ export function EquipScheduleModal({ viewingEquipDetail, onClose }: EquipSchedul
       <div className="so-modal-card-540">
         <div className="flex justify-between items-start mb-3">
           <div>
-            <span className="so-modal-tag is-blue">UC6.9: CHI TIẾT & LỊCH BẬN THIẾT BỊ</span>
+            <span className="so-modal-tag is-blue">CHI TIẾT & LỊCH BẬN THIẾT BỊ</span>
             <h3 className="so-modal-title-sm">
               {viewingEquipDetail.detail?.maThietBiHienThi ||
                 viewingEquipDetail.equip.displayCode ||

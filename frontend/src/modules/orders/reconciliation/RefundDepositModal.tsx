@@ -44,7 +44,7 @@ export function RefundDepositModal(props: Props) {
             <div className="flex justify-between items-start mb-3">
               <div>
                 <span className="recon-modal-badge-success">
-                  EP5.4-HOAN → GỌI UC5.6
+                  HOÀN TIỀN CỌC
                 </span>
                 <h3 className="recon-modal-title">
                   {/* FN5-15: ưu tiên mã đơn hiển thị */}

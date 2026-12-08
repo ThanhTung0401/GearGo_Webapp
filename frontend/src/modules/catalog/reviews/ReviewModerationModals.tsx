@@ -49,7 +49,7 @@ export function ReviewModerationModals({
         <div role="dialog" aria-modal="true" className="modal-overlay">
           <div className="modal-container is-560">
             <div className="modal-header">
-              <h3 className="modal-title">Căn cứ đơn thuê thực tế (UC9.2.1)</h3>
+              <h3 className="modal-title">Căn cứ đơn thuê thực tế</h3>
               <button onClick={onCloseOrderBasis} className="btn btn-ghost btn-sm text-lg">×</button>
             </div>
             <div className="modal-body">
@@ -108,7 +108,7 @@ export function ReviewModerationModals({
         <div role="dialog" aria-modal="true" className="modal-overlay">
           <div className="modal-container is-md">
             <div className="modal-header">
-              <h3 className="modal-title">Phản hồi chính thức từ GearGo (UC9.2)</h3>
+              <h3 className="modal-title">Phản hồi chính thức từ GearGo</h3>
               <button onClick={onCloseReply} className="btn btn-ghost btn-sm text-lg">×</button>
             </div>
             <div className="modal-body">

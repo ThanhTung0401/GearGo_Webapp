@@ -69,7 +69,7 @@ export function ReportsImportSection({
       <div className="adm-import-grid mb-6">
         <div className="adm-card adm-card--padded">
           <h3 className="adm-section-heading mb-3">
-            Danh sách chứng từ nhập kho thực tế (UC10.3)
+            Danh sách chứng từ nhập kho thực tế
           </h3>
           <p className="adm-hint-text text-[0.78rem] mb-3">
             Chỉ tính các phiếu đã hoàn tất nhập kho theo biên bản kiểm định. Nhấn nút "Mở chứng từ" để đối chiếu vật phẩm.
@@ -218,7 +218,7 @@ export function ReportsImportSection({
         <div className="adm-grid-2-lg mt-6">
           <div className="adm-card adm-card--padded">
             <h3 className="adm-section-heading mb-2">
-              Điều chỉnh phiếu nhập đã áp dụng (UC10.3)
+              Điều chỉnh phiếu nhập đã áp dụng
             </h3>
             <p className="adm-hint-text text-[0.78rem] mb-3">
               Tổng phiếu điều chỉnh: <strong>{importAdjReport?.soPhieuDieuChinh ?? 0}</strong> · Chênh lệch SL:{" "}
@@ -275,7 +275,7 @@ export function ReportsImportSection({
 
           <div className="adm-card adm-card--padded">
             <h3 className="adm-section-heading mb-2">
-              Lịch sử đơn giá nhập theo sản phẩm (UC10.3)
+              Lịch sử đơn giá nhập theo sản phẩm
             </h3>
             <p className="adm-hint-text text-[0.78rem] mb-3">
               Đơn giá bình quân hiệu lực, giá thấp nhất và cao nhất theo từng sản phẩm nguồn trong kỳ.

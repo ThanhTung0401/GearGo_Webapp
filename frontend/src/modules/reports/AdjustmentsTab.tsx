@@ -16,7 +16,7 @@ export function AdjustmentsTab({ app }: { app: ReturnType<typeof useApp> }) {
       <div className="flex justify-between items-center flex-wrap gap-3">
         <div>
           <h2 className="adm-page-title">
-            Điều chỉnh tài chính & Sai lệch phiếu nhập (UC5.7, UC7.10)
+            Điều chỉnh tài chính & Sai lệch phiếu nhập
           </h2>
           <p className="adm-page-subtitle">
             Đối chiếu giao dịch thanh toán ngoại lệ, lập chứng từ bù trừ sau đối soát đơn hoặc xử lý sai lệch nhập kho.

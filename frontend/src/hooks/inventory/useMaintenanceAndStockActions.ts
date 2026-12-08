@@ -53,7 +53,7 @@ export function useMaintenanceAndStockActions(params: Params) {
     addAuditLog({
       actor: "NV Kho Mai",
       role: "staff",
-      action: "Tạo phiếu bảo trì (UC6.12)",
+      action: "Tạo phiếu bảo trì",
       targetEntity: "MaintenanceReceipt",
       targetId: receipt.id,
       detail: `Thiết bị: ${receipt.equipmentId} - Lỗi: ${receipt.issueDescription} - Dự tính: ${fmt(receipt.estimatedCost)}`,
@@ -94,7 +94,7 @@ export function useMaintenanceAndStockActions(params: Params) {
     addAuditLog({
       actor: "NV Kho Mai",
       role: "staff",
-      action: "Nghiệm thu bảo trì (UC6.13)",
+      action: "Nghiệm thu bảo trì",
       targetEntity: "MaintenanceReceipt",
       targetId: id,
       detail: `Trạng thái: ${status}${actualCost !== undefined ? ` - Chi phí thực tế: ${fmt(actualCost)}` : ""}${note ? ` (${note})` : ""}`,
@@ -195,7 +195,7 @@ export function useMaintenanceAndStockActions(params: Params) {
         if (activeRented) {
           return {
             ok: false,
-            message: `Thiết bị ${line.equipmentId} đang ở khách thuê (Đơn ${activeRented.id}). Cần thu hồi hoặc giải quyết bồi hoàn trước khi điều chỉnh mất/ngừng dùng! (UC6.11 Dòng 2.1)`,
+            message: `Thiết bị ${line.equipmentId} đang ở khách thuê (Đơn ${activeRented.id}). Cần thu hồi hoặc giải quyết bồi hoàn trước khi điều chỉnh mất/ngừng dùng!`,
           };
         }
         const upcomingOrder = orders.find(
@@ -204,7 +204,7 @@ export function useMaintenanceAndStockActions(params: Params) {
         if (upcomingOrder) {
           return {
             ok: false,
-            message: `Thiết bị ${line.equipmentId} đã được gán cho Đơn ${upcomingOrder.id} (${upcomingOrder.status}). Vui lòng điều phối thiết bị thay thế trước khi duyệt giảm kho! (UC6.11.1)`,
+            message: `Thiết bị ${line.equipmentId} đã được gán cho Đơn ${upcomingOrder.id} (${upcomingOrder.status}). Vui lòng điều phối thiết bị thay thế trước khi duyệt giảm kho!`,
           };
         }
       }

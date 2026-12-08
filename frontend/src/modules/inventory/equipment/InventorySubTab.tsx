@@ -105,7 +105,7 @@ export function InventorySubTab({
           })}
         </div>
         <button onClick={() => setShowAuditModal(true)} className="so-btn-amber-auto">
-          📋 Kiểm kê kho (UC6.10)
+          📋 Kiểm kê kho
         </button>
       </div>
 

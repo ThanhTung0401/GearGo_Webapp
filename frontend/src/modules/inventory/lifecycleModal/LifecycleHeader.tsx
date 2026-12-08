@@ -32,7 +32,7 @@ export default function LifecycleHeader({ equipment, statusStyle, onClose }: Pro
             </span>
           </div>
           <p className="mt-1 mb-0 text-xs text-gray-500">
-            Hồ sơ lý lịch nguồn gốc nhập kho, vòng đời phục vụ đơn thuê và biến động bảo trì cá thể (UC6.9)
+            Hồ sơ lý lịch nguồn gốc nhập kho, vòng đời phục vụ đơn thuê và biến động bảo trì cá thể
           </p>
         </div>
       </div>

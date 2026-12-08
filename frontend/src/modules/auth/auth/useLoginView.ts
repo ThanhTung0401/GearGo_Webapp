@@ -25,12 +25,6 @@ export function useLoginView(portal: "customer" | "staff") {
     setLockedAccount(null);
   };
 
-  const fillQuickAccount = (loginAccount: string, loginPass: string) => {
-    setAccountInput(loginAccount);
-    setPass(loginPass);
-    resetFeedback();
-  };
-
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     // Chống double-submit gây bắn 2 request đăng nhập song song và ghi đè trạng thái lỗi
@@ -170,7 +164,6 @@ export function useLoginView(portal: "customer" | "staff") {
     lockedAccount,
     isSubmitting,
     resetFeedback,
-    fillQuickAccount,
     submit,
   };
 }

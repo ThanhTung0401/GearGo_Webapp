@@ -98,7 +98,7 @@ export function PolicyCurrentForm({
       {/* Nhóm 2: Mốc hủy đơn & Phạt hoàn tiền (UC8.1) */}
       <div className="adm-card adm-card--padded">
         <h3 className="adm-policy-h3">
-          <span>🚫</span> 2. Mốc hủy đơn & Tỷ lệ phạt hoàn cọc (UC8.1)
+          <span>🚫</span> 2. Mốc hủy đơn & Tỷ lệ phạt hoàn cọc
         </h3>
         <p className="adm-hint-text mb-3.5">
           Quy tắc tính phí phạt hủy khi khách chủ động hủy đơn trước giờ nhận máy. Chặn mâu thuẫn mốc thời gian (Dòng phụ 2.1).
@@ -294,7 +294,7 @@ export function PolicyCurrentForm({
             type="submit"
             className="adm-btn-primary px-5 py-2.5 font-bold shadow-sm"
           >
-            Xem lại tác động & Ban hành phiên bản mới (UC8.1.1) →
+            Xem lại tác động & Ban hành phiên bản mới →
           </button>
         </Can>
       </div>

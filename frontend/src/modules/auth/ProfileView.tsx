@@ -21,13 +21,13 @@ export function ProfileView() {
             onClick={() => vm.setSection("profile")}
             className={`btn btn-sm ${vm.section === "profile" ? "btn-primary" : "btn-secondary"}`}
           >
-            Hồ sơ cá nhân (UC1.6)
+            Hồ sơ cá nhân
           </button>
           <button
             onClick={() => vm.setSection("security")}
             className={`btn btn-sm ${vm.section === "security" ? "btn-primary" : "btn-secondary"}`}
           >
-            Đổi mật khẩu (UC1.12)
+            Đổi mật khẩu
           </button>
           <button
             onClick={() => vm.setSection("reviews")}

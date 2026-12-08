@@ -47,7 +47,7 @@ export function CheckoutOrderSummary({
   return (
     <div className="summary-card cp-summary-card">
       <h3 className="summary-title cp-summary-title cp-checkout-summary-title">
-        Tổng kết đơn thuê (UC3.2.1)
+        Tổng kết đơn thuê
       </h3>
 
       <div className="flex flex-col gap-2.5 text-sm mb-4">

@@ -40,7 +40,7 @@ export default function ReconciliationSheet({
           <div className="flex items-center gap-2 flex-wrap">
             {/* Đổi màu nhãn UC5.4 sang xanh lá khi đơn đã khóa hoàn tất */}
             <span className={`recon-uc-badge ${sheet.isOrderCompleted ? "is-completed" : ""}`}>
-              UC5.4: ĐỐI SOÁT CỌC & HOÀN TẤT ĐƠN
+              ĐỐI SOÁT CỌC & HOÀN TẤT ĐƠN
             </span>
             <span className="recon-role-meta">Tác nhân: {userRole === "admin" ? "Quản trị viên" : "Nhân viên kho"}</span>
           </div>

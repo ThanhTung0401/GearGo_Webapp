@@ -15,7 +15,7 @@ export function OrderDetailModal({ order, onClose, openOrder }: OrderDetailModal
         <div className="flex justify-between items-start mb-4 border-b border-bone pb-3">
           <div>
             <span className="so-modal-tag is-parchment">
-              HỒ SƠ VẬN HÀNH ĐƠN HÀNG (UC4.5)
+              HỒ SƠ VẬN HÀNH ĐƠN HÀNG
             </span>
             <h3 className="so-modal-title">
               Chi tiết đơn #{order.displayCode || order.id} — {order.customerName}

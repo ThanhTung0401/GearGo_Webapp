@@ -44,7 +44,7 @@ export function CartSummaryPanel({
   return (
     <div className="summary-card cp-summary-card">
       <h3 className="summary-title cp-summary-title">
-        Báo giá thuê dự tính (UC3.1.1)
+        Báo giá thuê dự tính
       </h3>
 
       <div className="cp-summary-list">
@@ -69,7 +69,7 @@ export function CartSummaryPanel({
       {/* Ô nhập mã ưu đãi (UC3.1.2) */}
       <div className="cp-promo-panel">
         <div className="cp-promo-label">
-          Mã khuyến mãi giảm giá thuê (UC3.1.2)
+          Mã khuyến mãi giảm giá thuê
         </div>
         <div className="flex gap-2 flex-wrap">
           <input

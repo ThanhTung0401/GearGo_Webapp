@@ -64,7 +64,7 @@ export function ProfileInfoForm({
     >
       <div className="flex justify-between items-start mb-4">
         <div>
-          <h2 className="font-display font-bold text-lg text-bark">Hồ sơ cá nhân & Thông tin liên hệ (UC1.6)</h2>
+          <h2 className="font-display font-bold text-lg text-bark">Hồ sơ cá nhân & Thông tin liên hệ</h2>
           <p className="text-xs text-gray-500 mt-0.5">
             {profileLoading ? "Đang tải hồ sơ cá nhân..." : "* GearGo nhận và trả thiết bị trực tiếp tại cửa hàng (128 Nguyễn Đình Chiểu, Q.3)."}
           </p>
@@ -147,7 +147,7 @@ export function ProfileInfoForm({
       {realApi && contactChanged && (
         <div className="cp-profile-otp-box">
           <div className="cp-profile-otp-title">
-            🔐 Xác minh OTP khi thay đổi Email / Số điện thoại (UC1.6)
+            🔐 Xác minh OTP khi thay đổi Email / Số điện thoại
           </div>
           <div className="flex gap-2 items-center flex-wrap">
             <button

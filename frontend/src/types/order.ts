@@ -64,7 +64,7 @@ export interface HandoverRecord {
   staffName: string;
   customerName?: string;
   customerConfirmedName?: string;
-  receiverName?: string; // Họ tên người nhận thực tế tại quầy (UC4.2)
+  receiverName?: string; // Họ tên người nhận thực tế tại quầy
   receiverPhone?: string; // SĐT người nhận tại quầy
   receiverIdCard?: string; // Số CCCD/Định danh người nhận
   isAuthorizedReceiver?: boolean; // Nhận thay được ủy quyền (dòng 1.1)
@@ -94,7 +94,7 @@ export interface ReturnReceiptItem {
   note?: string;
   surchargeAmount: number;
   maintenanceReceiptId?: string;
-  lostApproved?: boolean; // Quản trị viên duyệt kết luận mất (UC4.3 Dòng phụ 3.2 & 814)
+  lostApproved?: boolean; // Quản trị viên duyệt kết luận mất
 }
 
 export interface ReturnReceipt {
@@ -117,7 +117,7 @@ export interface ReconciliationStatement {
   totalApprovedSurcharges: number; // Tổng phụ phí bồi thường & quá hạn đã duyệt
   totalPriorSettlements: number; // Các khoản thu thêm/hoàn cọc đã xử lý trước đó
   netDifference: number; // Chênh lệch còn lại = depositCollected - totalApprovedSurcharges - totalPriorSettlements
-  settlementType: "refund" | "collect" | "balanced"; // Hoàn cọc (UC5.6) | Thu thêm (UC5.5) | Cân bằng (Dòng 5.1)
+  settlementType: "refund" | "collect" | "balanced"; // Hoàn cọc | Thu thêm | Cân bằng (Dòng 5.1)
   status: "draft" | "confirmed" | "locked"; // Dự thảo -> Đã xác nhận căn cứ (Bước 4) -> Đã khóa hoàn tất (Bước 7)
   lockedAt?: string;
   lockedBy?: string;
@@ -163,7 +163,7 @@ export interface Order {
   returnedAt?: string;
   reconciledAt?: string;
   reconciliation?: ReconciliationStatement;
-  contactLogs?: ContactLog[]; // UC4.4: Lịch sử gọi điện nhắc và xử lý quá hạn
+  contactLogs?: ContactLog[]; // Lịch sử gọi điện nhắc và xử lý quá hạn
   shortageReported?: { reportedAt: string; staffName: string; note: string; status: "Chờ xử lý" | "Đã giải quyết" }; // UC4.1 Dòng phụ 5.1
   noShowReported?: { reportedAt: string; staffName: string; note: string }; // UC4.5 Dòng phụ 4.2
   statusHistory: { status: OrderStatus; at: string; by: string }[];

@@ -253,7 +253,7 @@ export function useDashboardTab(app: ReturnType<typeof useApp>) {
         // [DB-09] Làm mới KPI tổng quan ở nền để không chặn đóng modal hủy đơn
         void refreshDashboardSummary();
         // [DB-02] Dùng displayCode (DT-...) thay vì id số thô trong banner
-        setBannerMessage({ type: "success", text: `Đã hủy đơn ${storeCancelOrder.displayCode || storeCancelOrder.id} từ phía cửa hàng (UC3.4).` });
+        setBannerMessage({ type: "success", text: `Đã hủy đơn ${storeCancelOrder.displayCode || storeCancelOrder.id} từ phía cửa hàng.` });
         setStoreCancelOrder(null);
       } catch (err) {
         setStoreCancelError(err instanceof Error ? err.message : "Không thể hủy đơn hàng.");
@@ -270,7 +270,7 @@ export function useDashboardTab(app: ReturnType<typeof useApp>) {
     );
     setBannerMessage({
       type: "success",
-      text: `Đã hủy đơn ${storeCancelOrder.displayCode || storeCancelOrder.id} từ phía cửa hàng (UC3.4).`,
+      text: `Đã hủy đơn ${storeCancelOrder.displayCode || storeCancelOrder.id} từ phía cửa hàng.`,
     });
     setStoreCancelOrder(null);
   };

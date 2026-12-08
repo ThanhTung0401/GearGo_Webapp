@@ -95,7 +95,7 @@ export function HandoverChecklistPanel({
 
       {/* UC4.2 Bước 2: Đối chiếu người nhận thực tế tại quầy */}
       <div className="so-card-panel">
-        <h4 className="so-sub-heading-md">1. Đối chiếu người nhận thực tế (UC4.2.2)</h4>
+        <h4 className="so-sub-heading-md">1. Đối chiếu người nhận thực tế</h4>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
           <div>
             <label className="so-field-label-muted">Họ tên người nhận tại quầy *</label>
@@ -162,7 +162,7 @@ export function HandoverChecklistPanel({
         </div>
 
         <div className="mb-3">
-          <span className="so-photo-label">Ảnh bằng chứng hiện trạng trước thuê (UC4.2 Dòng 747):</span>
+          <span className="so-photo-label">Ảnh bằng chứng hiện trạng trước thuê:</span>
           <div className="flex gap-2 items-center flex-wrap">
             {evidencePhotos.map((url, i) => (
               <div key={i} className="relative inline-block">

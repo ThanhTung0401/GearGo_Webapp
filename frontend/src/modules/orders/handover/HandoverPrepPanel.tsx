@@ -124,7 +124,7 @@ export function HandoverPrepPanel({
 
       {order.shortageReported && (
         <div className="so-alert-danger">
-          <strong>⚠️ CẢNH BÁO THIẾU HÀNG (UC4.1.5.1):</strong> {order.shortageReported.note}
+          <strong>⚠️ CẢNH BÁO THIẾU HÀNG:</strong> {order.shortageReported.note}
           <div className="so-alert-danger-note">
             Đang chờ Quản trị viên can thiệp xử lý với khách hàng. Không tự ý giảm lượng hoặc đổi sản phẩm.
           </div>
@@ -281,7 +281,7 @@ export function HandoverPrepPanel({
           onClick={() => void handleCompletePreparation()}
           className="so-btn-submit-lg"
         >
-          {handoverBusy ? "Đang lưu & xác nhận..." : '✓ Hoàn tất chuẩn bị & Chuyển "Sẵn sàng nhận" (UC4.1)'}
+          {handoverBusy? "Đang lưu & xác nhận...": '✓ Hoàn tất chuẩn bị & Chuyển "Sẵn sàng nhận"'}
         </button>
       </div>
 
@@ -289,7 +289,7 @@ export function HandoverPrepPanel({
       {showShortageModal && (
         <div className="so-modal-overlay is-dim">
           <div className="so-modal-card-shortage">
-            <h3 className="so-modal-title-shortage">⚠️ Báo thiếu thiết bị soạn hàng (UC4.1.5.1)</h3>
+            <h3 className="so-modal-title-shortage">⚠️ Báo thiếu thiết bị soạn hàng</h3>
             <p className="so-modal-desc-dark">
               Ghi nhận tình trạng kho không đủ thiết bị thay thế hoặc mã bị hỏng để Quản trị viên liên hệ thỏa thuận với khách.
             </p>

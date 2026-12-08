@@ -50,7 +50,7 @@ export function StockAdjustTable({
       <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
         <div>
           <h2 className="adm-page-title">
-            Kiểm kê & Điều chỉnh kho (UC6.10 & UC6.11)
+            Kiểm kê & Điều chỉnh kho
           </h2>
           <p className="adm-page-subtitle">
             Tách biệt tài sản khách đang thuê, lập phiếu đề nghị điều chỉnh chờ duyệt và kiểm tra xung đột đơn tương lai trước khi duyệt kho.
@@ -58,7 +58,7 @@ export function StockAdjustTable({
         </div>
         <div className="flex gap-2 flex-wrap">
           <button onClick={onOpenAuditModal} className="adm-btn-amber font-bold">
-            📋 Kiểm kê kho (UC6.10)
+            📋 Kiểm kê kho
           </button>
           <button onClick={onOpenManualModal} className="adm-btn-primary font-bold">
             + Lập phiếu thủ công
@@ -176,7 +176,7 @@ export function StockAdjustTable({
                             onClick={() => onApprove(sa)}
                             className="adm-btn-forest-solid adm-btn-xs"
                           >
-                            {actionLoadingId === sa.id ? "..." : "✓ Duyệt (UC6.11)"}
+                            {actionLoadingId === sa.id? "...": "✓ Duyệt"}
                           </button>
                           <button
                             disabled={actionLoadingId === sa.id}

@@ -18,7 +18,7 @@ export function StaffAccountsTab({ app }: { app: ReturnType<typeof useApp> }) {
       <div className="flex justify-between items-center mb-4 flex-wrap gap-3">
         <div>
           <h2 className="adm-page-title">
-            Quản lý tài khoản & Phân quyền nhân viên (UC1.7, UC1.8, UC1.9, UC1.10, UC1.11)
+            Quản lý tài khoản & Phân quyền nhân viên
           </h2>
           <p className="adm-page-subtitle">
             Tạo tài khoản, cập nhật thông tin liên hệ, phân quyền theo nhóm nghiệp vụ và khóa tài khoản khi nghỉ việc.

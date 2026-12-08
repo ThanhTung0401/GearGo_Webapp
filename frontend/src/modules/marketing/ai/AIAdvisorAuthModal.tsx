@@ -20,7 +20,7 @@ export function AIAdvisorAuthModal({ itemCount, onLogin, onClose }: AIAdvisorAut
           Yêu cầu đăng nhập tài khoản
         </h3>
         <p className="cp-modal-auth-desc cp-modal-auth-desc--lg">
-          Theo quy định <strong>UC2.4.2</strong>, khách vãng lai cần đăng nhập để lưu danh mục thiết bị gợi ý vào giỏ thuê cá nhân và đồng bộ lịch trình.
+          Khách vãng lai cần đăng nhập để lưu danh mục thiết bị gợi ý vào giỏ thuê cá nhân và đồng bộ lịch trình.
         </p>
 
         <div className="cp-modal-auth-tip">

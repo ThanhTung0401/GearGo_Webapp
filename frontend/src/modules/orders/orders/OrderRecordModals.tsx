@@ -113,7 +113,7 @@ export function OrderRecordModals({
           <div className="modal-container cp-modal-box cp-modal-box--520">
             <div className="modal-header flex justify-between items-center mb-4 pb-2 border-b border-bone">
               <div>
-                <span className="cp-reconcile-eyebrow">Biên bản quyết toán (UC5.4)</span>
+                <span className="cp-reconcile-eyebrow">Biên bản quyết toán</span>
                 <h3 className="modal-title font-bold text-base cp-reconcile-title">Bảng đối soát cọc & Hoàn tất đơn</h3>
               </div>
               <button onClick={() => setViewingRecord(null)} className="btn btn-ghost btn-sm text-lg cp-modal-close">×</button>
@@ -130,7 +130,7 @@ export function OrderRecordModals({
                   <strong className="font-mono">−{fmt(detail.reconciliation?.totalApprovedSurcharges ?? 0)}</strong>
                 </div>
                 <div className="flex justify-between font-bold text-sm text-forest cp-reconcile-total-row">
-                  <span>Số tiền cọc thực hoàn lại cho khách (UC5.6):</span>
+                  <span>Số tiền cọc thực hoàn lại cho khách:</span>
                   <span className="font-mono text-base">{fmt(detail.reconciliation?.netDifference ?? detail.depositTotal)}</span>
                 </div>
               </div>

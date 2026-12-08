@@ -39,7 +39,7 @@ export function PolicyConfirmDiffModal({
         <div className="flex justify-between items-start mb-3">
           <div>
             <span className="adm-pill is-success">
-              UC8.1.1: ĐỐI CHIẾU PHIÊN BẢN MỚI
+              ĐỐI CHIẾU PHIÊN BẢN MỚI
             </span>
             <h3 className="adm-card-title text-[1.25rem] mt-1">
               Xác nhận ban hành chính sách mới
@@ -78,7 +78,7 @@ export function PolicyConfirmDiffModal({
 
         <div className="mb-3">
           <label className="adm-label--sub">
-            Lý do điều chỉnh chính sách * (Bắt buộc theo UC8.1)
+            Lý do điều chỉnh chính sách * (bắt buộc)
           </label>
           <textarea
             placeholder="VD: Cập nhật biểu phí bồi thường phụ kiện và nâng tỷ lệ phạt hủy mùa cao điểm..."

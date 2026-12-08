@@ -20,7 +20,7 @@ export function AIAdvisorView() {
           </div>
           <div>
             <div className="cp-ai-hero-eyebrow">
-              GearGo Smart Gear Planner · UC2.4 & UC2.4.1
+              GearGo Smart Gear Planner
             </div>
             <h1 className="font-display font-bold text-2xl md:text-3xl cp-ai-hero-title">
               Trợ lý AI tư vấn bộ đồ cắm trại & Combo mẫu
@@ -45,7 +45,7 @@ export function AIAdvisorView() {
             onClick={() => { vm.setAdvisorMode("presets"); vm.setSent(false); vm.setAdvisorError(""); }}
             className={`cp-ai-tab ${vm.advisorMode === "presets" ? "is-active" : ""}`}
           >
-            📦 Bộ combo mẫu có sẵn (UC2.4.1)
+            📦 Bộ combo mẫu có sẵn
           </button>
         </div>
       </div>

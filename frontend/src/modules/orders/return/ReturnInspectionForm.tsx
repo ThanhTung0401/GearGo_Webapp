@@ -180,7 +180,7 @@ export function ReturnInspectionForm({
       </div>
 
       <div className="mb-3">
-        <span className="so-photo-label">Ảnh bằng chứng tình trạng / hư hại khi nhận trả (UC4.3):</span>
+        <span className="so-photo-label">Ảnh bằng chứng tình trạng / hư hại khi nhận trả:</span>
         <div className="flex gap-2 items-center flex-wrap">
           {damagePhotos.map((url, i) => (
             <div key={i} className="relative inline-block">

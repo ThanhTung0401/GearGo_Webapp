@@ -58,7 +58,7 @@ export function RevenueReportsSection({
   return (
     <div>
       <div className="adm-alert is-info adm-alert--block mb-5 text-[0.85rem]">
-        <strong>💡 NGUYÊN TẮC KẾ TOÁN BẤT DI BẤT DỊCH (UC10.2):</strong> Tiền cọc là khoản nợ phải trả lại cho khách sau khi đối soát xong. Tiền cọc <strong>tuyệt đối không được tính vào doanh thu</strong> kinh doanh của GearGo.
+        <strong>💡 NGUYÊN TẮC KẾ TOÁN BẤT DI BẤT DỊCH:</strong> Tiền cọc là khoản nợ phải trả lại cho khách sau khi đối soát xong. Tiền cọc <strong>tuyệt đối không được tính vào doanh thu</strong> kinh doanh của GearGo.
       </div>
 
       <div className="adm-kpi-3 mb-6">
@@ -195,7 +195,7 @@ export function RevenueReportsSection({
         <div className="flex flex-col gap-3">
           <div className="adm-card adm-card--padded-sm">
             <h3 className="adm-section-heading text-[0.9rem] mb-2.5">
-              Chỉ số chuyển đổi & Chăm sóc khách hàng (UC10.2)
+              Chỉ số chuyển đổi & Chăm sóc khách hàng
             </h3>
             <div className="adm-grid-2 gap-2">
               <div className="adm-card--parchment p-2.5">
@@ -218,7 +218,7 @@ export function RevenueReportsSection({
 
           <div className="adm-card adm-card--padded-sm">
             <div className="adm-card--soft mb-2.5">
-              <div className="adm-hint-text text-[0.75rem]">Thu nhập khác: Phí hủy đơn giữ lại (UC07)</div>
+              <div className="adm-hint-text text-[0.75rem]">Thu nhập khác: Phí hủy đơn giữ lại</div>
               <div className="adm-cell-mono text-[1.2rem] font-bold text-[var(--color-bark)] mt-0.5">
                 {fmt(cancellationFees)}
               </div>

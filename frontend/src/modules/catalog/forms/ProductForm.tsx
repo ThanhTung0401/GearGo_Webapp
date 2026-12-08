@@ -188,7 +188,7 @@ export function ProductForm({ app, product, onClose }: { app: ReturnType<typeof 
       
       {/* Upload file hình ảnh Multipart Form Data (UC49) */}
       <label className="adm-label">
-        Tải ảnh từ máy tính (hỗ trợ chọn nhiều ảnh - UC49)
+        Tải ảnh từ máy tính (hỗ trợ chọn nhiều ảnh)
         <input
           type="file"
           multiple
@@ -228,7 +228,7 @@ export function ProductForm({ app, product, onClose }: { app: ReturnType<typeof 
       {serverImages.length > 0 && (
         <div>
           <div className="adm-label mb-1.5">
-            Hình ảnh hiện có trên máy chủ (UC6.6):
+            Hình ảnh hiện có trên máy chủ:
           </div>
           <div className="flex flex-wrap gap-2">
             {serverImages.map((img) => (

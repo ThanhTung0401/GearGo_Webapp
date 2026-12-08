@@ -1,6 +1,5 @@
 import Icon from "../../../components/Icon";
 import { useLoginView } from "./useLoginView";
-import QuickLoginPanel from "./QuickLoginPanel";
 
 export interface LoginViewProps {
   /** Phân tách 2 cổng đăng nhập độc lập: /login (khách hàng) và /staff/login (nhân viên & quản trị) */
@@ -140,20 +139,6 @@ export function LoginView({ portal = "customer" }: LoginViewProps) {
               </p>
             )}
           </form>
-
-          <QuickLoginPanel isStaffPortal={vm.isStaffPortal} onFill={vm.fillQuickAccount} />
-
-          {!vm.isStaffPortal && (
-            <div className="text-center mt-4 pt-3 border-t border-gray-100">
-              <button
-                type="button"
-                onClick={() => vm.app.setPage("staff-login")}
-                className="text-xs font-semibold text-gray-500 hover:text-[var(--color-forest)] cursor-pointer"
-              >
-                Cổng nội bộ nhân viên (/staff/login) →
-              </button>
-            </div>
-          )}
         </div>
       </div>
     </div>

@@ -36,7 +36,7 @@ export function useAuthActions(params: UseAuthActionsParams) {
       params.addAuditLog({
         actor: user.name,
         role: user.role === "admin" ? "Quản trị viên" : user.role === "staff" ? "Nhân viên" : "Khách hàng",
-        action: "Đăng nhập (UC1.2)",
+        action: "Đăng nhập",
         targetEntity: "Session",
         targetId: user.email || user.username || user.id || "SESSION",
         detail: `Đăng nhập thành công với vai trò ${user.role}`,
@@ -59,7 +59,7 @@ export function useAuthActions(params: UseAuthActionsParams) {
       params.addAuditLog({
         actor: params.currentUser?.name || "Người dùng",
         role: params.role === "admin" ? "Quản trị viên" : params.role === "staff" ? "Nhân viên" : "Khách hàng",
-        action: "Đăng xuất (UC1.3)",
+        action: "Đăng xuất",
         targetEntity: "Session",
         targetId: params.currentUser?.email || "SESSION",
         detail: "Đăng xuất tài khoản khỏi phiên làm việc",

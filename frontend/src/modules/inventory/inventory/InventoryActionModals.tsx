@@ -66,7 +66,7 @@ export function InventoryActionModals({
       {cancellingReceipt && (
         <FormModal
           title={`Hủy phiếu nhập nháp: ${cancellingReceipt.displayCode ?? cancellingReceipt.id}`}
-          description="Thao tác hủy nháp không làm thay đổi tồn kho và bắt buộc lưu lý do (UC7.9)."
+          description="Thao tác hủy nháp không làm thay đổi tồn kho và bắt buộc lưu lý do."
           onClose={() => setCancellingReceipt(null)}
         >
           <form onSubmit={onCancelSubmit} className="grid gap-4 mt-4">
@@ -84,7 +84,7 @@ export function InventoryActionModals({
       {rejectingAdj && (
         <FormModal
           title="Từ chối đề nghị điều chỉnh phiếu nhập"
-          description="Nhập lý do từ chối để lưu vết kiểm toán (UC7.10)."
+          description="Nhập lý do từ chối để lưu vết kiểm toán."
           onClose={() => setRejectingAdj(null)}
         >
           <form onSubmit={onRejectAdjSubmit} className="grid gap-4 mt-4">

@@ -35,7 +35,7 @@ export function StaffAccountModal({
       <div className="modal-container is-520">
         <div className="modal-header">
           <h3 className="modal-title">
-            {isNew ? "Thêm tài khoản nhân viên mới (UC1.7)" : `Cập nhật thông tin ${editingStaff.name} (UC1.8)`}
+            {isNew? "Thêm tài khoản nhân viên mới": `Cập nhật thông tin ${editingStaff.name}`}
           </h3>
           <button onClick={onClose} className="btn btn-ghost btn-sm text-lg">×</button>
         </div>
@@ -141,7 +141,7 @@ export function StaffAccountModal({
           {isNew && (
             <div className="adm-card--soft">
               <label className="adm-label--block mb-1.5">
-                Gán quyền nghiệp vụ ban đầu (UC1.7.1):
+                Gán quyền nghiệp vụ ban đầu:
               </label>
               <div className="flex flex-col gap-2">
                 {INITIAL_PERMISSION_KEYS.map((pKey) => {

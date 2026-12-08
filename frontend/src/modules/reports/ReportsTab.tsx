@@ -20,7 +20,7 @@ export function ReportsTab({ app }: { app: ReturnType<typeof useApp> }) {
       <div className="flex justify-between items-center mb-5 flex-wrap gap-3">
         <div>
           <h2 className="adm-page-title adm-page-title--lg">
-            Báo cáo & Phân tích chuyên sâu (UC10.1 - UC10.3)
+            Báo cáo & Phân tích chuyên sâu
           </h2>
           <p className="adm-page-subtitle">
             Hệ thống 4 báo cáo tách biệt, tuân thủ nghiêm ngặt nguyên tắc kế toán tài chính và hỗ trợ truy vết cấu thành.
@@ -84,10 +84,10 @@ export function ReportsTab({ app }: { app: ReturnType<typeof useApp> }) {
       {/* Sub-tabs điều hướng 4 báo cáo */}
       <div className="flex gap-2 mb-6 border-b border-bone pb-3 flex-wrap">
         {[
-          { key: "operational" as const, label: "1. Vận hành kho (UC10.1)", icon: "tool" as IconName },
-          { key: "revenue" as const, label: "2. Doanh thu thuần (UC10.2)", icon: "chart" as IconName },
-          { key: "cashflow" as const, label: "3. Dòng tiền thực tế (UC10.2.1)", icon: "wallet" as IconName },
-          { key: "inventory" as const, label: "4. Nhập kho & Tài sản (UC10.3)", icon: "package" as IconName },
+          { key: "operational" as const, label: "1. Vận hành kho", icon: "tool" as IconName },
+          { key: "revenue" as const, label: "2. Doanh thu thuần", icon: "chart" as IconName },
+          { key: "cashflow" as const, label: "3. Dòng tiền thực tế", icon: "wallet" as IconName },
+          { key: "inventory" as const, label: "4. Nhập kho & Tài sản", icon: "package" as IconName },
         ].map((tab) => (
           <button
             key={tab.key}

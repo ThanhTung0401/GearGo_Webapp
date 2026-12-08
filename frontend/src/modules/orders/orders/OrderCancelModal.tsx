@@ -36,7 +36,7 @@ export function OrderCancelModal({
       <div className="modal-container max-w-md cp-modal-box cp-modal-box--md">
         <div className="modal-header flex justify-between items-center mb-3">
           <h2 className="modal-title font-bold text-base text-bark cp-cancel-title">
-            Xác nhận hủy đơn thuê #{cancellingOrder.displayCode || cancellingOrder.id}? (UC3.4)
+            Xác nhận hủy đơn thuê #{cancellingOrder.displayCode || cancellingOrder.id}?
           </h2>
           <button onClick={onClose} className="btn btn-ghost btn-sm cp-modal-close cp-modal-close--lg">✕</button>
         </div>

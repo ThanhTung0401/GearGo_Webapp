@@ -33,7 +33,7 @@ export function CartView() {
     <div className="customer-container cp-container cp-container--1100">
       {/* Header Giỏ hàng */}
       <div className="customer-page-header cp-page-header">
-        <h1 className="customer-page-title">Giỏ thiết bị thuê & Báo giá (UC3.1)</h1>
+        <h1 className="customer-page-title">Giỏ thiết bị thuê & Báo giá</h1>
         <p className="text-sm text-gray-500 mt-1">
           Lập danh mục, đối chiếu khả dụng và chốt dự tính chi phí trước khi tạo đơn.
         </p>

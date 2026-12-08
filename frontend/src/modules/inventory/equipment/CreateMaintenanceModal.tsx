@@ -161,7 +161,7 @@ export function CreateMaintenanceModal({
       <div className="so-modal-card-500">
         <div className="flex justify-between items-start mb-3">
           <div>
-            <span className="so-modal-tag is-amber">UC6.12: TẠO PHIẾU BẢO TRÌ</span>
+            <span className="so-modal-tag is-amber">TẠO PHIẾU BẢO TRÌ</span>
             <h3 className="so-modal-title-md">Lập phiếu sửa chữa thiết bị</h3>
           </div>
           <button type="button" onClick={onClose} className="so-modal-close-sm">✕</button>

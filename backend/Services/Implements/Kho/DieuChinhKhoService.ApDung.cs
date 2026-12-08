@@ -192,7 +192,7 @@ public partial class DieuChinhKhoService
 
         if (tb.TrangThaiSuDung == TrangThaiThietBi.DangThue)
             return Result<DieuChinhKhoResponse>.Loi(DomainConstants.Errors.EquipmentNotRecovered,
-                "Thiết bị đang cho thuê ở khách, không thể điều chỉnh giảm/chuyển trạng thái qua kiểm kê (UC6.11).");
+                "Thiết bị đang cho thuê ở khách, không thể điều chỉnh giảm/chuyển trạng thái qua kiểm kê.");
 
         using var doc = JsonDocument.Parse(ct.GiaTriSau);
         var ttCu = tb.TrangThaiSuDung;

@@ -48,7 +48,7 @@ export function PromotionsList({
     <>
       <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
         <div>
-          <h2 className="adm-page-title adm-page-title--compact">Quản lý chính sách khuyến mãi (UC8.2 - UC8.5)</h2>
+          <h2 className="adm-page-title adm-page-title--compact">Quản lý chính sách khuyến mãi</h2>
           <p className="adm-page-subtitle adm-page-subtitle--sm m-0">
             Kiểm soát mã giảm giá, giới hạn ngân sách, theo dõi doanh thu và tra cứu đơn áp dụng thực tế.
           </p>
@@ -59,7 +59,7 @@ export function PromotionsList({
             onClick={onCreateNew}
             className="adm-btn-primary font-bold flex items-center gap-1.5"
           >
-            <span>+</span> Tạo mã giảm mới (UC8.2)
+            <span>+</span> Tạo mã giảm mới
           </button>
         </Can>
       </div>
@@ -187,7 +187,7 @@ export function PromotionsList({
                     onClick={() => onViewDetail(p)}
                     className="adm-btn-forest-outline text-center py-1.5 px-3"
                   >
-                    👁 Xem đơn áp dụng (UC8.4)
+                    👁 Xem đơn áp dụng
                   </button>
 
                   {/* v2 §P3 — nút Sửa / Toggle chỉ hiện khi có quyền KhuyenMai_Quan */}
@@ -198,7 +198,7 @@ export function PromotionsList({
                         onClick={() => onEdit(p)}
                         className="adm-btn-outline adm-btn-flex py-1.5"
                       >
-                        ✏️ Sửa (UC8.3)
+                        ✏️ Sửa
                       </button>
 
                       {/* Nút tạm dừng / kích hoạt lại (UC8.5) */}

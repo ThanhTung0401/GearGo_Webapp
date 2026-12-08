@@ -48,7 +48,7 @@ export function NotificationFailedQueue({
           <div>
             <h3 className="adm-card-title text-[1.15rem] flex items-center gap-2 flex-wrap">
               <span className="text-[#E07A43] inline-flex"><Icon name="alert-circle" size={18} /></span>
-              <span>Hàng chờ gửi lỗi &amp; Thử lại (UC9.5)</span>
+              <span>Hàng chờ gửi lỗi &amp; Thử lại</span>
               <span className={`adm-pill adm-pill--round adm-cell-mono ${failedTotal > 0 ? "is-danger-dark" : "is-neutral"}`}>
                 {failedTotal} bản ghi lỗi
               </span>
@@ -202,7 +202,7 @@ export function NotificationFailedQueue({
               </div>
               <div>
                 <label className="adm-label--sub">
-                  Lý do / ghi chú thử lại (lưu nhật ký UC9.5)
+                  Lý do / ghi chú thử lại (lưu nhật ký)
                 </label>
                 <textarea
                   rows={2}

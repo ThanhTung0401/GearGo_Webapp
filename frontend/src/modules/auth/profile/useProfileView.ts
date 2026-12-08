@@ -192,7 +192,7 @@ export function useProfileView() {
     app.addAuditLog({
       actor: profile.name,
       role: "Khách hàng",
-      action: "Cập nhật hồ sơ (UC1.6)",
+      action: "Cập nhật hồ sơ",
       targetEntity: "CustomerProfile",
       targetId: profile.phone,
       detail: "Cập nhật thông tin liên hệ và hồ sơ cá nhân",
@@ -255,7 +255,7 @@ export function useProfileView() {
     app.addAuditLog({
       actor: profile.name,
       role: "Khách hàng",
-      action: "Đổi mật khẩu (UC1.12)",
+      action: "Đổi mật khẩu",
       targetEntity: "CustomerAccount",
       targetId: profile.email,
       detail: "Người dùng đổi mật khẩu bảo mật cá nhân",

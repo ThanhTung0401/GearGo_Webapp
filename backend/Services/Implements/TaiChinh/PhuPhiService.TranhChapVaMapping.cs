@@ -21,7 +21,7 @@ public partial class PhuPhiService
         if (phuPhi.TrangThaiDuyet != "DaDuyet")
             return Result<PhuPhiResponse>.Loi("TRANG_THAI_KHONG_HOP_LE", "Chỉ có thể khiếu nại phụ phí đã được duyệt chính thức.");
         if (phuPhi.MaDoiSoat != null)
-            return Result<PhuPhiResponse>.Loi("DOI_SOAT_DA_CHOT", "Phụ phí đã được chốt vào bảng đối soát, vui lòng liên hệ cửa hàng để điều chỉnh sau chốt (UC5.7).");
+            return Result<PhuPhiResponse>.Loi("DOI_SOAT_DA_CHOT", "Phụ phí đã được chốt vào bảng đối soát, vui lòng liên hệ cửa hàng để điều chỉnh sau chốt.");
         if (phuPhi.TrangThaiTranhChap == "DangTranhChap")
             return Result<PhuPhiResponse>.Loi("PHI_DANG_TRANH_CHAP", "Phụ phí này đang trong quá trình giải quyết tranh chấp.");
 
@@ -55,7 +55,7 @@ public partial class PhuPhiService
         phuPhi.TrangThaiTranhChap = "DaGiaiQuyet";
         if (phuPhi.MaDoiSoat != null && (dto.KetQua == "HuyPhi" || dto.KetQua == "DieuChinh"))
         {
-            phuPhi.KetQuaGiaiQuyet = $"{dto.KetQua}: {dto.LyDo} (Đã chốt đối soát — xử lý bù trừ qua UC5.7)";
+            phuPhi.KetQuaGiaiQuyet = $"{dto.KetQua}: {dto.LyDo} (Đã chốt đối soát — xử lý bù trừ sau chốt)";
         }
         else
         {

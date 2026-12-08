@@ -87,7 +87,7 @@ export function ReviewComposerForm({
       </div>
 
       <div className="mb-3">
-        <label className="form-label mb-1">Ảnh thực tế từ chuyến dã ngoại (tối đa 5 ảnh - UC9.1.2)</label>
+        <label className="form-label mb-1">Ảnh thực tế từ chuyến dã ngoại (tối đa 5 ảnh)</label>
         <div className="flex gap-2 mb-2 flex-wrap">
           <input
             type="url"

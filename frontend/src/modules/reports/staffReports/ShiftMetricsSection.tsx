@@ -131,7 +131,7 @@ export function ShiftMetricsSection({
 
         <div className="so-card">
           <h3 className="so-card-title-sm">
-            Quy định phân quyền vận hành (BR01 & UC10.1)
+            Quy định phân quyền vận hành
           </h3>
           <div className="so-policy-copy">
             <p>

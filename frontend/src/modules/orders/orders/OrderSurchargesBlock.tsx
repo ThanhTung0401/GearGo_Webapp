@@ -22,9 +22,6 @@ export function OrderSurchargesBlock({
         <strong className="cp-surcharge-title">
           ⚠️ Khoản phụ phí phát sinh ({surcharges.length} mục):
         </strong>
-        <span className="cp-surcharge-uc-pill">
-          UC5.2 / UC5.3
-        </span>
       </div>
       <div className="flex flex-col gap-2">
         {surcharges.map((sc) => {

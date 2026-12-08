@@ -44,7 +44,7 @@ export function ReturnContactModal({
       <div className="so-modal-card-620">
         <div className="flex justify-between items-start mb-3">
           <div>
-            <span className="so-modal-tag is-pill is-red">XỬ LÝ ĐƠN QUÁ HẠN (UC4.4)</span>
+            <span className="so-modal-tag is-pill is-red">XỬ LÝ ĐƠN QUÁ HẠN</span>
             <h3 className="so-modal-title-sm">
               Nhật ký liên hệ đơn {order.displayCode || order.id}
             </h3>

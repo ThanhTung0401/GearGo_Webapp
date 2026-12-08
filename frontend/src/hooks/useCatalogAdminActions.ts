@@ -150,7 +150,7 @@ export function useCatalogAdminActions(params: UseCatalogAdminActionsParams) {
       if (activeRented) {
         return {
           ok: false,
-          message: `Thiết bị ${input.id} đang được khách thuê trong đơn ${activeRented.id}. Không thể ngừng sử dụng khi chưa thu hồi hoặc giải quyết bồi hoàn! (UC6.14 Dòng 3.1)`,
+          message: `Thiết bị ${input.id} đang được khách thuê trong đơn ${activeRented.id}. Không thể ngừng sử dụng khi chưa thu hồi hoặc giải quyết bồi hoàn!`,
         };
       }
     }
@@ -185,7 +185,7 @@ export function useCatalogAdminActions(params: UseCatalogAdminActionsParams) {
   const toggleSupplierStatus = (supplierId: string, status: "active" | "inactive", reason: string): ActionResult => {
     const supplier = suppliers.find((s) => s.id === supplierId);
     if (!supplier) return { ok: false, message: "Không tìm thấy nhà cung cấp." };
-    if (!reason.trim()) return { ok: false, message: "Vui lòng nhập lý do thay đổi trạng thái hợp tác (theo UC7.4)." };
+    if (!reason.trim()) return { ok: false, message: "Vui lòng nhập lý do thay đổi trạng thái hợp tác." };
 
     setSuppliers((prev) =>
       prev.map((s) => (s.id === supplierId ? { ...s, cooperationStatus: status, statusReason: reason.trim() } : s))

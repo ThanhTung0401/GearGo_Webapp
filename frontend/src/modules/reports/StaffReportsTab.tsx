@@ -20,7 +20,7 @@ export function StaffReportsTab({
       <div className="flex justify-between items-center mb-5 flex-wrap gap-3">
         <div>
           <h2 className="so-page-title">
-            Báo cáo ca trực & Nhật ký nhân viên (UC10.1 & UC10.4)
+            Báo cáo ca trực & Nhật ký nhân viên
           </h2>
           <p className="so-page-subtitle">
             Theo dõi khối lượng giao nhận, thiết bị kho trong ca trực và truy vết nhật ký thao tác phục vụ công việc.

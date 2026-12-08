@@ -65,7 +65,7 @@ export function AuditLogTable(props: AuditLogTableProps) {
       <div className="flex justify-between items-center mb-4 flex-wrap gap-3">
         <div>
           <h2 className="adm-page-title">
-            Nhật ký hệ thống — Audit Log (UC10.4 & UC10.4.2)
+            Nhật ký hệ thống — Audit Log
           </h2>
           <p className="adm-page-subtitle">
             Truy vết toàn bộ thao tác quan trọng: phân quyền, đổi trạng thái đơn, sửa xóa chứng từ, đổi chính sách. Không cho phép sửa xóa qua giao diện tra cứu (Read-only).
@@ -166,7 +166,7 @@ export function AuditLogTable(props: AuditLogTableProps) {
           <table className="adm-table adm-table--zebra adm-table--md">
             <thead>
               <tr>
-                {["Thời gian", "Người thực hiện", "Vai trò", "Hành động", "Đối tượng tác động (UC10.4.2)", "Chi tiết nội dung", "Thao tác"].map((h) => (
+                {["Thời gian", "Người thực hiện", "Vai trò", "Hành động", "Đối tượng tác động", "Chi tiết nội dung", "Thao tác"].map((h) => (
                   <th key={h}>{h}</th>
                 ))}
               </tr>
@@ -207,7 +207,7 @@ export function AuditLogTable(props: AuditLogTableProps) {
                         type="button"
                         onClick={() => onOpenRelatedDoc(log.targetEntity, log.targetId, log)}
                         className="adm-btn-link"
-                        title="Nhấn để mở chứng từ đối chiếu (UC10.4.2)"
+                        title="Nhấn để mở chứng từ đối chiếu"
                       >
                         <span className="text-[#6B7280]">{log.targetEntity}:</span>{" "}
                         <strong className="text-[var(--color-forest)] underline">

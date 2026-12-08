@@ -112,7 +112,7 @@ public class GuiThongBaoService : IGuiThongBaoService
         if (tb.TrangThaiGui == "DangXuLy")
             return Result<ThongBaoAdminResponse>.Loi("THONG_BAO_DANG_XU_LY", "Thông báo đang được worker xử lý gửi, không thể kích hoạt lại.");
         if (tb.TrangThaiGui == "DaGui")
-            return Result<ThongBaoAdminResponse>.Loi("THONG_BAO_DA_GUI", "Thông báo đã gửi thành công, không gửi trùng lặp (UC9.4).");
+            return Result<ThongBaoAdminResponse>.Loi("THONG_BAO_DA_GUI", "Thông báo đã gửi thành công, không gửi trùng lặp.");
 
         tb.TrangThaiGui = "ChuaGui";
         // Reset số lần thử để worker nhận lại bản ghi đã đạt giới hạn 5 lần (UC9.4 dòng phụ 5.1)

@@ -29,7 +29,7 @@ export default function InventoryAuditModal({ app, onClose, onAuditSubmitted }: 
             <div className="flex items-center gap-2">
               <span className="text-xl">📋</span>
               <h3 className="m-0 text-lg font-bold text-[var(--color-bark,#1F2937)] font-[family-name:var(--font-display)]">
-                Kiểm kê kho & Đối chiếu tài sản (UC6.10)
+                Kiểm kê kho & Đối chiếu tài sản
               </h3>
             </div>
             <p className="mt-0.5 mb-0 text-xs text-gray-500">

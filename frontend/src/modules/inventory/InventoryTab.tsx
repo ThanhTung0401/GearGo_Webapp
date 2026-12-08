@@ -125,12 +125,12 @@ export function InventoryTab({ app }: { app: ReturnType<typeof useApp> }) {
         setAdjustingReceipt={vm.setAdjustingReceipt}
         onInspectSuccess={() => {
           vm.setInspectingReceipt(null);
-          vm.setMessage({ type: "success", text: "Đã hoàn tất kiểm nhận hàng và nhập kho thành công (UC7.7)!" });
+          vm.setMessage({ type: "success", text: "Đã hoàn tất kiểm nhận hàng và nhập kho thành công!" });
         }}
         onAdjustSuccess={(receiptId) => {
           vm.setAdjustingReceipt(null);
           void vm.loadServerReceiptAdjustments(receiptId);
-          vm.setMessage({ type: "success", text: "Đã gửi đề nghị điều chỉnh phiếu nhập sau chốt thành công. Đang ở trạng thái Chờ duyệt (UC7.10)." });
+          vm.setMessage({ type: "success", text: "Đã gửi đề nghị điều chỉnh phiếu nhập sau chốt thành công. Đang ở trạng thái Chờ duyệt." });
         }}
       />
     </div>

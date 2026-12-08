@@ -59,7 +59,7 @@ export function StockAdjustTab({ app }: { app: ReturnType<typeof useApp> }) {
         setShowAuditModal={vm.setShowAuditModal}
         onAuditSubmitted={(createdId) => {
           void vm.loadRealAdjustments();
-          vm.setTabMessage({ type: "success", text: `Đã lập phiếu kiểm kê #${createdId} và gửi duyệt thành công (UC6.10).` });
+          vm.setTabMessage({ type: "success", text: `Đã lập phiếu kiểm kê #${createdId} và gửi duyệt thành công.` });
         }}
       />
     </div>

@@ -77,7 +77,7 @@ export function AIAdvisorSummaryActions({
 
       {aiResponse?.nguonGoiY === "ComboMacDinh" && (
         <div className="cp-alert-info">
-          Đang hiển thị bộ combo chuẩn đề xuất tự động từ kho GearGo (UC2.4.1 Fallback).
+          Đang hiển thị bộ combo chuẩn đề xuất tự động từ kho GearGo.
         </div>
       )}
 

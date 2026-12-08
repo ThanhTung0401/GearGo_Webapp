@@ -53,7 +53,7 @@ export function ResolveSurchargeModal({
         <div className="modal-header flex justify-between items-center mb-4 pb-3 border-b border-bone p-0">
           <div>
             <span className="adm-pill is-warning">
-              UC5.3: DUYỆT & XỬ LÝ TRANH CHẤP PHỤ PHÍ
+              DUYỆT & XỬ LÝ TRANH CHẤP PHỤ PHÍ
             </span>
             <h3 className="modal-title font-bold text-lg text-bark mt-1">
               Hồ sơ xử lý phụ phí: {formatBackendEnum(surcharge.type)}
@@ -81,13 +81,13 @@ export function ResolveSurchargeModal({
         {/* Đối chiếu chứng cứ 2 chiều (Dòng chính 2 UC5.3) */}
         <div className="mb-4">
           <div className="adm-label--block mb-2">
-            🔍 Đối chiếu chứng cứ trước và sau thuê (Dòng 2 UC5.3):
+            🔍 Đối chiếu chứng cứ trước và sau thuê:
           </div>
           <div className="adm-grid-2">
             {/* Cột 1: Trước thuê (BBBG - UC4.2) */}
             <div className="adm-evidence-box is-before">
               <div className="font-bold text-[#1D4ED8] mb-1">
-                📋 Lúc bàn giao (BBBG - UC4.2)
+                📋 Lúc bàn giao (BBBG)
               </div>
               {/* [DB-03] Dùng formatDateTimeVi để chuẩn hóa ISO sang dd/MM/yyyy HH:mm */}
               <div>Thời gian: {formatDateTimeVi(order.handoverRecord?.handoverAt || order.pickupTime)}</div>
@@ -101,7 +101,7 @@ export function ResolveSurchargeModal({
             {/* Cột 2: Sau thuê (PNT - UC4.3) */}
             <div className="adm-evidence-box is-after">
               <div className="font-bold text-[#DC2626] mb-1">
-                📦 Lúc nhận trả (PNT - UC4.3)
+                📦 Lúc nhận trả (PNT)
               </div>
               {/* [DB-03] Dùng formatDateTimeVi để chuẩn hóa ISO sang dd/MM/yyyy HH:mm */}
               <div>Thời gian: {returnAt ? formatDateTimeVi(returnAt) : "Chưa ghi nhận thời gian"}</div>
@@ -119,7 +119,7 @@ export function ResolveSurchargeModal({
         {/* Xem phản hồi khiếu nại của khách (Dòng chính 3 UC5.3) */}
         <div className="mb-4">
           <div className="adm-label--block mb-1.5">
-            🗣️ Phản hồi khiếu nại của khách hàng (Dòng 3 UC5.3):
+            🗣️ Phản hồi khiếu nại của khách hàng:
           </div>
           {surcharge.customerResponse ? (
             <div className="adm-alert is-warning adm-alert--block mb-0">

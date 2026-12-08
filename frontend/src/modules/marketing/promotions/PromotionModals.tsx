@@ -73,7 +73,7 @@ export function PromotionModals({
       {stoppingPromo && (
         <FormModal
           title={`Tạm dừng khuyến mãi: ${stoppingPromo.code}`}
-          description="Bắt buộc nhập lý do tạm dừng để ghi nhận Audit Log theo đúng quy tắc UC8.5."
+          description="Bắt buộc nhập lý do tạm dừng để ghi nhận Audit Log."
           onClose={() => setStoppingPromo(null)}
         >
           <form onSubmit={onPauseSubmit} className="grid gap-4 mt-4">
@@ -106,7 +106,7 @@ export function PromotionModals({
                 disabled={stopLoading}
                 className="adm-btn-warning-solid"
               >
-                {stopLoading ? "Đang xử lý..." : "⏸ Xác nhận tạm dừng (UC8.5)"}
+                {stopLoading? "Đang xử lý...": "⏸ Xác nhận tạm dừng"}
               </button>
             </div>
           </form>

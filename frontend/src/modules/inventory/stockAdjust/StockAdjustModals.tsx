@@ -124,7 +124,7 @@ export function StockAdjustModals({
 
       {impactModal && (
         <FormModal
-          title={`Phân tích ảnh hưởng điều chỉnh #${impactModal.sa.id} (UC6.10.1)`}
+          title={`Phân tích ảnh hưởng điều chỉnh #${impactModal.sa.id}`}
           description="Kiểm tra xung đột lịch đặt trước và đơn thuê tương lai trước khi phê duyệt điều chỉnh kho."
           onClose={() => setImpactModal(null)}
         >
@@ -178,7 +178,7 @@ export function StockAdjustModals({
       )}
 
       {rejectingId && (
-        <FormModal title={`Từ chối phiếu điều chỉnh #${rejectingId}`} description="Vui lòng nhập lý do từ chối đề nghị điều chỉnh kho (UC6.11)." onClose={() => setRejectingId(null)}>
+        <FormModal title={`Từ chối phiếu điều chỉnh #${rejectingId}`} description="Vui lòng nhập lý do từ chối đề nghị điều chỉnh kho." onClose={() => setRejectingId(null)}>
           <form onSubmit={onRejectSubmit} className="grid gap-4 mt-4">
             <label className="adm-label">
               Lý do từ chối

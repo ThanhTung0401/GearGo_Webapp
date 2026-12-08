@@ -124,17 +124,17 @@ export function InventoryReceiptDetail({
           <div className="flex gap-2 flex-wrap">
             <Can perm={Permissions.PhieuNhap_Tao}>
               <button onClick={() => onEditDraft(selected)} className="adm-btn-forest-outline flex-1 min-w-[100px] py-2.5">
-                ✏️ Sửa nháp (UC7.6)
+                ✏️ Sửa nháp
               </button>
             </Can>
             <Can perm={Permissions.PhieuNhap_Huy}>
               <button onClick={() => onCancelDraft(selected)} className="adm-btn-danger-outline px-4 py-2.5 font-bold">
-                ✕ Hủy nháp (UC7.9)
+                ✕ Hủy nháp
               </button>
             </Can>
             <Can perm={Permissions.PhieuNhap_Duyet}>
               <button onClick={() => onInspectReceipt(selected)} className="adm-btn-primary flex-[1.6] min-w-[200px] py-2.5 font-bold shadow-sm">
-                📦 Kiểm nhận & Chốt kho (UC7.7)
+                📦 Kiểm nhận & Chốt kho
               </button>
             </Can>
           </div>
@@ -151,7 +151,7 @@ export function InventoryReceiptDetail({
             {/* UC7.10: Xử lý sai lệch sau chốt */}
             <div className="flex justify-between items-center mb-2 flex-wrap gap-2 border-t border-dashed border-[var(--color-bone)] pt-3">
               <div>
-                <span className="text-[0.82rem] font-bold text-[var(--color-bark)]">Xử lý sai lệch phiếu nhập sau chốt (UC7.10)</span>
+                <span className="text-[0.82rem] font-bold text-[var(--color-bark)]">Xử lý sai lệch phiếu nhập sau chốt</span>
                 <p className="adm-hint-text m-0">Ghi nhận sai sót số lượng, mã thiết bị hoặc giá vốn. Quản trị viên duyệt an toàn lịch thuê.</p>
               </div>
               {/* [PN-09] Chỉ hiển thị cho tài khoản có quyền DieuChinhKho.Xem (lập đề nghị điều chỉnh). */}
@@ -214,7 +214,7 @@ export function InventoryReceiptDetail({
                               onClick={() => onApproveAdjustment(selected.id, adj as { id: string; rawStatus?: string })}
                               className="adm-btn-forest-solid adm-btn-xs"
                             >
-                              {adjLoadingId === adj.id ? "Đang duyệt..." : "✓ Duyệt (UC7.10)"}
+                              {adjLoadingId === adj.id? "Đang duyệt...": "✓ Duyệt"}
                             </button>
                             <button
                               disabled={adjLoadingId === adj.id}

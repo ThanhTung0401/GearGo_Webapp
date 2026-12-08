@@ -57,7 +57,7 @@ export function SuppliersTab({ app }: { app: ReturnType<typeof useApp> }) {
       <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
         <div>
           <h2 className="adm-page-title adm-page-title--compact">Nhà cung cấp</h2>
-          <p className="adm-page-subtitle adm-page-subtitle--sm">Quản lý đối tác cung ứng thiết bị và theo dõi hồ sơ lịch sử nhập hàng (UC7.1 - UC7.4).</p>
+          <p className="adm-page-subtitle adm-page-subtitle--sm">Quản lý đối tác cung ứng thiết bị và theo dõi hồ sơ lịch sử nhập hàng.</p>
         </div>
         <Can perm={Permissions.NhaCungCap_Quan}>
           <button onClick={() => setAction("new")} className="adm-btn-primary">+ Thêm NCC mới</button>
@@ -134,7 +134,7 @@ export function SuppliersTab({ app }: { app: ReturnType<typeof useApp> }) {
                     onClick={() => setSelectedSupplierId(s.id)}
                     className="adm-btn-forest-solid"
                   >
-                    👁 Hồ sơ NCC (UC7.3)
+                    👁 Hồ sơ NCC
                   </button>
                   <Can perm={Permissions.NhaCungCap_Quan}>
                     <button

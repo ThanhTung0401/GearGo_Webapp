@@ -196,7 +196,7 @@ export function ReconciliationSummaryCard({
               {fmt(Math.abs(netDifference))}
             </div>
             <span className="recon-net-code">
-              {isBalanced ? "Dòng 5.1" : netDifference > 0 ? "EP5.4-HOAN (UC5.6)" : "EP5.4-THU (UC5.5)"}
+              {isBalanced ? "Cân bằng" : netDifference > 0 ? "Hoàn tiền cọc" : "Thu bổ sung"}
             </span>
           </div>
         </div>

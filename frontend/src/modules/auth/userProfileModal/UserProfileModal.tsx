@@ -46,7 +46,7 @@ export default function UserProfileModal(props: UserProfileModalProps) {
                   : "border-transparent text-gray-500"
               }`}
             >
-              {t === "info" ? "Hồ sơ cá nhân (UC1.5, UC1.6)" : "Đổi mật khẩu (UC1.12)"}
+              {t === "info"? "Hồ sơ cá nhân": "Đổi mật khẩu"}
             </button>
           ))}
         </div>
@@ -76,7 +76,7 @@ export default function UserProfileModal(props: UserProfileModalProps) {
                 {currentUser.permissions && currentUser.permissions.length > 0 && (
                   <div className="mt-2 pt-2 border-t border-dashed border-gray-300">
                     <div className="text-xs text-gray-600 font-semibold mb-1">
-                      Nhóm quyền nghiệp vụ được gán (UC1.10):
+                      Nhóm quyền nghiệp vụ được gán:
                     </div>
                     <div className="flex gap-1.5 flex-wrap">
                       {currentUser.permissions.map((p) => (
@@ -126,7 +126,7 @@ export default function UserProfileModal(props: UserProfileModalProps) {
               {vm.contactChanged && (
                 <div className="bg-amber-50 border border-amber-300 rounded-lg px-3 py-2.5">
                   <div className="text-xs font-bold text-amber-800 mb-1.5">
-                    Xác minh OTP khi đổi Email / Số điện thoại (UC1.6)
+                    Xác minh OTP khi đổi Email / Số điện thoại
                   </div>
                   <div className="flex gap-2 items-center">
                     <input

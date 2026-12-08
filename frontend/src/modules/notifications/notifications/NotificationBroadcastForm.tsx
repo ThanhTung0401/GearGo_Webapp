@@ -68,10 +68,10 @@ export function NotificationBroadcastForm(props: NotificationBroadcastFormProps)
       <div className="flex justify-between items-start mb-3">
         <div>
           <h2 className="adm-page-title adm-page-title--sub">
-            Soạn & Phát hành thông báo (UC9.4)
+            Soạn & Phát hành thông báo
           </h2>
           <p className="adm-page-subtitle adm-page-subtitle--compact">
-            Gửi thông báo đẩy tức thời đến khách hàng hoặc nhân viên trực ban kèm Deep Link điều hướng đích (UC9.3.1).
+            Gửi thông báo đẩy tức thời đến khách hàng hoặc nhân viên trực ban kèm Deep Link điều hướng đích.
           </p>
         </div>
       </div>
@@ -153,7 +153,7 @@ export function NotificationBroadcastForm(props: NotificationBroadcastFormProps)
               checked={hasActionLink}
               onChange={(e) => setHasActionLink(e.target.checked)}
             />
-            🔗 Gắn liên kết hành động điều hướng (Deep-link - UC9.3.1)
+            🔗 Gắn liên kết hành động điều hướng (Deep-link)
           </label>
 
           {hasActionLink && (
@@ -165,8 +165,8 @@ export function NotificationBroadcastForm(props: NotificationBroadcastFormProps)
                   onChange={(e) => setActionType(e.target.value as NotificationActionType)}
                   className="adm-field adm-field--sm"
                 >
-                  <option value="order">Chi tiết đơn hàng cụ thể (UC9.3.1)</option>
-                  <option value="reviews">Trang đánh giá sản phẩm (UC9.1)</option>
+                  <option value="order">Chi tiết đơn hàng cụ thể</option>
+                  <option value="reviews">Trang đánh giá sản phẩm</option>
                   <option value="page">Trang danh mục thuê đồ</option>
                 </select>
               </div>
@@ -201,7 +201,7 @@ export function NotificationBroadcastForm(props: NotificationBroadcastFormProps)
         {/* BƯỚC 4 UC9.4: KHUNG LIVE PREVIEW (Xem trước thông báo trước khi phát hành) */}
         <div className="adm-notif-preview-wrap">
           <div className="text-[0.75rem] font-extrabold text-[#475569] uppercase tracking-wider mb-2 flex items-center gap-1.5 flex-wrap">
-            <span>👁️ BƯỚC 4 UC9.4: XEM TRƯỚC THÔNG BÁO (LIVE PREVIEW)</span>
+            <span>👁️ XEM TRƯỚC THÔNG BÁO (LIVE PREVIEW)</span>
             <span className="text-[0.68rem] font-normal text-[#64748B] normal-case tracking-normal">Mô phỏng giao diện người nhận</span>
           </div>
 
@@ -261,7 +261,7 @@ export function NotificationBroadcastForm(props: NotificationBroadcastFormProps)
 
         <div className="flex items-center gap-3 flex-wrap">
           <button type="submit" disabled={sendLoading} className="btn btn-primary btn-md">
-            {sendLoading ? "Đang phát hành..." : "✓ Xác nhận & Phát hành thông báo (UC9.4)"}
+            {sendLoading? "Đang phát hành...": "✓ Xác nhận & Phát hành thông báo"}
           </button>
           {sentSuccess && (
             <span className="badge badge-success">✓ Đã phát thông báo thành công đến đối tượng mục tiêu!</span>

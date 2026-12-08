@@ -17,7 +17,7 @@ export function PoliciesTab({ app }: { app: ReturnType<typeof useApp> }) {
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <h2 className="adm-page-title adm-page-title--compact">
-              Cấu hình chính sách thuê & hủy (UC8.1)
+              Cấu hình chính sách thuê & hủy
             </h2>
             <span className="adm-version-pill">
               {policy.currentVer}
