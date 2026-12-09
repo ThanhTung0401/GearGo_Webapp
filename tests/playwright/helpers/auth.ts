@@ -66,28 +66,18 @@ export async function loginUi(page: Page, role: RoleKey = "customer"): Promise<v
       await expect(page.getByRole("button", { name: "Đăng nhập" }).first()).toBeVisible({ timeout: 15_000 });
     }
 
-    // 3. Điều hướng SPA tới đúng màn hình đăng nhập (/login hoặc /staff/login)
+    // 3. Điều hướng tới đúng màn hình đăng nhập (/login hoặc /staff/login)
     let currentPath = new URL(page.url()).pathname;
     if (currentPath !== targetLoginPath) {
-      if (currentPath === "/login" && isStaffRole) {
-        const toStaffBtn = page.getByRole("button", { name: /Cổng nội bộ nhân viên/i }).first();
-        if (await waitVisible(toStaffBtn, 2000)) {
-          await toStaffBtn.click();
-        }
-      } else if (currentPath === "/staff/login" && !isStaffRole) {
+      if (currentPath === "/staff/login" && !isStaffRole) {
         const toCustBtn = page.getByRole("button", { name: /Về trang đăng nhập khách/i }).first();
         if (await waitVisible(toCustBtn, 2000)) {
           await toCustBtn.click();
         }
-      } else {
+      } else if (!isStaffRole) {
         const loginNavBtn = page.getByRole("button", { name: "Đăng nhập" }).first();
         if (await waitVisible(loginNavBtn, 2000)) {
           await loginNavBtn.click();
-          if (isStaffRole) {
-            const toStaffBtn = page.getByRole("button", { name: /Cổng nội bộ nhân viên/i }).first();
-            await expect(toStaffBtn).toBeVisible({ timeout: 5_000 });
-            await toStaffBtn.click();
-          }
         }
       }
 

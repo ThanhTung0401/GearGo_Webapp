@@ -81,6 +81,18 @@ public class SanPhamService : ISanPhamService
                     item.SoLuongKhaDung = val;
             }
         }
+        else if (spIds.Count > 0)
+        {
+            var readyDict = await _context.ThietBis.AsNoTracking()
+                .Where(t => spIds.Contains(t.MaSanPhamHienTai) && t.TrangThaiSuDung == TrangThaiThietBi.SanSang)
+                .GroupBy(t => t.MaSanPhamHienTai)
+                .Select(g => new { MaSanPham = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(x => x.MaSanPham, x => x.Count);
+            foreach (var item in resItems)
+            {
+                item.SoLuongKhaDung = readyDict.TryGetValue(item.MaSanPham, out var ready) ? ready : 0;
+            }
+        }
     }
 
     public async Task<Result<SanPhamResponse>> LayChiTietAsync(long id, TimKiemSanPhamRequest request)

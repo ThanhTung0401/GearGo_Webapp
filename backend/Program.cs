@@ -15,6 +15,9 @@ using GearGo.Services.Implements.TaiChinh;
 using GearGo.Services.Interfaces;
 using GearGo.Services.Strategies;
 
+// Cho phép Npgsql xử lý DateTime Kind=Unspecified/Local từ query string (vd: ?tuNgay=2026-09-10) mà không ném InvalidCastException
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 // Nạp biến môi trường từ file .env (ở backend/.env hoặc root/.env) nếu chưa được set
 foreach (var envPath in new[] { Path.Combine(Directory.GetCurrentDirectory(), ".env"), Path.Combine(Directory.GetCurrentDirectory(), "..", ".env") })
 {

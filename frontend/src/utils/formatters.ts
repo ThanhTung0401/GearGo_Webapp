@@ -160,6 +160,8 @@ const BACKEND_ENUM_LABELS: Record<string, string> = {
   CuaHangHuy: "Cửa hàng hủy",
   SuaChua: "Sửa chữa",
   VeSinh: "Vệ sinh",
+  KiemTra: "Kiểm tra",
+  BaoDuong: "Bảo dưỡng",
   Dat: "Đạt",
   ThieuPhuKien: "Thiếu phụ kiện",
   // Nhật ký thao tác – các hành động phổ biến

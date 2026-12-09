@@ -266,7 +266,7 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
     }
     await page.getByRole("button", { name: "Đăng nhập" }).first().click();
 
-    await expect(page.locator(".auth-quick-btn")).toHaveCount(2);
+    await expect(page.locator(".auth-quick-btn")).toHaveCount(0);
     const loginForm = page.locator("form.auth-form");
     await loginForm.locator("input").nth(0).fill("admin@geargo.vn");
     await loginForm.locator("input").nth(1).fill("GearGo@2026");
@@ -276,7 +276,7 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
 
     // Chuyển SPA sang cổng /staff/login
     await page.getByRole("button", { name: /Cổng nội bộ nhân viên|Chuyển tới cổng Nhân viên/i }).first().click();
-    await expect(page.locator(".auth-quick-btn")).toHaveCount(3);
+    await expect(page.locator(".auth-quick-btn")).toHaveCount(0);
     await loginForm.locator("input").nth(0).fill("customer@geargo.vn");
     await loginForm.locator("input").nth(1).fill("GearGo@2026");
     await loginForm.locator('button[type="submit"]').click();
@@ -287,7 +287,7 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
     await page.getByRole("button", { name: /Về trang đăng nhập khách|Chuyển tới cổng Khách hàng/i }).first().click();
     // Đợi SPA hoàn tất chuyển về cổng /login trước khi điền form (tránh race condition trên CI slowMo=0)
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.locator(".auth-quick-btn")).toHaveCount(2);
+    await expect(page.locator(".auth-quick-btn")).toHaveCount(0);
     await loginForm.locator("input").nth(0).fill("locked.kh@geargo.vn");
     await loginForm.locator("input").nth(1).fill("GearGo@2026");
     const [lockedRes] = await Promise.all([

@@ -42,7 +42,7 @@ test.describe.serial("CN 04 - Chuẩn bị & Bàn giao: Soạn hàng, Gán seria
     await page.waitForLoadState("networkidle").catch(() => {});
 
     await navigateStaffTab(page, "handover");
-    await expect(page.getByText(/Chuẩn bị kho \(UC4\.1\)/i)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/Chuẩn bị kho/i).first()).toBeVisible({ timeout: 15_000 });
 
     // BƯỚC 1: Chọn đơn vừa seed trong tab "1. Chuẩn bị kho (UC4.1)"
     await selectQueueOrder(page, seeded.displayCode);

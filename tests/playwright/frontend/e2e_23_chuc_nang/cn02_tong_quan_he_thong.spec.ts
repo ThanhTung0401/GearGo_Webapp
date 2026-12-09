@@ -41,7 +41,7 @@ test.describe.serial("CN 02 - Tổng quan hệ thống: KPI, Xuất báo cáo, C
     const targetRow = page.locator("main .adm-flow-order-row").filter({ hasText: seeded.displayCode }).first();
     await expect(targetRow, `Đơn ${seeded.displayCode} phải có trong danh sách Đã xác nhận`).toBeVisible({ timeout: 10_000 });
 
-    await targetRow.getByRole("button", { name: /Cửa hàng hủy \(UC3\.4\)/i }).click();
+    await targetRow.getByRole("button", { name: /Cửa hàng hủy/i }).click();
     const cancelDlg = page.locator(".adm-modal-overlay, [role='dialog']").last();
     await expect(cancelDlg).toBeVisible({ timeout: 10_000 });
     // Chờ xem trước hoàn tiền tải xong (hiển thị "Tổng hoàn dự kiến")

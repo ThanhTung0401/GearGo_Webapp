@@ -199,7 +199,7 @@ export function RevenueReportsSection({
             </h3>
             <div className="adm-grid-2 gap-2">
               <div className="adm-card--parchment p-2.5">
-                <div className="adm-hint-text">Tỷ lệ hủy đơn (BR22)</div>
+                <div className="adm-hint-text">Tỷ lệ hủy đơn</div>
                 <div className="adm-cell-mono text-[1.4rem] font-extrabold text-[#DC2626] mt-0.5">
                   {cancellationRate}%
                 </div>

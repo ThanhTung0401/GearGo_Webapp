@@ -43,7 +43,11 @@ export function useBootstrapCoreLoaders(params: UseBootstrapDataParams) {
       // Lúc F5 tại /staff/*, setRole() là bất đồng bộ; nếu dựa vào closure cũ (role === "customer"),
       // adminLayDanhSachDanhMuc/adminLayDanhSachSanPham bị bỏ qua, khiến danh mục/sản phẩm quản trị
       // (bao gồm dòng Tạm ngưng/Ngừng kinh doanh) không bao giờ được nạp cho tới khi F5 lần hai.
-      const laStaffHoacAdmin = Boolean(getAuthToken());
+      const token = getAuthToken();
+      const isStaffRoute =
+        typeof window !== "undefined" &&
+        (window.location.pathname.startsWith("/staff") || window.location.pathname.startsWith("/admin"));
+      const laStaffHoacAdmin = Boolean(token) && (role !== "customer" || isStaffRoute);
       try {
         const [tree, adminCats, publicItems, adminItems] = await Promise.all([
           catalogApi.layCayDanhMuc().catch(() => []),

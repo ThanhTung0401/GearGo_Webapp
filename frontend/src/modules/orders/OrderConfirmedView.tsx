@@ -130,7 +130,7 @@ export function OrderConfirmedView() {
                 onClick={() => void vm.handleCheckGateway()}
                 className="btn btn-secondary btn-sm cp-gateway-btn"
               >
-                {vm.checkingGateway ? "Đang đối chiếu cổng thanh toán..." : "Kiểm tra trạng thái giao dịch ngân hàng (Dòng 4.1)"}
+                {vm.checkingGateway ? "Đang đối chiếu cổng thanh toán..." : "Kiểm tra trạng thái giao dịch ngân hàng"}
               </button>
               {vm.gatewayMessage && (
                 <div className="cp-gateway-msg">

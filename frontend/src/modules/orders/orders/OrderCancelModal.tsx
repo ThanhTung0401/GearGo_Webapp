@@ -43,7 +43,7 @@ export function OrderCancelModal({
 
         <div className="modal-body text-xs">
           <div className="cp-cancel-policy-box">
-            <strong>📌 Chính sách hủy đơn tiêu chuẩn (BR22):</strong>
+            <strong>📌 Chính sách hủy đơn tiêu chuẩn:</strong>
             <ul className="cp-cancel-policy-list">
               <li>Trước &gt;48h: Miễn phí 100% · Hoàn toàn bộ tiền thuê + cọc.</li>
               <li>24h – 48h: Giữ 30% tiền thuê · Hoàn 70% tiền thuê + 100% cọc.</li>

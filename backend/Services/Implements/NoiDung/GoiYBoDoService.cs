@@ -82,8 +82,9 @@ public class GoiYBoDoService : IGoiYBoDoService
         TuVanBoDoRequest request, List<AiCandidate> candidates, List<DongGoiYResponse> selected,
         string tuKhoa, int soLuongDeXuat, int soNgay, Func<int, string> taoLyDo, bool capTheoKhaDung = true)
     {
-        var mon = candidates.FirstOrDefault(c => c.TenDanhMuc.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase) ||
-                                                 c.TenSanPham.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase));
+        var available = candidates.Where(c => selected.All(s => s.MaSanPham != c.MaSanPham));
+        var mon = available.FirstOrDefault(c => c.TenSanPham.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase))
+            ?? available.FirstOrDefault(c => c.TenDanhMuc.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase));
         if (mon == null) return;
 
         int soLuong = soLuongDeXuat;

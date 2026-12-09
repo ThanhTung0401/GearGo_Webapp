@@ -79,7 +79,7 @@ export function useCartAndOrderActions(params: UseCartAndOrderActionsParams) {
 
   const getAvailable = (productId: string) => {
     const prod = products.find((p) => p.id === productId) as (Product & { availableCount?: number }) | undefined;
-    if (REAL_MODE && prod && prod.availableCount !== undefined) {
+    if (REAL_MODE && prod && typeof prod.availableCount === "number") {
       return Math.max(0, prod.availableCount);
     }
     if (!hasValidRentalPeriod()) return 0;

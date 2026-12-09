@@ -128,7 +128,7 @@ export function CheckoutReceiverSection({
 
       {/* Chính sách hủy & bảo đảm cọc */}
       <div className="policy-banner cp-checkout-policy-banner">
-        <strong>🛡️ Cam kết hoàn cọc & Quy định hủy đơn (BR22):</strong>
+        <strong>🛡️ Cam kết hoàn cọc & Quy định hủy đơn:</strong>
         <ul className="cp-checkout-policy-list">
           <li><strong>Hoàn cọc 100%:</strong> Tự động chuyển khoản hoàn cọc trong 5–15 phút sau khi nghiệm thu đồ nguyên vẹn.</li>
           <li><strong>Hủy đơn trước 48 giờ:</strong> Hoàn 100% tiền thuê và 100% tiền cọc.</li>

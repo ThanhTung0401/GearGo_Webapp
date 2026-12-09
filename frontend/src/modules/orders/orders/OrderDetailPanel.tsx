@@ -123,8 +123,8 @@ export function OrderDetailPanel({
         {[
           ["Khách hàng nhận", detail.customerName],
           ["SĐT liên hệ", detail.customerPhone],
-          ["Thời gian nhận đồ", detail.pickupTime],
-          ["Thời gian trả đồ", detail.returnTime],
+          ["Thời gian nhận đồ", formatDateTimeVi(detail.pickupTime)],
+          ["Thời gian trả đồ", formatDateTimeVi(detail.returnTime)],
           ["Tiền thuê thiết bị", fmt(detail.rental)],
           ["Giảm giá ưu đãi", detail.discount > 0 ? `−${fmt(detail.discount)}` : "—"],
           ["Tiền cọc bảo đảm (Hoàn trả)", fmt(detail.depositTotal)],

@@ -17,8 +17,8 @@ export const INITIAL_POLICIES: RentalPolicyConfig = {
   accessoryLossFeeSchedule: [
     { accessoryName: "Pin dự phòng chính hãng", defaultFee: 450000 },
     { accessoryName: "Củ sạc nhanh & Cáp USB-C", defaultFee: 300000 },
-    { accessoryName: "Nắp ống kính (Lens Cap)", defaultFee: 150000 },
-    { accessoryName: "Thẻ nhớ tốc độ cao 128GB", defaultFee: 600000 },
+    { accessoryName: "Bộ cọc lều & dây chằng gió", defaultFee: 150000 },
+    { accessoryName: "Tấm lót sàn cách ẩm (Footprint)", defaultFee: 250000 },
     { accessoryName: "Dây đeo cổ thao tác nhanh", defaultFee: 250000 },
     { accessoryName: "Túi chống sốc cao cấp", defaultFee: 500000 },
   ],

@@ -150,8 +150,11 @@ export function ProductsTab({ app }: { app: ReturnType<typeof useApp> }) {
                     </tr>
                   ) : (
                     paging.pagedItems.map((p) => {
-                      const avail = app.getAvailable(p.id);
-                      const total = app.equipment.filter((e) => e.productId === p.id).length;
+                      const productUnits = app.equipment.filter((e) => e.productId === p.id);
+                      const total = productUnits.length;
+                      const avail = total > 0
+                        ? productUnits.filter((e) => e.equipmentStatus === "Sẵn sàng").length
+                        : app.getAvailable(p.id);
                       return (
                         <tr
                           key={p.id}

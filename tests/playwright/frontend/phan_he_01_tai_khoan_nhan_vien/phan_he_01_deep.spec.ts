@@ -96,7 +96,7 @@ test.describe("PH1 Deep FE: Negative / Cross / RBAC / F5-recovery", () => {
     await page.goto("/login", { waitUntil: "domcontentloaded" });
     await page.getByRole("button", { name: /Quên mật khẩu/i }).click();
     const form = page.locator("form.auth-form");
-    await form.locator("input").first().fill(TEST_ACCOUNTS.customer.email);
+    await form.locator("input").first().fill(`otp.neg.${Date.now()}@geargo.vn`);
     await form.getByRole("button", { name: /Gửi mã OTP xác minh/i }).click();
     await expect(page.getByRole("heading", { name: /Nhập mã xác minh OTP/i })).toBeVisible({ timeout: 15_000 });
 

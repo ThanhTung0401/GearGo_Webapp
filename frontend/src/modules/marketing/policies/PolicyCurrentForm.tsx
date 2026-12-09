@@ -56,7 +56,7 @@ export function PolicyCurrentForm({
           </div>
           <div>
             <label className="adm-label--sub">
-              Giờ nhận máy tiêu chuẩn
+              Giờ nhận thiết bị tiêu chuẩn
             </label>
             <input
               type="time"
@@ -101,7 +101,7 @@ export function PolicyCurrentForm({
           <span>🚫</span> 2. Mốc hủy đơn & Tỷ lệ phạt hoàn cọc
         </h3>
         <p className="adm-hint-text mb-3.5">
-          Quy tắc tính phí phạt hủy khi khách chủ động hủy đơn trước giờ nhận máy. Chặn mâu thuẫn mốc thời gian (Dòng phụ 2.1).
+          Quy tắc tính phí phạt hủy khi khách chủ động hủy đơn trước giờ nhận thiết bị. Chặn mâu thuẫn mốc thời gian.
         </p>
         <div className="adm-grid-auto-md">
           <div className="adm-policy-free-box">
