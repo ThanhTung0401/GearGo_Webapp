@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type React from "react";
 import { useApp } from "../../../context/AppContext";
 import { fmt, formatDateTimeVi, Order } from "../../../store";
@@ -55,6 +55,9 @@ export function HandoverChecklistPanel({
   handleCompleteHandover,
 }: HandoverChecklistPanelProps) {
   const [photoNotice, setPhotoNotice] = useState("");
+  useEffect(() => {
+    setPhotoNotice("");
+  }, [order.id]);
   return (
     <div>
       <div className="so-order-header">

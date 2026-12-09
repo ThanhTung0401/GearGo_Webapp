@@ -40,11 +40,18 @@ export function useHandoverTab(
   const [receiverIdCard, setReceiverIdCard] = useState("");
   const [isAuthorized, setIsAuthorized] = useState(false);
   const [earlyPickupAccepted, setEarlyPickupAccepted] = useState(true);
-  // [HO-08] Expose setEvidencePhotos để nút 📷+ thêm ảnh được.
-  const [evidencePhotos, setEvidencePhotos] = useState<string[]>([
-    "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=200&auto=format&fit=crop&q=60",
-    "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=200&auto=format&fit=crop&q=60",
-  ]);
+  // [HO-08] Lưu ảnh bằng chứng tách biệt theo từng mã đơn (không dùng ảnh mặc định, không rò rỉ sang đơn khác).
+  const [evidencePhotosByOrder, setEvidencePhotosByOrder] = useState<Record<string, string[]>>({});
+  const currentOrderKey = selectedOrder?.id ?? "";
+  const evidencePhotos = currentOrderKey ? (evidencePhotosByOrder[currentOrderKey] ?? []) : [];
+  const setEvidencePhotos: React.Dispatch<React.SetStateAction<string[]>> = (updater) => {
+    if (!currentOrderKey) return;
+    setEvidencePhotosByOrder((prev) => {
+      const current = prev[currentOrderKey] ?? [];
+      const next = typeof updater === "function" ? updater(current) : updater;
+      return { ...prev, [currentOrderKey]: next };
+    });
+  };
 
   // State UC4.1: Báo thiếu thiết bị (Dòng 5.1)
   const [showShortageModal, setShowShortageModal] = useState(false);
