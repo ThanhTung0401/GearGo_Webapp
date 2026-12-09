@@ -22,12 +22,16 @@ public class BaoCaoVanHanhService : IBaoCaoVanHanhService
         if (filter.TuNgay.HasValue && filter.DenNgay.HasValue && filter.TuNgay.Value > filter.DenNgay.Value)
             throw new ArgumentException("Khoảng ngày lọc không hợp lệ: Từ ngày phải <= Đến ngày.");
 
-        var tuNgay = filter.TuNgay ?? DateTime.UtcNow.AddDays(-DomainConstants.Policies.DefaultReportDays);
-        var denNgay = filter.DenNgay ?? DateTime.UtcNow;
+        var tuNgay = filter.TuNgay.HasValue
+            ? DateTime.SpecifyKind(filter.TuNgay.Value, DateTimeKind.Utc)
+            : DateTime.UtcNow.AddDays(-DomainConstants.Policies.DefaultReportDays);
+        var denNgay = filter.DenNgay.HasValue
+            ? DateTime.SpecifyKind(filter.DenNgay.Value, DateTimeKind.Utc)
+            : DateTime.UtcNow;
         // [REP-01] + FN7-04: nếu denNgay là 00:00:00, mở rộng tới cuối ngày để không mất dữ liệu phát sinh
         // trong ngày cuối kỳ (vd lọc 1 ngày trả về 0 do so sánh <= 2026-11-23 00:00:00).
         if (filter.DenNgay.HasValue && filter.DenNgay.Value.TimeOfDay == TimeSpan.Zero)
-            denNgay = filter.DenNgay.Value.Date.AddDays(1).AddTicks(-1);
+            denNgay = DateTime.SpecifyKind(filter.DenNgay.Value.Date.AddDays(1).AddTicks(-1), DateTimeKind.Utc);
 
         var tongQuan = await TinhTongQuanVanHanhAsync(tuNgay, denNgay);
         var chiSoSanPham = await TinhChiSoTheoSanPhamAsync(filter, tuNgay, denNgay);

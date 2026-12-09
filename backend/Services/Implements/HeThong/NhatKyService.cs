@@ -80,7 +80,7 @@ public class NhatKyService : INhatKyService
         var lechVn = GearGo.Helpers.BaoCaoCsvHelper.LechGioVn;
         if (tuNgay.HasValue)
         {
-            var tuUtc = tuNgay.Value - lechVn;
+            var tuUtc = DateTime.SpecifyKind(tuNgay.Value - lechVn, DateTimeKind.Utc);
             query = query.Where(n => n.ThoiDiem >= tuUtc);
         }
         if (denNgay.HasValue)
@@ -88,7 +88,7 @@ public class NhatKyService : INhatKyService
             var denMocLocal = denNgay.Value.TimeOfDay == TimeSpan.Zero
                 ? denNgay.Value.Date.AddDays(1)
                 : denNgay.Value.AddTicks(1);
-            var denMocUtc = denMocLocal - lechVn;
+            var denMocUtc = DateTime.SpecifyKind(denMocLocal - lechVn, DateTimeKind.Utc);
             query = query.Where(n => n.ThoiDiem < denMocUtc);
         }
         if (!string.IsNullOrWhiteSpace(tuKhoa))

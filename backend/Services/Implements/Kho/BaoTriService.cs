@@ -66,8 +66,16 @@ public partial class BaoTriService : IBaoTriService
         if (request.MaNguoiXuLy.HasValue) query = query.Where(p => p.MaNguoiXuLy == request.MaNguoiXuLy.Value);
         if (!string.IsNullOrWhiteSpace(request.TrangThai)) query = query.Where(p => p.TrangThai == request.TrangThai);
         if (!string.IsNullOrWhiteSpace(request.LoaiXuLy)) query = query.Where(p => p.LoaiXuLy == request.LoaiXuLy);
-        if (request.TuNgay.HasValue) query = query.Where(p => p.NgayBatDau >= request.TuNgay.Value);
-        if (request.DenNgay.HasValue) query = query.Where(p => p.NgayBatDau <= request.DenNgay.Value);
+        if (request.TuNgay.HasValue)
+        {
+            var tuUtc = DateTime.SpecifyKind(request.TuNgay.Value, DateTimeKind.Utc);
+            query = query.Where(p => p.NgayBatDau >= tuUtc);
+        }
+        if (request.DenNgay.HasValue)
+        {
+            var denUtc = DateTime.SpecifyKind(request.DenNgay.Value, DateTimeKind.Utc);
+            query = query.Where(p => p.NgayBatDau <= denUtc);
+        }
 
         var tongSo = await query.CountAsync();
         var items = await query.OrderByDescending(p => p.MaPhieuBaoTri)
