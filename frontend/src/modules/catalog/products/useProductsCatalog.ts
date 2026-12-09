@@ -40,18 +40,12 @@ export function useProductsCatalog() {
 
   const datesSelected = app.hasValidRentalPeriod();
   const hasBothDates = Boolean(app.pickupDate && app.returnDate);
-  const categoriesRef = useRef(app.categories);
-  categoriesRef.current = app.categories;
   const refreshCatalogRef = useRef(app.refreshCatalog);
   refreshCatalogRef.current = app.refreshCatalog;
 
-  // Đồng bộ số lượng khả dụng thực tế và tìm kiếm/lọc server-side qua catalogApi khi người dùng đổi ngày/từ khóa/danh mục
-  // Không đưa app.categories vào dependency để tránh vòng lặp vô hạn khi refreshCatalog cập nhật categories
+  // Đồng bộ số lượng khả dụng thực tế theo khoảng ngày qua catalogApi mà không ghi đè app.products theo 1 danh mục/từ khóa riêng lẻ
   useEffect(() => {
     if (!app.realApi) return;
-    const matchedCat = category !== "Tất cả" ? categoriesRef.current.find((c) => c.name === category) : undefined;
-    const maDanhMuc = matchedCat && /^\d+$/.test(matchedCat.id) ? Number(matchedCat.id) : undefined;
-    const tuKhoa = search.trim() || undefined;
     const range = datesSelected
       ? toIsoRange(app.pickupDate, app.pickupHour || "09:00", app.returnDate, app.returnHour || "09:00")
       : { gioNhan: undefined, gioTra: undefined };
@@ -60,13 +54,11 @@ export function useProductsCatalog() {
       void refreshCatalogRef.current?.({
         gioNhan: range.gioNhan,
         gioTra: range.gioTra,
-        tuKhoa,
-        maDanhMuc,
       });
     }, 250);
 
     return () => window.clearTimeout(timer);
-  }, [app.realApi, datesSelected, app.pickupDate, app.pickupHour, app.returnDate, app.returnHour, search, category]);
+  }, [app.realApi, datesSelected, app.pickupDate, app.pickupHour, app.returnDate, app.returnHour]);
 
   // Tải đánh giá công khai & khả dụng chi tiết của sản phẩm đang xem
   useEffect(() => {
