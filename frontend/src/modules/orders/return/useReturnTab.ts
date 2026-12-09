@@ -1,3 +1,4 @@
+import type React from "react";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useApp } from "../../../context/AppContext";
 import { isRealApiEnabled } from "../../../services/apiClient";
@@ -86,7 +87,18 @@ export function useReturnTab(
   const [overdueOrdersBackend, setOverdueOrdersBackend] = useState<DonQuaHanBackend[]>([]);
   const [scanningOverdue, setScanningOverdue] = useState(false);
   const [contactLogsBackend, setContactLogsBackend] = useState<NhatKyLienHeQuaHanBackend[]>([]);
-  const [damagePhotos, setDamagePhotos] = useState<string[]>([]);
+  // Lưu ảnh bằng chứng nhận trả tách biệt theo từng mã đơn (không rò rỉ sang đơn khác)
+  const [damagePhotosByOrder, setDamagePhotosByOrder] = useState<Record<string, string[]>>({});
+  const currentOrderKey = selectedOrder?.id ?? "";
+  const damagePhotos = currentOrderKey ? (damagePhotosByOrder[currentOrderKey] ?? []) : [];
+  const setDamagePhotos: React.Dispatch<React.SetStateAction<string[]>> = (updater) => {
+    if (!currentOrderKey) return;
+    setDamagePhotosByOrder((prev) => {
+      const current = prev[currentOrderKey] ?? [];
+      const next = typeof updater === "function" ? updater(current) : updater;
+      return { ...prev, [currentOrderKey]: next };
+    });
+  };
 
   const order = selectedOrder;
 

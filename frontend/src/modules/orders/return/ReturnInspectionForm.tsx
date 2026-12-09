@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type React from "react";
 import { fmt, Order, ReturnReceiptItem } from "../../../store";
 import { uploadOrReadDataUrl } from "../../../services/api";
@@ -59,6 +59,9 @@ export function ReturnInspectionForm({
   onCreateReceipt,
 }: ReturnInspectionFormProps) {
   const [photoNotice, setPhotoNotice] = useState("");
+  useEffect(() => {
+    setPhotoNotice("");
+  }, [order.id]);
   const selCount = debtRows.filter((r) => selectedItemsToReturn[r.key]).length;
   const remainAfter = debtRows.length - selCount;
 
